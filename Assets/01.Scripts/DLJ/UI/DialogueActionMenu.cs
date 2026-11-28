@@ -78,13 +78,11 @@ public sealed class DialogueActionMenu : MonoBehaviour
 
     private void Move(Vector2 direction)
     {
-        int next = selectedChoice;
-        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
-            next = selectedChoice / 2 * 2 + (direction.x > 0f ? 1 : 0);
-        else if (direction.y != 0f)
-            next += direction.y > 0f ? -2 : 2;
+        if (Mathf.Abs(direction.x) <= Mathf.Abs(direction.y)) return;
 
-        if (next == selectedChoice || next < 0 || next >= choices.Length) return;
+        int step = direction.x > 0f ? 1 : -1;
+        int next = (selectedChoice + step + choices.Length) % choices.Length;
+        if (next == selectedChoice) return;
 
         selectedChoice = next;
         ShowChoices();

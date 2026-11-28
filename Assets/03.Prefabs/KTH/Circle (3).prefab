@@ -9984,9 +9984,7 @@ MonoBehaviour:
     parryable: 1
     counterMultiplier: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   enhancedPrefab: {fileID: 5822345722777309731, guid: e04ed5ba9c39c994ba860fa082e31399, type: 3}
   enhancedWindupTime: 0.6
   enhancedFlyDuration: 0.8
@@ -9995,9 +9993,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
 --- !u!114 &1457961733724237253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10020,9 +10016,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   maxParry: 3
   bounceHeight: 3
   bounceDuration: 0.4
@@ -10038,9 +10032,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
 --- !u!114 &2578523285399020560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10063,9 +10055,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 1
     inputCount: 10
-    goodCoefficient: 0.5
-    perfectWindow: 0.15
-    goodWindow: 0.25
+    parryWindow: 0.15
   style:
     windup: 4
     flyDuration: 2

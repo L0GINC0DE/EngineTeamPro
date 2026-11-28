@@ -5,17 +5,16 @@ using UnityEngine;
 public sealed class KTH_DefenseBundle
 {
     private readonly KTH_ParryModule owner;
-    private readonly DLJ_ParryProfile profile;
+    private readonly ParryProfile profile;
     private readonly int contactCount;
-    private readonly Action<int, int, int> resolve;
+    private readonly Action<bool> resolve;
 
     private int contacts;
-    private int perfect;
-    private int good;
-    private int fail;
+    private int judged;
+    private bool allSucceeded = true;
 
-    internal KTH_DefenseBundle(KTH_ParryModule owner, DLJ_ParryProfile profile, int contactCount,
-        Action<int, int, int> resolve)
+    internal KTH_DefenseBundle(KTH_ParryModule owner, ParryProfile profile, int contactCount,
+        Action<bool> resolve)
     {
         this.owner = owner;
         this.profile = profile;
@@ -30,21 +29,15 @@ public sealed class KTH_DefenseBundle
         owner.JudgeContact(profile, true, Count);
     }
 
-    private void Count(DLJ_ParryGrade grade)
+    private void Count(bool succeeded)
     {
-        switch (grade)
-        {
-            case DLJ_ParryGrade.Perfect: perfect++; break;
-            case DLJ_ParryGrade.Good: good++; break;
-            default: fail++; break;
-        }
-
-        if (perfect + good + fail == contactCount)
-            resolve(perfect, good, fail);
+        allSucceeded &= succeeded;
+        if (++judged == contactCount)
+            resolve(allSucceeded);
     }
 }
 
-public class KTH_ParryModule : DLJ_Parry
+public class KTH_ParryModule : Parry
 {
     public event Action<KTH_DefenseResult> OnBundleResolved;
     public event Action<KTH_DefenseResult> OnParried;
@@ -53,13 +46,13 @@ public class KTH_ParryModule : DLJ_Parry
         Action<KTH_DefenseResult> onResolved = null, HealthModule attacker = null, int? contactCount = null)
     {
         TryGetComponent(out KTH_DefenseStats stats);
-        DLJ_ParryProfile profile = data.Profile(stats != null ? stats.timingWindowScale : 1f);
+        ParryProfile profile = data.Profile(stats != null ? stats.timingWindowScale : 1f);
         Prepare(profile);
 
         return new KTH_DefenseBundle(this, profile, Mathf.Max(1, contactCount ?? data.inputCount),
-            (perfect, good, fail) =>
+            succeeded =>
             {
-                var result = KTH_DefenseCalculator.Calculate(data, perfect, good, fail, bundleCount, stats);
+                var result = KTH_DefenseCalculator.Calculate(data, succeeded, bundleCount, stats);
                 Resolve(result, hitFrom, attacker);
                 OnBundleResolved?.Invoke(result);
                 onResolved?.Invoke(result);

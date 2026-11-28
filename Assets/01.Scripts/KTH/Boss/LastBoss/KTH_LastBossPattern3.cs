@@ -27,10 +27,10 @@ public class KTH_LastBossPattern3 : KTH_BossAction
     {
         KTH_Throw.Judge(kthBoss, bundle, kthBoss.transform.position, 1, result =>
         {
-            float ratio = 1f - maxHealReduction * result.achievement;
+            float ratio = result.succeeded ? 1f - maxHealReduction : 1f;
             int amount = Mathf.RoundToInt(healAmount * ratio);
             hm.Heal(amount);
-            Debug.Log($"[휴식] 달성률 {result.achievement:0.##} → 회복 {amount}");
+            Debug.Log($"[휴식] 패링 {(result.succeeded ? "성공" : "실패")} → 회복 {amount}");
         })();
     }
 }

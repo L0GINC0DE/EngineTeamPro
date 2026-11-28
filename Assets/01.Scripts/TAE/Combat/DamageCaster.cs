@@ -12,7 +12,7 @@ namespace _01.Scripts.TAE.Combat
         [SerializeField] private float radius;
         [SerializeField] private int detectCount = 1;
         [Tooltip("플랫포머 플레이어에게 적중할 때 사용할 패링 설정")]
-        [SerializeField] private DLJ_ParryProfile parryProfile = DLJ_ParryProfile.Default;
+        [SerializeField] private ParryProfile parryProfile = ParryProfile.Default;
 
         private readonly List<Collider2D> targets = new();
 

@@ -877,9 +877,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   style:
     windup: 0.4
     flyDuration: 0.6
@@ -908,9 +906,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
 --- !u!114 &1861913614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -944,9 +940,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   p5d:
     <WindupTime>k__BackingField: 0.9
     <ApproachDuration>k__BackingField: 1
@@ -991,9 +985,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   style:
     windup: 0.4
     flyDuration: 0.6

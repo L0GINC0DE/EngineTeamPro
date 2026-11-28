@@ -7,7 +7,7 @@ public class KTH_RestBossPattern1 : KTH_BossAction
     [SerializeField]private Transform fireTransform;
     [SerializeField]private float windupTime = 0.4f;
     [SerializeField]private float flyDuration = 0.6f;
-    [SerializeField]private KTH_AttackBundle bundle = new() { parryMode = DLJ_ParryMode.Counter };
+    [SerializeField]private KTH_AttackBundle bundle = new() { parryMode = ParryMode.Counter };
 
     [Header("강화: 큰 불꽃")]
     [SerializeField]private KTH_Fire enhancedPrefab;

@@ -1,10 +1,13 @@
 using UnityEngine;
 
-public class ActUI : ActionUI
+public class ActUI : DisplayActionUI
 {
     [SerializeField] private DialogueActionMenu actionMenu;
 
-    protected override PlayerAction CreateAction() => new ActAction(actionMenu);
+    protected override void Display()
+    {
+        if (actionMenu != null) actionMenu.Open();
+    }
 
     public override void SetDestroyed(bool destroyed)
     {

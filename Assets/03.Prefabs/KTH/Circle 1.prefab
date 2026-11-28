@@ -640,9 +640,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 0
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   count: 1
   style:
     travelTime: 0.4
@@ -669,9 +667,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 0
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   count: 5
   style:
     travelTime: 0.4

@@ -1,4 +1,5 @@
 public class HealUI : ActionUI
 {
-    protected override PlayerAction CreateAction() => new HealAction();
+    private static readonly HealAction action = new();
+    protected override IPlayerAction Action => action;
 }

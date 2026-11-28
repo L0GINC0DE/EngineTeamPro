@@ -7,9 +7,11 @@ namespace _01.Scripts.TAE
     {
         [SerializeField, Min(1)] private int damage = 10;
 
+        internal bool CanAttack => isActiveAndEnabled && damage > 0;
+
         public bool Attack(BattleUnit target)
         {
-            if (!isActiveAndEnabled || damage <= 0)
+            if (!CanAttack)
                 return false;
             if (target == null || !target.IsAlive)
                 return false;

@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using _01.Scripts.TAE.Managers;
 using UnityEngine;
 
@@ -9,10 +11,15 @@ namespace _01.Scripts.TAE.Players
 
         public void Attack() => TryAttack();
 
-        public bool TryAttack()
+        public bool TryAttack() => TryAttack(null);
+
+        public bool TryAttack(Func<BattleUnit, Func<bool>, IEnumerator> playAnimation)
         {
             TurnManager manager = TurnManager.Instance;
-            return manager != null && manager.PlayerAttack(target != null ? target : manager.GetFirstLivingEnemy());
+            if (manager == null) return false;
+
+            BattleUnit attackTarget = target != null ? target : manager.GetFirstLivingEnemy();
+            return manager.PlayerAttack(attackTarget, playAnimation);
         }
     }
 }

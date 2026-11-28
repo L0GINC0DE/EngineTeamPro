@@ -63,7 +63,7 @@ public static class KTH_Throw
         {
             if (--remaining != 0) return;
             KTH_DefenseStats stats = target != null ? target.GetComponent<KTH_DefenseStats>() : null;
-            var result = KTH_DefenseCalculator.Calculate(bundle, 0, 0, contactCount, bundleCount, stats);
+            var result = KTH_DefenseCalculator.Calculate(bundle, false, bundleCount, stats);
             if (target != null && target.gameObject.activeInHierarchy && target.TryGetComponent(out HealthModule health))
                 health.TakeDamage(result.damage, from);
             onResolved?.Invoke(result);

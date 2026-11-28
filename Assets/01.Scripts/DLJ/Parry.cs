@@ -5,7 +5,7 @@ using UnityEngine.Events;
 
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(-100)]
-public class DLJ_Parry : MonoBehaviour
+public class Parry : MonoBehaviour
 {
     public UnityEvent OnParryEvent = new();
     public event Action OnPressed;
@@ -22,7 +22,7 @@ public class DLJ_Parry : MonoBehaviour
     private float bufferWindow;
     private int mashDepth;
 
-    private readonly List<(float time, DLJ_ParryProfile profile, Action<DLJ_ParryGrade> judge)> pending = new();
+    private readonly List<(float expiresAt, Action<bool> judge)> pending = new();
 
     protected virtual void Update()
     {
@@ -41,11 +41,7 @@ public class DLJ_Parry : MonoBehaviour
         mashDepth = 0;
 
         while (pending.Count > 0)
-        {
-            var hit = pending[0];
-            pending.RemoveAt(0);
-            hit.judge(DLJ_ParryGrade.Fail);
-        }
+            ResolveContact(0, false);
     }
 
     public void Press()
@@ -61,11 +57,7 @@ public class DLJ_Parry : MonoBehaviour
         if (mashing || !isActiveAndEnabled) return;
 
         if (pending.Count > 0)
-        {
-            var hit = pending[0];
-            pending.RemoveAt(0);
-            hit.judge(Grade(hit.profile, now - hit.time));
-        }
+            ResolveContact(0, true);
         else if (storedPress != NoPress)
         {
             Whiff(now);
@@ -77,34 +69,34 @@ public class DLJ_Parry : MonoBehaviour
     }
 
     // 예고 시점에 등록하면 기본 입력 보관 시간보다 긴 판정 창도 사용할 수 있다.
-    public void Prepare(DLJ_ParryProfile profile)
+    public void Prepare(ParryProfile profile)
     {
         if (profile.CanParry)
-            bufferWindow = Mathf.Max(bufferWindow, profile.GoodWindow);
+            bufferWindow = Mathf.Max(bufferWindow, profile.Window);
     }
 
-    public void JudgeContact(DLJ_ParryProfile profile, bool allowLate, Action<DLJ_ParryGrade> judge)
+    public void JudgeContact(ParryProfile profile, bool allowLate, Action<bool> judge)
     {
         if (this == null || !isActiveAndEnabled || !profile.CanParry)
         {
-            judge(DLJ_ParryGrade.Fail);
+            judge(false);
             return;
         }
 
         float now = Time.time;
-        float offset = now - storedPress;
-        if (storedPress != NoPress && offset <= profile.GoodWindow)
+        float window = profile.Window;
+        if (storedPress != NoPress && now - storedPress <= window)
         {
             storedPress = NoPress;
-            judge(Grade(profile, offset));
+            judge(true);
         }
-        else if (allowLate && profile.GoodWindow > 0)
+        else if (allowLate && window > 0)
         {
-            pending.Add((now, profile, judge));
+            pending.Add((now + window, judge));
         }
         else
         {
-            judge(DLJ_ParryGrade.Fail);
+            judge(false);
         }
     }
 
@@ -132,16 +124,16 @@ public class DLJ_Parry : MonoBehaviour
     {
         for (int i = 0; i < pending.Count;)
         {
-            var hit = pending[i];
-            if (now - hit.time <= hit.profile.GoodWindow)
-            {
-                i++;
-                continue;
-            }
-
-            pending.RemoveAt(i);
-            hit.judge(DLJ_ParryGrade.Fail);
+            if (now <= pending[i].expiresAt) i++;
+            else ResolveContact(i, false);
         }
+    }
+
+    private void ResolveContact(int index, bool succeeded)
+    {
+        var hit = pending[index];
+        pending.RemoveAt(index);
+        hit.judge(succeeded);
     }
 
     private void ExpirePress(float now)
@@ -154,11 +146,5 @@ public class DLJ_Parry : MonoBehaviour
     {
         storedPress = NoPress;
         lockedUntil = now + whiffLockout;
-    }
-
-    private static DLJ_ParryGrade Grade(DLJ_ParryProfile profile, float offset)
-    {
-        if (offset <= profile.PerfectWindow) return DLJ_ParryGrade.Perfect;
-        return offset <= profile.GoodWindow ? DLJ_ParryGrade.Good : DLJ_ParryGrade.Fail;
     }
 }

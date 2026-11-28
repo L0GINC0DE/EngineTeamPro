@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class KTH_DefenseStats : MonoBehaviour
 {
-    [Tooltip("판정 달성률 1일 때 줄어드는 피해 비율")]
+    [Tooltip("패링으로 피해 경감에 성공했을 때 줄어드는 비율")]
     [Range(0, 1)] public float maxReduction = 0.5f;
 
     [Header("방어력")]
@@ -18,7 +18,7 @@ public class KTH_DefenseStats : MonoBehaviour
     public float takenModifier;
 
     [Header("몸 UI 유틸")]
-    [Tooltip("대성공·일반 성공 허용 시간에 곱해지는 배율")]
+    [Tooltip("패링 허용 시간에 곱해지는 배율")]
     [Min(0)] public float timingWindowScale = 1f;
 
     [Tooltip("최소 피해 (미정, 0이면 방어력으로 완전히 막힐 수 있음)")]

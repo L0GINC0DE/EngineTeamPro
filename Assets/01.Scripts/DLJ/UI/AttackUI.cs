@@ -1,4 +1,5 @@
 public class AttackUI : ActionUI
 {
-    protected override PlayerAction CreateAction() => new AttackAction();
+    private static readonly AttackAction action = new();
+    protected override IPlayerAction Action => action;
 }

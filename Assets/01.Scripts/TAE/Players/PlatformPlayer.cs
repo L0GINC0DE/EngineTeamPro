@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 
 namespace _01.Scripts.TAE.Players
 {
-    [RequireComponent(typeof(DLJ_Parry))]
+    [RequireComponent(typeof(Parry))]
     public class PlatformPlayer : MonoBehaviour, IDamageable
     {
         public PlayerInputReader InputCompo { get; private set; }
@@ -20,7 +20,7 @@ namespace _01.Scripts.TAE.Players
         public GimmickController GimmickCompo { get; private set; }
 
         private ShieldGimmick gimmickShield;
-        private DLJ_Parry parry;
+        private Parry parry;
         public bool HasGimmickShield => gimmickShield != null;
         public float GimmickMoveMultiplier { get; private set; } = 1f;
 
@@ -70,7 +70,7 @@ namespace _01.Scripts.TAE.Players
             InputCompo = GetComponent<PlayerInputReader>();
             MoveCompo = GetComponentInChildren<AgentMovement>();
             HealthCompo = GetComponent<HealthModule>();
-            if (!TryGetComponent(out parry)) parry = gameObject.AddComponent<DLJ_Parry>();
+            if (!TryGetComponent(out parry)) parry = gameObject.AddComponent<Parry>();
             WeaponCompo = GetComponentInChildren<WeaponHolder>();
             InteractCompo = GetComponentInChildren<Interactor>();
             AnimCompo = GetComponentInChildren<PlayerAnimator>();
@@ -117,7 +117,7 @@ namespace _01.Scripts.TAE.Players
             FlipController(moveInput.x);
 
             if (Keyboard.current.tKey.wasPressedThisFrame)
-                ApplyDamage(1, Vector2.zero, DLJ_ParryProfile.Default, null, transform.position + Vector3.right,
+                ApplyDamage(1, Vector2.zero, ParryProfile.Default, null, transform.position + Vector3.right,
                     applyKnockback: false);
 
             if (Keyboard.current.cKey.wasPressedThisFrame)
@@ -128,10 +128,10 @@ namespace _01.Scripts.TAE.Players
 
         public void ApplyDamage(int dmg, Vector2 kbPower)
         {
-            ApplyDamage(dmg, kbPower, DLJ_ParryProfile.Default, null, transform.position + Vector3.right);
+            ApplyDamage(dmg, kbPower, ParryProfile.Default, null, transform.position + Vector3.right);
         }
 
-        public void ApplyDamage(int dmg, Vector2 kbPower, DLJ_ParryProfile profile, HealthModule attacker, Vector3 hitFrom,
+        public void ApplyDamage(int dmg, Vector2 kbPower, ParryProfile profile, HealthModule attacker, Vector3 hitFrom,
             bool applyKnockback = true)
         {
             if (HealthCompo.IsDead) return;
@@ -140,11 +140,9 @@ namespace _01.Scripts.TAE.Players
             if (HasGimmickShield && attackFromFront)
                 return;
 
-            parry.JudgeContact(profile, false, grade =>
+            parry.JudgeContact(profile, false, succeeded =>
             {
-                bool perfect = grade == DLJ_ParryGrade.Perfect;
-                float achievement = grade == DLJ_ParryGrade.Fail ? 0f : perfect ? 1f : DLJ_ParryProfile.GoodWeight;
-                var outcome = profile.Resolve(dmg, achievement, perfect);
+                var outcome = profile.Resolve(dmg, succeeded);
                 float takenCoefficient = TryGetComponent(out KTH_DefenseStats stats) ? stats.TakenCoefficient : 1f;
                 int damage = Mathf.RoundToInt(dmg * outcome.damageMultiplier * takenCoefficient);
 
