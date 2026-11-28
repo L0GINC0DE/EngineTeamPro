@@ -8,9 +8,16 @@ public class KTH_Boss : KTH_Enemy
     [SerializeField]private Transform _target;
     [SerializeField] private bool useManagedTurns;
 
+    [Header("패턴 순서")]
+    [Tooltip("켜면 patterns 중에서 랜덤으로 고른다. 끄면 순서대로")]
+    [SerializeField] private bool randomOrder = true;
+    [Tooltip("랜덤일 때 같은 패턴이 연속으로 나오지 않게")]
+    [SerializeField] private bool noRepeat = true;
+
     public Transform target => _target;
     public bool UsesManagedTurns => useManagedTurns;
-    int index;
+    int index = -1; // -1 = 아직 안 뽑음
+    private int lastIndex = -1;
     private KTH_BossAction reserved;
     private bool reservedEnhanced;
 
@@ -28,8 +35,23 @@ public class KTH_Boss : KTH_Enemy
         get
         {
             if (reserved != null) return reserved;
-            return patterns.Count == 0 ? null : patterns[index % patterns.Count];
+            if (patterns.Count == 0) return null;
+            if (randomOrder && index < 0) index = PickRandomIndex();
+            return patterns[Mathf.Max(0, index) % patterns.Count];
         }
+    }
+
+    private int PickRandomIndex()
+    {
+        var candidates = new List<int>();
+        for (int i = 0; i < patterns.Count; i++)
+        {
+            if (patterns[i] == null) continue;
+            if (noRepeat && i == lastIndex && patterns.Count > 1) continue;
+            candidates.Add(i);
+        }
+        if (candidates.Count == 0) return Mathf.Max(0, lastIndex);
+        return candidates[Random.Range(0, candidates.Count)];
     }
 
     public void Reserve(KTH_BossAction action, bool enhanced = false)
@@ -50,6 +72,7 @@ public class KTH_Boss : KTH_Enemy
 
     public void TakeTurn(Action onComplete)
     {
+        // NextAction으로 미리 본 패턴을 그대로 쓴다 (예고와 실제가 다르지 않게)
         KTH_BossAction action = NextAction;
         bool enhanced = false;
         if (reserved != null)
@@ -60,7 +83,10 @@ public class KTH_Boss : KTH_Enemy
         }
         else if (patterns.Count > 0)
         {
-            index = (index + 1) % patterns.Count;
+            index = Mathf.Max(0, index) % patterns.Count;
+            lastIndex = index;
+            // 랜덤이면 다음 턴에 새로 뽑고, 아니면 순서대로 다음 칸
+            index = randomOrder ? -1 : (index + 1) % patterns.Count;
         }
 
         if (action != null) action.ExecuteTurn(this, enhanced, onComplete);

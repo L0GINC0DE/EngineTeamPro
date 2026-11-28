@@ -24,6 +24,9 @@ public class Parry : MonoBehaviour
 
     private readonly List<(float expiresAt, Action<bool> judge)> pending = new();
 
+    /// <summary>패리 키를 누르고 있는지 (홀딩 패턴용)</summary>
+    public bool IsHolding => parryKey != KeyCode.None && Input.GetKey(parryKey);
+
     protected virtual void Update()
     {
         if (parryKey != KeyCode.None && Input.GetKeyDown(parryKey))
