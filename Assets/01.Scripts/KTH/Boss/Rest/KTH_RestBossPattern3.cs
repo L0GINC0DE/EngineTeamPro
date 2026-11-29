@@ -25,7 +25,7 @@ public class KTH_RestBossPattern3 : KTH_BossAction
     [Header("폭발 연타")]
     [SerializeField] private KTH_AttackBundle bundle = new()
     {
-        baseDamage = 30, inputCount = 10, perfectWindow = 0.15f, goodWindow = 0.25f
+        baseDamage = 30, inputCount = 10, parryWindow = 0.15f
     };
     [SerializeField] private KTH_BombStyle style = new();
 

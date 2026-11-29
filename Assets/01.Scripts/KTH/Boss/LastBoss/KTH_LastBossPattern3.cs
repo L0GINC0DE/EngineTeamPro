@@ -60,11 +60,14 @@ public class KTH_LastBossPattern3 : KTH_BossAction
 
     private void Rest(KTH_DefenseResult result)
     {
-        if (result.achievement >= interruptThreshold)
-            throw new KTH_RestInterruptedException(result.achievement);
+        float achievement = result.succeeded ? 1f : 0f;
+        if (achievement >= interruptThreshold)
+            throw new KTH_RestInterruptedException(achievement);
 
-        float ratio = 1f - maxHealReduction * result.achievement;
-        hm.Heal(Mathf.RoundToInt(healAmount * ratio));
+        float ratio = 1f - maxHealReduction * achievement;
+        int amount = Mathf.RoundToInt(healAmount * ratio);
+        hm.Heal(amount);
+        Debug.Log($"[휴식] 패링 {(result.succeeded ? "성공" : "실패")} → 회복 {amount}");
     }
 
     private void Desperate(KTH_Boss kthBoss)

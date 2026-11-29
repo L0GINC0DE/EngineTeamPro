@@ -14,13 +14,18 @@ public class PlayerTurnPresentation : MonoBehaviour
     [SerializeField, Min(0f)] private float transitionDuration = 0.3f;
 
     private Vector2 originalTextBarPosition;
+    private Transform originalTextBarParent;
     private float[] originalUnitY;
     private bool showingPlayerTurn;
-    private Sequence movementSequence;
+    private bool TextBarInPlace => textBar != null && textBar.parent == originalTextBarParent;
 
     private void Awake()
     {
-        if (textBar != null) originalTextBarPosition = textBar.anchoredPosition;
+        if (textBar != null)
+        {
+            originalTextBarParent = textBar.parent;
+            originalTextBarPosition = textBar.anchoredPosition;
+        }
 
         if (battleUnits == null) battleUnits = new Transform[0];
         originalUnitY = new float[battleUnits.Length];
@@ -42,15 +47,12 @@ public class PlayerTurnPresentation : MonoBehaviour
 
     private void MoveToTurnPosition(bool isPlayerTurn)
     {
-        movementSequence?.Kill();
-        movementSequence = DOTween.Sequence()
-            .SetUpdate(UpdateType.Late)
-            .OnKill(() => movementSequence = null);
+        DOTween.Kill(this);
 
-        if (textBar != null)
+        if (TextBarInPlace)
         {
             Vector2 target = isPlayerTurn ? textBarTargetPosition : originalTextBarPosition;
-            movementSequence.Join(textBar.DOAnchorPos(target, transitionDuration).SetEase(Ease.OutQuart));
+            PlayMove(textBar.DOAnchorPos(target, transitionDuration));
         }
 
         float rise = isPlayerTurn ? unitRise : 0f;
@@ -58,19 +60,22 @@ public class PlayerTurnPresentation : MonoBehaviour
         {
             Transform unit = battleUnits[i];
             if (unit != null)
-                movementSequence.Join(unit.DOMoveY(originalUnitY[i] + rise, transitionDuration)
-                    .SetEase(Ease.OutQuart));
+                PlayMove(unit.DOMoveY(originalUnitY[i] + rise, transitionDuration));
         }
+    }
 
-        if (transitionDuration <= 0f) movementSequence.Complete();
+    private void PlayMove(Tween tween)
+    {
+        tween.SetId(this).SetUpdate(UpdateType.Late).SetEase(Ease.OutQuart);
+        if (transitionDuration <= 0f) tween.Complete();
     }
 
     private void OnDisable()
     {
-        movementSequence?.Kill();
+        DOTween.Kill(this);
         showingPlayerTurn = false;
 
-        if (textBar != null) textBar.anchoredPosition = originalTextBarPosition;
+        if (TextBarInPlace) textBar.anchoredPosition = originalTextBarPosition;
 
         for (int i = 0; i < battleUnits.Length; i++)
         {

@@ -85,6 +85,7 @@ public class KTH_RestBossPattern2 : KTH_BossAction
     {
         return KTH_Throw.Judge(boss, current, branch.position, maxParry, r =>
         {
+            Debug.Log($"[화차] {parried + 1}번째 패링 {(r.succeeded ? "성공" : "실패")}");
             if (!r.parried)
             {
                 End(onComplete);

@@ -6,6 +6,7 @@ using _01.Scripts.TAE;
 using _01.Scripts.TAE.Agents;
 using _01.Scripts.TAE.Managers;
 using NUnit.Framework;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
@@ -154,12 +155,17 @@ public class EquippedUITests
         Set(presentation,"textBarTargetPosition",new Vector2(0,-405));
         Set(presentation,"transitionDuration",.15f);
         go.SetActive(true);
-        typeof(PlayerTurnPresentation).GetMethod("MoveToTurnPosition",Private).Invoke(presentation,new object[]{true});
+        var move = typeof(PlayerTurnPresentation).GetMethod("MoveToTurnPosition", Private);
+        move.Invoke(presentation, new object[]{true});
         yield return new WaitForSeconds(.02f);
         var view = View(palette.transform); view.Attach(ui);
         yield return new WaitForSeconds(.2f);
         Assert.That(((RectTransform)ui.transform).anchoredPosition, Is.EqualTo(Vector2.zero),
             "An existing turn tween must not drag the equipped dialogue away from its slot");
+        move.Invoke(presentation, new object[]{false});
+        yield return new WaitForSeconds(.2f);
+        Assert.That(((RectTransform)ui.transform).anchoredPosition, Is.EqualTo(Vector2.zero),
+            "The next turn must also leave the equipped dialogue in its slot");
     }
 
     [UnityTest] public IEnumerator SelectionKeepsEquippedActionsUsableAndRestoresOnNextTurn()
@@ -204,7 +210,7 @@ public class EquippedUITests
         Assert.That(body.transform.parent, Is.EqualTo(palette.transform));
     }
 
-    [UnityTest] public IEnumerator NativeKeyboardNavigationReachesEquippedDefenseAndSubmitsIt()
+    [UnityTest] public IEnumerator HorizontalNavigationWrapsAndCanSubmitEquippedDefense()
     {
         var events = Make("EventSystem", typeof(EventSystem)).GetComponent<EventSystem>();
         var camera = Make("Camera", typeof(Camera)).GetComponent<Camera>();
@@ -223,6 +229,7 @@ public class EquippedUITests
         canvas.scaleFactor = Screen.height / 1080f;
         var body = UI<DefendUI>(palette.transform); var weapon = UI<HealUI>(palette.transform);
         var top = UI<ActUI>(palette.transform); var bottom = UI<TextBarUI>(palette.transform);
+        bottom.gameObject.SetActive(false);
         ((RectTransform)top.transform).anchoredPosition = new Vector2(0, 432f);
         ((RectTransform)bottom.transform).anchoredPosition = new Vector2(0, -432f);
         var anchor = Make("Player UI anchor").transform; anchor.position = new Vector3(.46f,1.97f,0);
@@ -236,9 +243,12 @@ public class EquippedUITests
 
         manager.SelectPlayableUI(body); yield return null;
         events.SetSelectedGameObject(top.gameObject);
-        Move(events, MoveDirection.Down, Vector2.down);
+        Move(events, MoveDirection.Right, Vector2.right);
         Assert.That(events.currentSelectedGameObject, Is.EqualTo(body.gameObject),
-            "Down must reach the visible defense below, even while choosing a weapon");
+            "Right from the last available button must wrap to the equipped defense");
+        Move(events, MoveDirection.Left, Vector2.left);
+        Assert.That(events.currentSelectedGameObject, Is.EqualTo(top.gameObject));
+        Move(events, MoveDirection.Right, Vector2.right);
         ExecuteEvents.Execute(body.gameObject, new BaseEventData(events), ExecuteEvents.submitHandler);
         Assert.That(manager.CurrentStep, Is.EqualTo(SelectionStep.Weapon), "Focus must not equip the same UI twice");
         Assert.That(battle.IsPlayerTurn, Is.True);
@@ -249,25 +259,74 @@ public class EquippedUITests
         Assert.That(events.currentSelectedGameObject, Is.EqualTo(body.gameObject),
             "Left from the equipped weapon must reach the body with full-width buttons");
 
-        events.SetSelectedGameObject(top.gameObject); Move(events, MoveDirection.Down, Vector2.down);
-        Assert.That(events.currentSelectedGameObject, Is.EqualTo(body.gameObject));
+        Move(events, MoveDirection.Up, Vector2.up);
+        Assert.That(events.currentSelectedGameObject, Is.EqualTo(body.gameObject),
+            "Up must leave focus in place");
+        Move(events, MoveDirection.Down, Vector2.down);
+        Assert.That(events.currentSelectedGameObject, Is.EqualTo(body.gameObject),
+            "Down must leave focus in place");
         Move(events, MoveDirection.Right, Vector2.right);
         Assert.That(events.currentSelectedGameObject, Is.EqualTo(weapon.gameObject));
         Move(events, MoveDirection.Left, Vector2.left);
         Assert.That(events.currentSelectedGameObject, Is.EqualTo(body.gameObject));
-        Move(events, MoveDirection.Up, Vector2.up);
-        Assert.That(events.currentSelectedGameObject, Is.EqualTo(top.gameObject));
-        Move(events, MoveDirection.Down, Vector2.down);
-        Assert.That(body.GetComponent<Selectable>().navigation.mode, Is.EqualTo(Navigation.Mode.Automatic));
         ExecuteEvents.Execute(events.currentSelectedGameObject, new BaseEventData(events), ExecuteEvents.submitHandler);
         Assert.That(player.BodyUI, Is.SameAs(body));
         Assert.That(player.DefenseStats.isDefending, Is.True, "Keyboard submit must execute the equipped defense");
         Assert.That(battle.IsPlayerTurn, Is.False);
         yield return new WaitForSeconds(.1f);
         Assert.That(body.transform.parent, Is.EqualTo(palette.transform));
-        manager.enabled = false;
-        Assert.That(top.GetComponent<Selectable>().navigation.mode, Is.EqualTo(Navigation.Mode.Automatic));
-        Assert.That(body.GetComponent<Selectable>().navigation.mode, Is.EqualTo(Navigation.Mode.Automatic));
+    }
+
+    [Test] public void SettingsActionOpensTheCurrentPanelWithoutConsumingTheTurn()
+    {
+        var ui = UI<SettingUI>();
+        var settings = Make("Settings");
+        var destroyed = Make("Destroyed settings");
+        Set(ui, "settingsPanel", settings);
+        Set(ui, "destroyedPanel", destroyed);
+        IPlayerAction action = ui;
+
+        foreach (bool broken in new[] { false, true, false })
+        {
+            ui.SetDestroyed(broken);
+            Assert.That(action.PlayAction(null, null, null), Is.False);
+            Assert.That(settings.activeSelf, Is.EqualTo(!broken));
+            Assert.That(destroyed.activeSelf, Is.EqualTo(broken));
+        }
+    }
+
+    [Test] public void DialogueChoicesWrapHorizontally()
+    {
+        var dialogue = UI<TextBarUI>();
+        var text = Make("Choice text");
+        text.SetActive(false);
+        var label = text.AddComponent<TextMeshProUGUI>();
+        Set(dialogue, "dialogueText", label);
+        var menu = Make("Dialogue menu").AddComponent<DialogueActionMenu>();
+        Set(menu, "dialogue", dialogue);
+        var choiceType = typeof(DialogueActionMenu).GetNestedType("Choice", BindingFlags.NonPublic);
+        var choices = Array.CreateInstance(choiceType, 4);
+        for (int i = 0; i < choices.Length; i++)
+        {
+            var choice = Activator.CreateInstance(choiceType);
+            choiceType.GetField("label").SetValue(choice, $"Choice {i}");
+            choices.SetValue(choice, i);
+        }
+        Set(menu, "choices", choices);
+        menu.Open();
+        var move = typeof(DialogueActionMenu).GetMethod("Move", Private);
+
+        move.Invoke(menu, new object[] { Vector2.left });
+        StringAssert.Contains("> Choice 3", label.text);
+        move.Invoke(menu, new object[] { Vector2.right });
+        StringAssert.Contains("> Choice 0", label.text);
+        move.Invoke(menu, new object[] { Vector2.right });
+        move.Invoke(menu, new object[] { Vector2.right });
+        StringAssert.Contains("> Choice 2", label.text);
+        move.Invoke(menu, new object[] { Vector2.up });
+        StringAssert.Contains("> Choice 2", label.text);
+        move.Invoke(menu, new object[] { Vector2.down });
+        StringAssert.Contains("> Choice 2", label.text);
     }
 
     static void Move(EventSystem events, MoveDirection direction, Vector2 vector)

@@ -50,7 +50,7 @@ public class KTH_Boss : KTH_Enemy
             candidates.Add(i);
         }
         if (candidates.Count == 0) return Mathf.Max(0, lastIndex);
-        return candidates[Random.Range(0, candidates.Count)];
+        return candidates[UnityEngine.Random.Range(0, candidates.Count)];
     }
 
     public void Reserve(KTH_BossAction action, bool enhanced = false)

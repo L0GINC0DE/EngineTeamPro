@@ -176,9 +176,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   parryOvershoot: 3
   overshootDuration: 0.3
 --- !u!114 &3083778433368719434
@@ -201,9 +199,7 @@ MonoBehaviour:
     damageCoefficient: 1
     parryable: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   count: 5
 --- !u!114 &1056229758221303873
 MonoBehaviour:

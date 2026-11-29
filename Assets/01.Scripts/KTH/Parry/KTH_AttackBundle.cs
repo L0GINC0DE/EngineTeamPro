@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [Serializable]
 public class KTH_AttackBundle
@@ -9,25 +10,27 @@ public class KTH_AttackBundle
     public float damageCoefficient = 1f;
 
     [Header("패링")]
-    public DLJ_ParryMode parryMode;
-    [HideInInspector] public bool parryable = true; // 예전 씬 값 (Legacy일 때만 씀)
+    [Tooltip("Legacy는 기존 씬의 패링 설정을 사용. Block은 완전 차단, Counter는 차단과 반격")]
+    public ParryMode parryMode;
+    [HideInInspector] public bool parryable = true;
+    [Tooltip("Counter 성공 시 적에게 들어가는 원래 공격 피해의 배율")]
     [Min(0)] public float counterMultiplier = 1f;
 
     [Header("타이밍")]
     [Min(1)] public int inputCount = 1;
-    [Range(0, 1)] public float goodCoefficient = 0.5f;
-    public float perfectWindow = 0.08f;
-    public float goodWindow = 0.2f;
+    [Tooltip("접촉 시점 앞뒤로 패링에 성공할 수 있는 시간(초)")]
+    [FormerlySerializedAs("perfectWindow"), Min(0)]
+    public float parryWindow = ParryProfile.DefaultWindow;
 
-    public bool ShowsParryTelegraph => Profile().mode is DLJ_ParryMode.Block or DLJ_ParryMode.Counter;
+    public bool ShowsParryTelegraph => Profile().mode is ParryMode.Block or ParryMode.Counter;
 
-    public DLJ_ParryProfile Profile(float windowScale = 1f)
+    public ParryProfile Profile(float windowScale = 1f)
     {
-        DLJ_ParryMode mode = parryMode;
-        if (mode == DLJ_ParryMode.Legacy)
-            mode = parryable ? DLJ_ParryMode.Block : DLJ_ParryMode.Reduce;
+        ParryMode mode = parryMode;
+        if (mode == ParryMode.Legacy)
+            mode = parryable ? ParryMode.Block : ParryMode.Reduce;
 
         windowScale = Mathf.Max(0, windowScale);
-        return new DLJ_ParryProfile(mode, perfectWindow * windowScale, goodWindow * windowScale, counterMultiplier);
+        return new ParryProfile(mode, parryWindow * windowScale, counterMultiplier);
     }
 }

@@ -16,7 +16,7 @@ public class Player : MonoBehaviour
     private TurnManager turnManager;
     public bool CanAct => isActiveAndEnabled && BattleUnit != null && BattleUnit.IsAlive
         && turnManager != null && turnManager.isActiveAndEnabled && !turnManager.BattleEnded
-        && turnManager.IsPlayerTurn && turnManager.CurrentUnit == BattleUnit;
+        && turnManager.CanPlayerAct && turnManager.CurrentUnit == BattleUnit;
 
     private void Awake()
     {

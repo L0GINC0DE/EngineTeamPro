@@ -1,8 +1,8 @@
 using _01.Scripts.TAE.Managers;
 
-public class DefendAction : PlayerAction
+public class DefendAction : IPlayerAction
 {
-    public override bool PlayAction(Player owner, PlayableUI playerUI, PlayableUI weaponUI)
+    public bool PlayAction(Player owner, PlayableUI playerUI, PlayableUI weaponUI)
     {
         if (owner == null || !owner.CanAct) return false;
 

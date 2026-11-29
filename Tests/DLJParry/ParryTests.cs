@@ -11,26 +11,37 @@ public class ParryTests
     {
         var attack = new KTH_AttackBundle { baseDamage = 20f, parryable = false };
 
-        var result = KTH_DefenseCalculator.Calculate(attack, 1, 0, 0, 1, null);
+        var result = KTH_DefenseCalculator.Calculate(attack, true, 1, null);
 
         Assert.That(result.damage, Is.EqualTo(10));
+        Assert.That(result.succeeded, Is.True);
         Assert.That(result.parried, Is.False);
     }
 
-    [TestCase(DLJ_ParryMode.Unparryable, 1, 0, 20, 0)]
-    [TestCase(DLJ_ParryMode.Block, 1, 0, 0, 0)]
-    [TestCase(DLJ_ParryMode.Block, 0, 1, 15, 0)]
-    [TestCase(DLJ_ParryMode.Reduce, 1, 0, 10, 0)]
-    [TestCase(DLJ_ParryMode.Counter, 1, 0, 0, 30)]
-    [TestCase(DLJ_ParryMode.Counter, 0, 1, 15, 0)]
-    public void AttackModeControlsDamageAndCounter(DLJ_ParryMode mode, int perfect, int good,
+    [TestCase(DLJ_ParryMode.Unparryable, true, 20, 0)]
+    [TestCase(DLJ_ParryMode.Block, true, 0, 0)]
+    [TestCase(DLJ_ParryMode.Block, false, 20, 0)]
+    [TestCase(DLJ_ParryMode.Reduce, true, 10, 0)]
+    [TestCase(DLJ_ParryMode.Reduce, false, 20, 0)]
+    [TestCase(DLJ_ParryMode.Counter, true, 0, 30)]
+    [TestCase(DLJ_ParryMode.Counter, false, 20, 0)]
+    public void AttackModeControlsDamageAndCounter(DLJ_ParryMode mode, bool succeeded,
         int playerDamage, int counterDamage)
     {
         var attack = new KTH_AttackBundle { baseDamage = 20, parryMode = mode, counterMultiplier = 1.5f };
-        var result = KTH_DefenseCalculator.Calculate(attack, perfect, good, 0, 1, null);
+        var result = KTH_DefenseCalculator.Calculate(attack, succeeded, 1, null);
 
         Assert.That(result.damage, Is.EqualTo(playerDamage));
         Assert.That(result.counterDamage, Is.EqualTo(counterDamage));
+    }
+
+    [Test]
+    public void SerializedParryWindowAppliesToBothAttackSettings()
+    {
+        const string attack = "{\"parryWindow\":0.12}";
+
+        Assert.That(JsonUtility.FromJson<KTH_AttackBundle>(attack).Profile().Window, Is.EqualTo(0.12f));
+        Assert.That(JsonUtility.FromJson<DLJ_ParryProfile>(attack).Window, Is.EqualTo(0.12f));
     }
 
     [Test]
@@ -74,7 +85,7 @@ public class ParryTests
             var parry = defender.AddComponent<KTH_ParryModule>();
             var attack = new KTH_AttackBundle
             {
-                baseDamage = 20, inputCount = 2, perfectWindow = 0.04f, goodWindow = 0.04f
+                baseDamage = 20, inputCount = 2, parryWindow = 0.04f
             };
             parry.Press();
             var incoming = parry.BeginBundle(attack, 1, Vector3.right);
@@ -84,7 +95,7 @@ public class ParryTests
 
             yield return new WaitForSeconds(0.08f);
             yield return null;
-            Assert.That(health.CurrentHealth, Is.EqualTo(35));
+            Assert.That(health.CurrentHealth, Is.EqualTo(30));
         }
         finally
         {
@@ -124,14 +135,14 @@ public class ParryTests
         {
             var parry = defender.AddComponent<DLJ_Parry>();
             var profile = new DLJ_ParryProfile(DLJ_ParryMode.Block);
-            DLJ_ParryGrade? grade = null;
+            bool? succeeded = null;
 
             parry.Press();
-            parry.JudgeContact(profile, false, result => grade = result);
-            Assert.That(grade, Is.EqualTo(DLJ_ParryGrade.Perfect));
+            parry.JudgeContact(profile, false, result => succeeded = result);
+            Assert.That(succeeded, Is.True);
 
-            parry.JudgeContact(profile, false, result => grade = result);
-            Assert.That(grade, Is.EqualTo(DLJ_ParryGrade.Fail));
+            parry.JudgeContact(profile, false, result => succeeded = result);
+            Assert.That(succeeded, Is.False);
         }
         finally
         {

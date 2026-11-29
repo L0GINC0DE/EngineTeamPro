@@ -946,9 +946,7 @@ MonoBehaviour:
     parryable: 0
     counterMultiplier: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   count: 5
   style:
     travelTime: 0.6

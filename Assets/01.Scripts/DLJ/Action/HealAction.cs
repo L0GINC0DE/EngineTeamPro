@@ -2,9 +2,9 @@ using _01.Scripts.TAE.Agents;
 using _01.Scripts.TAE.Managers;
 using UnityEngine;
 
-public class HealAction : PlayerAction
+public class HealAction : IPlayerAction
 {
-    public override bool PlayAction(Player owner, PlayableUI playerUI, PlayableUI weaponUI)
+    public bool PlayAction(Player owner, PlayableUI playerUI, PlayableUI weaponUI)
     {
         if (owner == null || !owner.CanAct) return false;
 

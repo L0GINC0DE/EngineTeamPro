@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TextBarUI : ActionUI
+public class TextBarUI : DisplayActionUI
 {
     private enum Message
     {
@@ -36,7 +36,7 @@ public class TextBarUI : ActionUI
     private (string template, string step, int hp, int maxHp, int stacks)? lastStatus;
     private (BattleUnit enemy, string name, string template) lastAttack;
     private PlayableUI lastButton;
-    private (string format, int attack, int defend, int utility) lastStats;
+    private (string format, string name, int attack, int defend, int utility) lastStats;
     private (BattleUnit enemy, string text) attackOverride;
     private Message message;
     private float nextMessageAt;
@@ -52,7 +52,7 @@ public class TextBarUI : ActionUI
         }
     }
 
-    protected override PlayerAction CreateAction() => new TextBarAction(this);
+    protected override void Display() => Show();
 
     private void Awake()
     {
@@ -77,9 +77,13 @@ public class TextBarUI : ActionUI
         var attack = (enemy: nextEnemy, name: nextEnemy != null ? nextEnemy.name : string.Empty,
             template: AttackText(nextEnemy));
 
-        (string format, int attack, int defend, int utility) buttonStats = default;
+        (string format, string name, int attack, int defend, int utility) buttonStats = default;
         if (focused != null && focused.UISo != null)
-            buttonStats = (focusStats, focused.Attack, focused.Defend, focused.Utility);
+        {
+            var ui = focused.UISo;
+            string uiName = string.IsNullOrWhiteSpace(ui.displayName) ? ui.uiType.ToString() : ui.displayName;
+            buttonStats = (focusStats, uiName, focused.Attack, focused.Defend, focused.Utility);
+        }
 
         bool attackChanged = lastStatus == null || lastAttack != attack;
         bool statusChanged = lastStatus != playerStatus;
@@ -118,7 +122,8 @@ public class TextBarUI : ActionUI
             Message.Attack => attack.template.Replace("{enemy}", attack.name),
             Message.Stats => buttonStats.format.Replace("{attack}", buttonStats.attack.ToString())
                 .Replace("{defend}", buttonStats.defend.ToString())
-                .Replace("{utility}", buttonStats.utility.ToString()),
+                .Replace("{utility}", buttonStats.utility.ToString())
+                .Replace("{ui}", buttonStats.name),
             _ => (playerStatus.template ?? string.Empty).Replace("{hp}", playerStatus.hp.ToString())
                 .Replace("{maxHp}", playerStatus.maxHp.ToString())
                 .Replace("{step}", playerStatus.step ?? string.Empty)
