@@ -16,6 +16,7 @@ public class KTH_Boss : KTH_Enemy
 
     public Transform target => _target;
     public bool UsesManagedTurns => useManagedTurns;
+    public void EnableManagedTurns() => useManagedTurns = true;
     int index = -1; // -1 = 아직 안 뽑음
     private int lastIndex = -1;
     private KTH_BossAction reserved;

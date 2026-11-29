@@ -295,6 +295,42 @@ public class EquippedUITests
         }
     }
 
+    [UnityTest] public IEnumerator DialoguePreviewAndReminderAdvanceWhileGameTimeIsPaused()
+    {
+        var dialogue = UI<TextBarUI>();
+        var text = Make("Dialogue text");
+        text.SetActive(false);
+        var label = text.AddComponent<TextMeshProUGUI>();
+        Set(dialogue, "dialogueText", label);
+        Set(dialogue, "nextAttack", "Incoming attack");
+        Set(dialogue, "focusStats", "Attack {attack}");
+        Set(dialogue, "attackPreviewSeconds", .1f);
+        Set(dialogue, "attackReminderSeconds", .1f);
+        var focused = UI<AttackUI>();
+        var enemy = Make("Enemy").AddComponent<BattleUnit>();
+
+        float previousTimeScale = Time.timeScale;
+        try
+        {
+            Time.timeScale = 0f;
+            dialogue.Refresh(enemy, focused);
+            Assert.That(label.text, Is.EqualTo("Incoming attack"));
+            yield return new WaitForSecondsRealtime(.2f);
+            dialogue.Refresh(enemy, focused);
+            Assert.That(label.text, Is.EqualTo($"Attack {focused.Attack}"));
+            yield return new WaitForSecondsRealtime(.2f);
+            dialogue.Refresh(enemy, focused);
+            Assert.That(label.text, Is.EqualTo("Incoming attack"));
+            yield return new WaitForSecondsRealtime(.2f);
+            dialogue.Refresh(enemy, focused);
+            Assert.That(label.text, Is.EqualTo("Incoming attack"));
+        }
+        finally
+        {
+            Time.timeScale = previousTimeScale;
+        }
+    }
+
     [Test] public void DialogueChoicesWrapHorizontally()
     {
         var dialogue = UI<TextBarUI>();
