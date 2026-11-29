@@ -8,7 +8,7 @@ public class Pattern6Data
 {
     public float chargeTime = 1.2f;
     public float beamDuration = 2.5f;
-    public float beamWidth = 6f;
+    public float beamWidth = 9f;
     [Range(0, 1)] public float successRatio = 0.8f;
     public float tickInterval = 0.25f;
     public int tickDamage = 5;
@@ -169,10 +169,12 @@ public class KTH_LastBossPattern6 : KTH_BossAction
     {
         if (beam == null) return;
 
-        // 막히면 거기서 끊고 아니면 끝까지
-        bool blocked = hitPlayer ? holding : shot.hit;
-        beam.Aim(shot.from, shot.dir, blocked ? shot.distance : shot.maxDistance);
-        beam.SetImpact(blocked);
+        // 플레이어가 막으면 플레이어 뒤로 갈라져서 끝까지, 다른 거에 막히면 거기서 끊음
+        bool parting = hitPlayer && holding;
+        bool cut = shot.hit && !hitPlayer;
+        beam.Aim(shot.from, shot.dir, cut ? shot.distance : shot.maxDistance);
+        beam.SetSplit(parting ? shot.distance : -1f);
+        beam.SetImpact(parting || cut);
 
         float grow = Mathf.Clamp01(Mathf.Min(elapsed, p6d.beamDuration - elapsed) / GrowTime);
         beam.SetWidth(p6d.beamWidth * grow);

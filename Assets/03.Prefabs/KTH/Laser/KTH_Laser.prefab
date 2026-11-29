@@ -55,6 +55,12 @@ MonoBehaviour:
   sparks: {fileID: 8552324891173222863}
   impact: {fileID: 2822026297898698585}
   rootLength: 2
+  startRatio: 0.35
+  flareLength: 10
+  splitOffset: 0
+  splitStartGap: 0
+  splitAngle: 30
+  openSpeed: 6
 --- !u!1 &2655107496123748337
 GameObject:
   m_ObjectHideFlags: 0
@@ -4895,7 +4901,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: de2940262014450f944fbf6d7e185b35, type: 2}
+  - {fileID: 2100000, guid: 46e66934a154459ba9ba024529961672, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5288,7 +5294,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -5341,7 +5347,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -10124,7 +10130,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -10177,7 +10183,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
