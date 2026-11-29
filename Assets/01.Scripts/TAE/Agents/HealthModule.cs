@@ -41,6 +41,13 @@ namespace _01.Scripts.TAE.Agents
             SetHealth(maxHealth);
         }
 
+        public void RestoreCheckpointHealth(int maximum, int remaining)
+        {
+            maxHealth = Mathf.Max(1, maximum);
+            initialized = true;
+            SetHealth(remaining);
+        }
+
         private void EnsureInitialized()
         {
             if (!initialized) ResetHealth();

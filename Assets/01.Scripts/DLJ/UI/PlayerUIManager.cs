@@ -91,7 +91,7 @@ public class PlayerUIManager : MonoBehaviour
 
         GameObject selected = EventSystem.current?.currentSelectedGameObject;
         PlayableUI focused = selected != null ? selected.GetComponent<PlayableUI>() : null;
-        dialogue.Refresh(player, TurnManager.Instance.GetFirstLivingEnemy(), CurrentStep, focused);
+        dialogue.Refresh(TurnManager.Instance.GetFirstLivingEnemy(), focused);
     }
 
     private void RestoreViews()

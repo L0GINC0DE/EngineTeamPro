@@ -9,7 +9,7 @@ public static class KTH_Knockback
         target.DOKill(true);
         float originY = target.position.y;
 
-        Sequence seq = DOTween.Sequence().SetTarget(target);
+        Sequence seq = DOTween.Sequence().SetTarget(target).SetLink(target.gameObject);
         seq.Append(target.DOMoveY(originY + dir * data.knockbackDistance, data.pushTime).SetEase(data.pushEase));
 
         if (data.returnToOrigin)

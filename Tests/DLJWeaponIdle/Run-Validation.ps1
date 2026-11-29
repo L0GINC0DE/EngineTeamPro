@@ -8,7 +8,11 @@ $spritePath = Join-Path $validationPath 'Assets/02.Sprites/DLJ'
 $weaponPath = Join-Path $spritePath 'Weapon'
 $scenePath = Join-Path $validationPath 'Assets/00.Scenes/DLJ'
 New-Item -ItemType Directory -Force -Path $runtimePath,$editorPath,$weaponPath,$scenePath,(Join-Path $validationPath 'Packages'),(Join-Path $validationPath 'ProjectSettings') | Out-Null
-Copy-Item -LiteralPath (Join-Path $repoPath 'Assets/01.Scripts/DLJ/PlayerAppearance.cs'),(Join-Path $repoPath 'Assets/01.Scripts/DLJ/PlayerAppearance.cs.meta'),(Join-Path $repoPath 'Assets/01.Scripts/DLJ/UI/PlayableUISO.cs') -Destination $runtimePath -Force
+foreach ($script in 'PlayerAppearance','PlayerWeaponAnimation','WeaponFlight','UI/PlayableUISO') {
+    $source = Join-Path $repoPath "Assets/01.Scripts/DLJ/$script.cs"
+    Copy-Item -LiteralPath $source,"$source.meta" -Destination $runtimePath -Force
+}
+Copy-Item -LiteralPath (Join-Path $repoPath 'Assets/Plugins/Demigiant/DOTween/DOTween.dll') -Destination $runtimePath -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'WeaponIdleValidation.cs') -Destination (Join-Path $editorPath 'DLJ_SwordIdleValidation.cs') -Force
 foreach ($name in @('PlayerBodyLibrary.asset','PlayerBodyLibrary.asset.meta')) {
     Copy-Item -LiteralPath (Join-Path $repoPath "Assets/02.Sprites/DLJ/$name") -Destination $spritePath -Force

@@ -374,6 +374,10 @@ PrefabInstance:
       propertyPath: hitEffect
       value: 
       objectReference: {fileID: 11400000, guid: 3658bf1799ac4600b618234e1543d4e2, type: 2}
+    - target: {fileID: 5625393187345020068, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
+      propertyPath: maxHealth
+      value: 500
+      objectReference: {fileID: 0}
     - target: {fileID: 5707167441772049063, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -624,8 +628,38 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4a04446fdc4144639aa565485545b688, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DLJ_WeaponAnimationEvents
-  appearance: {fileID: 1472282633}
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerWeaponAnimation
+  swordAttackOffset: {x: 0.41045415, y: -0.04}
+  onAttackShake:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1853343020}
+        m_TargetAssemblyTypeName: KTH_DamageEffectManager, Assembly-CSharp
+        m_MethodName: CameraShake
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0.15
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onAttackImpact:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1853343020}
+        m_TargetAssemblyTypeName: KTH_DamageEffectManager, Assembly-CSharp
+        m_MethodName: HitStop
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0.1
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &430314274
 GameObject:
   m_ObjectHideFlags: 0
@@ -1602,6 +1636,8 @@ MonoBehaviour:
   patterns: []
   _target: {fileID: 0}
   useManagedTurns: 0
+  randomOrder: 1
+  noRepeat: 1
 --- !u!4 &1355662933
 Transform:
   m_ObjectHideFlags: 0
@@ -1731,10 +1767,6 @@ MonoBehaviour:
     \uC900\uBE44\uC911"
   attackPreviewSeconds: 2
   attackReminderSeconds: 3
-  status: "HP {hp}/{maxHp}  \xB7  {step}"
-  bodyStep: 
-  weaponStep: 
-  actionStep: 
   focusStats: "\uD604\uC7AC UI: {ui}\n\uACF5\uACA9 {attack}  \xB7  \uBC29\uC5B4 {defend} 
     \xB7  \uC720\uD2F8 {utility}"
 --- !u!114 &1361962262
@@ -1993,38 +2025,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAppearance
   bodyRenderer: {fileID: 1472282634}
-  weaponRenderer: {fileID: 356703713}
-  swordAttackOffset: {x: 0.41045415, y: -0.04}
-  onAttackShake:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1853343020}
-        m_TargetAssemblyTypeName: KTH_DamageEffectManager, Assembly-CSharp
-        m_MethodName: CameraShake
-        m_Mode: 4
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0.15
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onAttackImpact:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1853343020}
-        m_TargetAssemblyTypeName: KTH_DamageEffectManager, Assembly-CSharp
-        m_MethodName: HitStop
-        m_Mode: 4
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0.1
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  weapon: {fileID: 356703715}
   attackOffset: {x: -0.2, y: -0.1}
   defendOffset: {x: 0, y: -0.1}
   actOffset: {x: 0.3, y: 0}
@@ -2898,7 +2899,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f981329e5b424833ac67dd0731280433, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DLJ_BattleSetup
-  turnManager: {fileID: 436986675}
   enemies:
   - {fileID: 810000000000000018}
 --- !u!114 &810000000000000005
@@ -2941,7 +2941,7 @@ MonoBehaviour:
   OnHitEvent:
     m_PersistentCalls:
       m_Calls: []
-  maxHealth: 50
+  maxHealth: 500
   currentHealth: 0
   hitEffect: {fileID: 0}
 --- !u!114 &810000000000000008
@@ -3149,10 +3149,11 @@ MonoBehaviour:
   OnParryEvent:
     m_PersistentCalls:
       m_Calls: []
-  parryKey: 102
+  parryKey: 106
   whiffLockout: 0.3
   whiffWindow: 0.2
   parryEffect: {fileID: 0}
+  parryShakeStrength: 0.08
 --- !u!1 &810000000000000021 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 883226423338946787, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
@@ -3456,7 +3457,7 @@ GameObject:
   - component: {fileID: 810000000000000162}
   - component: {fileID: 810000000000000163}
   m_Layer: 0
-  m_Name: Battle Cinemachine Camera
+  m_Name: Cinemachine Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
