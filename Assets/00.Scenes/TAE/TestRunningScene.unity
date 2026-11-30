@@ -338,8 +338,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b6c5f74dcb44d488002a8cfa688073a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Test.TestBulletFire
-  bulletPrefab: {fileID: 100004, guid: 299ae96a20ae48f2b720df267c035421, type: 3}
+  bulletPrefabs: []
   fireHeight: {fileID: 1281154732}
+  fireInterval: 1.5
 --- !u!1 &165824288
 GameObject:
   m_ObjectHideFlags: 0
@@ -477,6 +478,51 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 132423576}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &572306391
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 572306393}
+  - component: {fileID: 572306392}
+  m_Layer: 0
+  m_Name: PoolManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &572306392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572306391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caa0da2dbb634515991a5bfe1b887948, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Systems.PoolManager
+  poolingList: {fileID: 11400000, guid: 3369990f61af4954a9340286adf63101, type: 2}
+--- !u!4 &572306393
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572306391}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.13112, y: -0.12191, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &819837405
 GameObject:
@@ -1148,6 +1194,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1922242375
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1922242377}
+  - component: {fileID: 1922242376}
+  m_Layer: 0
+  m_Name: PatternRunner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1922242376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922242375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6621d810d2a52b14f8ac0bff997e3e8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Combat.Patterns.PatternRunner
+  duration: 15
+  spawnCutoffTime: 13.95
+  slots:
+  - delayAfterPrevious: 0
+    pattern: {fileID: 11400000, guid: 23ddc061d6dbec34cbc37470a970ec9b, type: 2}
+  - delayAfterPrevious: 1.5
+    pattern: {fileID: 11400000, guid: 23ddc061d6dbec34cbc37470a970ec9b, type: 2}
+  targetCamera: {fileID: 150699556}
+  autoStart: 1
+--- !u!4 &1922242377
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922242375}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.13112, y: -0.12191, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7307000000000000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -1250,37 +1349,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Managers.UIManager
   holderLayer: {fileID: 0}
   damagePrefab: {fileID: 0}
-  clothUI: {fileID: 0}
-  selectUI: {fileID: 0}
-  selectGroup:
-    weaponSelectUI: {fileID: 0}
-    bodySelectUI: {fileID: 0}
-  slotGroup:
-    weaponSlot: {fileID: 0}
-    bodySlot: {fileID: 0}
-  bodyBtn: {fileID: 0}
   runningPlayer: {fileID: 7307000000000000005}
   runningUiOptions:
-  - type: 4
-    weaponData: {fileID: 11400000, guid: 75d0dc22d5e64c54a5f9cf6f54785e15, type: 2}
+  - weaponData: {fileID: 11400000, guid: 75d0dc22d5e64c54a5f9cf6f54785e15, type: 2}
     skill: {fileID: 11400000, guid: a6f44f37d248430cb9c30621fab28069, type: 2}
-  - type: 5
-    weaponData: {fileID: 11400000, guid: de49aeeed2b247bc9ef662b4f1711496, type: 2}
+  - weaponData: {fileID: 11400000, guid: de49aeeed2b247bc9ef662b4f1711496, type: 2}
     skill: {fileID: 11400000, guid: bd8be99ec7aa4259b3d1fe43d56f0c39, type: 2}
-  - type: 0
-    weaponData: {fileID: 11400000, guid: f05445873c529814e8e567a3c7361398, type: 2}
+  - weaponData: {fileID: 11400000, guid: f05445873c529814e8e567a3c7361398, type: 2}
     skill: {fileID: 11400000, guid: 97810f3bbfeb4e85bface41819921c30, type: 2}
-  - type: 1
-    weaponData: {fileID: 11400000, guid: 2895fac2b721f31499aa5deb5cb30212, type: 2}
+  - weaponData: {fileID: 11400000, guid: 2895fac2b721f31499aa5deb5cb30212, type: 2}
     skill: {fileID: 11400000, guid: 2a54e10616a04ad7adcd4e2c6c469b5c, type: 2}
-  - type: 2
-    weaponData: {fileID: 11400000, guid: c5359c57167e90748880b20a0c06cedd, type: 2}
+  - weaponData: {fileID: 11400000, guid: c5359c57167e90748880b20a0c06cedd, type: 2}
     skill: {fileID: 11400000, guid: 9df40fc2ed6643468b075b9894c8e752, type: 2}
-  - type: 6
-    weaponData: {fileID: 11400000, guid: 28f5082a7c41459696c1b004055424cc, type: 2}
+  - weaponData: {fileID: 11400000, guid: 28f5082a7c41459696c1b004055424cc, type: 2}
     skill: {fileID: 11400000, guid: d2c462c7637f4805bcc14d27d0f3e584, type: 2}
-  - type: 3
-    weaponData: {fileID: 11400000, guid: 9e7a5e1a4734ae84d90b2f5756b4c29d, type: 2}
+  - weaponData: {fileID: 11400000, guid: 9e7a5e1a4734ae84d90b2f5756b4c29d, type: 2}
     skill: {fileID: 11400000, guid: 274ee1bcfe304c4cb11c6d853a5fd168, type: 2}
   uiIcons:
   - {fileID: 7307000000000000023}
@@ -2176,6 +2259,10 @@ PrefabInstance:
       propertyPath: m_SpriteHash
       value: 878028019
       objectReference: {fileID: 0}
+    - target: {fileID: 1461935737092193267, guid: c023afe7c49d46f89525ba7302e0ad53, type: 3}
+      propertyPath: m_CategoryHash
+      value: 1.0429618e-14
+      objectReference: {fileID: 0}
     - target: {fileID: 1857171658087177315, guid: c023afe7c49d46f89525ba7302e0ad53, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -2272,3 +2359,5 @@ SceneRoots:
   - {fileID: 960271289}
   - {fileID: 132423576}
   - {fileID: 7307000000000000001}
+  - {fileID: 1922242377}
+  - {fileID: 572306393}

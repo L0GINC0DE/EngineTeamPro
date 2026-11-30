@@ -106,6 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7feb2a4aafa7ca345b93446c99f67e9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Combat.ParryBullet
+  <Item>k__BackingField: {fileID: 11400000, guid: 38165a4c3eccc6e45a7178f42a2489ac, type: 2}
   damageCaster: {fileID: 100003}
   speed: 6.498333
   damage: 1

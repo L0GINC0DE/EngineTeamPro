@@ -1,22 +1,32 @@
+using _01.Scripts.TAE.Systems;
 using UnityEngine;
 
 namespace _01.Scripts.TAE.Combat
 {
-    public abstract class Bullet : MonoBehaviour
+    public abstract class Bullet : MonoBehaviour, IPoolable
     {
+        [field: SerializeField] public PoolItemSO Item { get; private set; }
         [SerializeField] private DamageCaster damageCaster;
         [SerializeField, Min(0f)] protected float speed = 6.498333f;
         [SerializeField, Min(1)] protected int damage = 1;
         [SerializeField, Min(0.1f)] private float lifetime = 5f;
 
-        private bool spent;
+        public GameObject GameObject => gameObject;
+        public bool IsParryable => CanParry && !spent;
 
         protected virtual bool CanParry => false;
         protected virtual bool Destructible => true;
 
-        public bool IsParryable => CanParry && !spent;
+        private bool spent;
+        private float lifeTimer;
 
-        protected virtual void Start() => Destroy(gameObject, lifetime);
+        private void OnEnable() => ResetItem();
+
+        public virtual void ResetItem()
+        {
+            spent = false;
+            lifeTimer = lifetime;
+        }
 
         public bool TryParry()
         {
@@ -39,20 +49,32 @@ namespace _01.Scripts.TAE.Combat
                 transform.position += (Vector3)displacement;
         }
 
-        protected virtual void OnParried() { }
+        public void ForceReturn() => Consume();
 
+        protected virtual void OnParried() { }
         protected virtual Vector2 GetVelocity() => Vector2.left * speed;
 
         protected void Consume()
         {
             if (spent) return;
             spent = true;
-            Destroy(gameObject);
+
+            if (PoolManager.Instance != null && Item != null)
+                PoolManager.Instance.Push(this);
+            else
+                Destroy(gameObject);
         }
 
         private void FixedUpdate()
         {
             if (spent) return;
+
+            lifeTimer -= Time.fixedDeltaTime;
+            if (lifeTimer <= 0f)
+            {
+                Consume();
+                return;
+            }
 
             Vector2 displacement = GetVelocity() * Time.fixedDeltaTime;
             if (damageCaster != null && damageCaster.CastProjectileDamage(displacement, damage))
