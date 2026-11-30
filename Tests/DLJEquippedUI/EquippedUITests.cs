@@ -179,7 +179,7 @@ public class EquippedUITests
         Set(battle,"player",unit); Set(battle,"turnDelay",.01f);
         var appearanceGo = Make("Visual", typeof(SpriteRenderer), typeof(UnityEngine.U2D.Animation.SpriteLibrary), typeof(PlayerAppearance));
         appearanceGo.transform.SetParent(playerGo.transform);
-        playerGo.SetActive(true); battle.AddTurn(new[]{enemy}); battle.StartTurn();
+        playerGo.SetActive(true); battle.AddTurn(enemy); battle.StartTurn();
         var palette = Make("Palette", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup));
         var body = UI<HealthBarUI>(palette.transform); var weapon = UI<HealUI>(palette.transform);
         var spare = UI<DefendUI>(palette.transform);
@@ -222,7 +222,7 @@ public class EquippedUITests
         var unit = playerGo.GetComponent<BattleUnit>(); unit.type = UnitType.Player;
         var enemy = Make("Enemy").AddComponent<BattleUnit>(); enemy.type = UnitType.Enemy;
         Set(battle,"player",unit); Set(battle,"turnDelay",.01f);
-        playerGo.SetActive(true); battle.AddTurn(new[]{enemy}); battle.StartTurn();
+        playerGo.SetActive(true); battle.AddTurn(enemy); battle.StartTurn();
         var palette = Make("Palette", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup));
         var canvas = palette.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 100f;

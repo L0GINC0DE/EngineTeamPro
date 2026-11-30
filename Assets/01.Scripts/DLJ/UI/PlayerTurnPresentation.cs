@@ -18,6 +18,8 @@ public class PlayerTurnPresentation : MonoBehaviour
     private float[] originalUnitY;
     private bool showingPlayerTurn;
     private bool TextBarInPlace => textBar != null && textBar.parent == originalTextBarParent;
+    
+    public Transform[] BattleUnits => battleUnits;
 
     private void Awake()
     {

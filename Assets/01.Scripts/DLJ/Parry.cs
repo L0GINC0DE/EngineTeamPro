@@ -48,7 +48,8 @@ public class Parry : MonoBehaviour
 
     protected virtual void Update()
     {
-        if (parryKey != KeyCode.None && Input.GetKeyDown(parryKey))
+        if (parryKey != KeyCode.None && Input.GetKeyDown(parryKey)
+            && (parryKey != KeyCode.J || !TryGetComponent(out Player player) || !player.CanAct))
             Press();
 
         ExpireContacts(Time.time);

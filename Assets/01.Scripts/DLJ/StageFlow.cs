@@ -93,6 +93,4 @@ public sealed class StageFlow : MonoBehaviour
         maxHP = health.MaxHealth;
         entryHP = health.CurrentHealth;
     }
-
-    private void OnGUI() => GUI.Box(new Rect(12, 12, 190, 30), status);
 }

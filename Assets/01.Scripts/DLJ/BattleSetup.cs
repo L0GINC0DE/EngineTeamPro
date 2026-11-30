@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using _01.Scripts.TAE;
 using _01.Scripts.TAE.Managers;
 using UnityEngine;
@@ -6,7 +5,7 @@ using UnityEngine;
 public class BattleSetup : MonoBehaviour
 {
     private TurnManager TurnManager => TurnManager.Instance;
-    [SerializeField] private List<BattleUnit> enemies = new();
+    [SerializeField] private BattleUnit enemy;
 
     private void Start()
     {
@@ -18,19 +17,19 @@ public class BattleSetup : MonoBehaviour
             StageSO stage = flow.CurrentStage;
             if (stage.bossPrefab != null)
             {
-                var spawn = enemies[0].transform;
+                var spawn = enemy.transform;
                 var boss = Instantiate(stage.bossPrefab, spawn.position, spawn.rotation);
+                boss.transform.parent = TurnManager.GetComponent<PlayerTurnPresentation>().BattleUnits[1];
                 boss.EnableManagedTurns();
-                foreach (var enemy in enemies) enemy.gameObject.SetActive(false);
-                enemies.Clear();
+                spawn.gameObject.SetActive(false);
                 if (!boss.TryGetComponent(out BattleUnit unit)) unit = boss.gameObject.AddComponent<BattleUnit>();
                 unit.type = UnitType.Boss;
                 boss.gameObject.SetActive(true);
-                enemies.Add(unit);
+                enemy = unit;
             }
-            enemies[0].name = stage.stageName;
+            enemy.name = stage.stageName;
         }
-        TurnManager.AddTurn(enemies);
+        TurnManager.AddTurn(enemy);
         TurnManager.StartTurn();
     }
 }
