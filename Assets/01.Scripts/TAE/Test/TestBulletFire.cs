@@ -1,40 +1,44 @@
+using System.Collections;
 using _01.Scripts.TAE.Combat;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace _01.Scripts.TAE.Test
 {
     [RequireComponent(typeof(Camera))]
     public sealed class TestBulletFire : MonoBehaviour
     {
-        [SerializeField] private Bullet bulletPrefab;
+        [SerializeField] private Bullet[] bulletPrefabs;
         [SerializeField] private Transform fireHeight;
+        [SerializeField, Min(0.1f)] private float fireInterval = 1.5f;
+
         private Camera testCamera;
-        private Bullet lastBullet;
+        private int nextIndex;
 
         private void Awake() => testCamera = GetComponent<Camera>();
 
-        private void Update()
+        private IEnumerator Start()
         {
-            var keyboard = Keyboard.current;
-            if (keyboard == null)
-                return;
-
-            if (keyboard.rKey.wasPressedThisFrame)
-                Fire();
-            if (keyboard.tKey.wasPressedThisFrame && lastBullet != null)
-                lastBullet.SetParryable(true);
+            var wait = new WaitForSeconds(fireInterval);
+            while (true)
+            {
+                FireNext();
+                yield return wait;
+            }
         }
 
-        private void Fire()
+        private void FireNext()
         {
-            if (bulletPrefab == null)
-                return;
+            if (bulletPrefabs == null || bulletPrefabs.Length == 0) return;
+
+            Bullet prefab = bulletPrefabs[nextIndex % bulletPrefabs.Length];
+            nextIndex++;
+            if (prefab == null) return;
 
             float halfWidth = testCamera.orthographicSize * testCamera.aspect;
             Vector3 spawn = fireHeight != null ? fireHeight.position : Vector3.zero;
             spawn.x = testCamera.transform.position.x + halfWidth + 0.1f;
-            lastBullet = Instantiate(bulletPrefab, spawn, bulletPrefab.transform.rotation);
+
+            Instantiate(prefab, spawn, prefab.transform.rotation);
         }
     }
 }
