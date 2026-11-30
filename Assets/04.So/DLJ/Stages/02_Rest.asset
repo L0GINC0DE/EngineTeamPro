@@ -12,11 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40ce48feff5b4204a94058d3c76b85e9, type: 3}
   m_Name: 02_Rest
   m_EditorClassIdentifier: Assembly-CSharp::StageSO
-  stageName: 휴식
+  stageName: "\uD734\uC2DD"
   battleScene: PlayerTest
-  bossPrefab: {fileID: 0}
+  bossPrefab: {fileID: 2764771838802773134, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
   rewards:
   - {fileID: 11400000, guid: 57f9e3d2df399014a953d26d9179a920, type: 2}
-  travelScene: TestMove
-  exitX: 22
-  scrollSpeed: 2
+  travelScene:

@@ -20,7 +20,6 @@ public class BattleSetup : MonoBehaviour
                 var spawn = enemy.transform;
                 var boss = Instantiate(stage.bossPrefab, spawn.position, spawn.rotation);
                 boss.transform.parent = TurnManager.GetComponent<PlayerTurnPresentation>().BattleUnits[1];
-                boss.EnableManagedTurns();
                 spawn.gameObject.SetActive(false);
                 if (!boss.TryGetComponent(out BattleUnit unit)) unit = boss.gameObject.AddComponent<BattleUnit>();
                 unit.type = UnitType.Boss;
@@ -29,6 +28,8 @@ public class BattleSetup : MonoBehaviour
             }
             enemy.name = stage.stageName;
         }
+        if (enemy != null && enemy.TryGetComponent(out KTH_Boss managedBoss))
+            managedBoss.EnableManagedTurns();
         TurnManager.AddTurn(enemy);
         TurnManager.StartTurn();
     }

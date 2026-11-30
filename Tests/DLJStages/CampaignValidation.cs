@@ -32,7 +32,7 @@ public static class CampaignValidation
 
     public static void Test()
     {
-        EditorSceneManager.OpenScene("Assets/00.Scenes/DLJ/Campaign.unity");
+        EditorSceneManager.OpenScene("Assets/00.Scenes/DLJ/MainGameFlow.unity");
         SessionState.SetBool("DLJ.StageTest", true);
         EditorApplication.EnterPlaymode();
     }
@@ -47,8 +47,7 @@ public static class CampaignValidation
             {
                 var runner = Object.FindFirstObjectByType<PlatformPlayer>();
                 throw new TimeoutException($"Scene {SceneManager.GetActiveScene().name}, frame {Time.frameCount}, "
-                    + $"position {runner?.transform.position}, HP {runner?.HealthCompo.CurrentHealth}, "
-                    + $"camera target {Object.FindFirstObjectByType<StageFlow>()?.transform.position}");
+                    + $"position {runner?.transform.position}, HP {runner?.HealthCompo.CurrentHealth}");
             }
             if (checks.MoveNext()) return;
             Debug.Log("DLJ_STAGE_FLOW_PASS");
@@ -93,6 +92,7 @@ public static class CampaignValidation
             }
             health.TakeDamage(1, Vector3.zero);
             expectedHP--;
+            int travelMaxHP = health.MaxHealth;
             enemy.HealthCompo.TakeDamage(enemy.HealthCompo.MaxHealth, Vector3.zero);
             var stage = flow.CurrentStage;
             foreach (var reward in stage.rewards) owned.Add(reward.uiType);
@@ -105,24 +105,30 @@ public static class CampaignValidation
             }
             PlatformPlayer runner;
             do { yield return true; runner = Object.FindFirstObjectByType<PlatformPlayer>(); }
-            while (runner == null || runner.HealthCompo.CurrentHealth != expectedHP);
+            while (runner == null);
+            frame = Time.frameCount;
+            while (Time.frameCount <= frame + 2) yield return true;
+            Require(runner.HealthCompo.CurrentHealth == travelMaxHP, "Travel entry should start at full HP");
             Debug.Log("Travel checkpoint: " + stageName);
             if (stageName == "방어")
             {
-                runner.HealthCompo.TakeDamage(expectedHP, Vector3.zero);
+                runner.HealthCompo.TakeDamage(travelMaxHP, Vector3.zero);
                 while (runner != null) yield return true;
                 do { yield return true; runner = Object.FindFirstObjectByType<PlatformPlayer>(); }
-                while (runner == null || runner.HealthCompo.CurrentHealth != expectedHP);
+                while (runner == null);
+                frame = Time.frameCount;
+                while (Time.frameCount <= frame + 2) yield return true;
+                Require(runner.HealthCompo.CurrentHealth == travelMaxHP, "Travel retry should start at full HP");
                 Debug.Log("Travel retry restored");
             }
             var body = runner.GetComponent<Rigidbody2D>();
             var rig = Object.FindFirstObjectByType<Unity.Cinemachine.CinemachineCamera>();
-            Require(rig.Follow == flow.transform, "Travel must start scrolling at spawn");
-            float startX = flow.transform.position.x;
-            while (flow.transform.position.x <= startX) yield return true;
-            Debug.Log("Scrolling: " + stageName);
-            // Let the scroll reach the exit under its own tween.
-            body.position = new Vector2(stage.exitX + 0.1f, body.position.y);
+            Require(rig == null || rig.Follow != flow.transform, "Travel scene should control its camera");
+            runner.HealthCompo.TakeDamage(2, Vector3.zero);
+            expectedHP = travelMaxHP - 2;
+            var exit = Object.FindFirstObjectByType<StageTravelExit>();
+            Require(exit != null, "Missing travel exit: " + stageName);
+            body.position = exit.GetComponent<BoxCollider2D>().bounds.center;
             while (runner != null) yield return true;
         }
     }

@@ -10,7 +10,7 @@ public class HealAction : IPlayerAction
 
         HealthModule health = owner.BattleUnit.HealthCompo;
         health.Heal(Mathf.RoundToInt(health.MaxHealth * 0.5f));
-        owner.AddDestructionStacks(1);
+        PlayerUIManager.Instance?.AddDestructionStack(owner);
         TurnManager.Instance.EndTurn();
         return !TurnManager.Instance.IsPlayerTurn;
     }

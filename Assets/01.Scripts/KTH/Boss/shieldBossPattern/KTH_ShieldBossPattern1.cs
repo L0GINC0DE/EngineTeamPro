@@ -19,13 +19,9 @@ public class KTH_ShieldBossPattern1 : KTH_BossAction
     [SerializeField] private float parryOvershoot = 3f;
     [SerializeField] private float overshootDuration = 0.3f;
 
-    public override void Execute(KTH_Boss kthBoss)
-    {
-        DashAttack(kthBoss);
-        
-    }
+    public override void Execute(KTH_Boss boss) => ExecuteTurn(boss, false, null);
 
-    private void DashAttack(KTH_Boss boss)
+    public override void ExecuteTurn(KTH_Boss boss, bool enhanced, Action onComplete)
     {
         Transform t = boss.transform;
         Vector3 origin = t.position;
@@ -33,10 +29,31 @@ public class KTH_ShieldBossPattern1 : KTH_BossAction
         float contactDist = HalfWidth(t) + HalfWidth(boss.target);
         bool dashing = false;
         bool hit = false;
+        bool resolved = false;
+        bool returned = false;
 
-        Sequence seq = DOTween.Sequence();
-        Action contact = KTH_Throw.Judge(boss, bundle, origin, 1,
-            r => { if (r.parried) Overshoot(boss, seq, origin); });
+        void FinishIfReady()
+        {
+            if (resolved && returned) onComplete?.Invoke();
+        }
+
+        void OnReturned()
+        {
+            returned = true;
+            FinishIfReady();
+        }
+
+        Sequence seq = DOTween.Sequence().SetLink(boss.gameObject);
+        Action contact = KTH_Throw.Judge(boss, bundle, origin, 1, result =>
+        {
+            resolved = true;
+            if (result.parried)
+            {
+                returned = false;
+                Overshoot(boss, seq, origin, OnReturned);
+            }
+            FinishIfReady();
+        });
 
         seq.Append(t.DOMoveY(boss.target.position.y, dashDuration).SetEase(yEasing));
         if (bundle.ShowsParryTelegraph && boss.TryGetComponent(out KTH_ParryTelegraph telegraph))
@@ -51,6 +68,7 @@ public class KTH_ShieldBossPattern1 : KTH_BossAction
         });
         seq.Append(t.DOMoveX(origin.x, returnDuration).SetEase(returnXEasing));
         seq.Append(t.DOMoveY(origin.y, returnDuration).SetEase(yEasing));
+        seq.OnComplete(OnReturned);
 
         seq.OnUpdate(() =>
         {
@@ -61,7 +79,7 @@ public class KTH_ShieldBossPattern1 : KTH_BossAction
         });
     }
 
-    private void Overshoot(KTH_Boss boss, Sequence dash, Vector3 origin)
+    private void Overshoot(KTH_Boss boss, Sequence dash, Vector3 origin, TweenCallback onReturned)
     {
         dash.Kill();
 
@@ -69,10 +87,11 @@ public class KTH_ShieldBossPattern1 : KTH_BossAction
         float dir = Mathf.Sign(boss.target.position.x - origin.x);
         float endX = boss.target.position.x + dir * parryOvershoot;
 
-        Sequence seq = DOTween.Sequence();
+        Sequence seq = DOTween.Sequence().SetLink(boss.gameObject);
         seq.Append(t.DOMoveX(endX, overshootDuration).SetEase(Ease.OutQuad));
         seq.Append(t.DOMoveX(origin.x, returnDuration).SetEase(returnXEasing));
         seq.Append(t.DOMoveY(origin.y, returnDuration).SetEase(yEasing));
+        seq.OnComplete(onReturned);
     }
 
     private static float HalfWidth(Transform tr)

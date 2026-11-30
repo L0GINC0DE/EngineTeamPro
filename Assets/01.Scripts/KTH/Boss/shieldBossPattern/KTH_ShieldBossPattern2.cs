@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -9,8 +10,11 @@ public class KTH_ShieldBossPattern2 : KTH_BossAction
     [SerializeField] private KTH_AttackBundle bundle = new();
     [SerializeField, Min(1)] private int count = 1;
 
-    public override void Execute(KTH_Boss kthBoss)
+    public override void Execute(KTH_Boss boss) => ExecuteTurn(boss, false, null);
+
+    public override void ExecuteTurn(KTH_Boss boss, bool enhanced, Action onComplete)
     {
-        shield.Throw(kthBoss, bundle, flyDuration, returnDuration, count);
+        if (shield != null) shield.Throw(boss, bundle, flyDuration, returnDuration, count, onComplete);
+        else onComplete?.Invoke();
     }
 }

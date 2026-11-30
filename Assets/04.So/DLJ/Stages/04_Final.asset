@@ -17,5 +17,3 @@ MonoBehaviour:
   bossPrefab: {fileID: 1861913608, guid: e7d6145e8fc34cf7942c3038b944a286, type: 3}
   rewards: []
   travelScene: ''
-  exitX: 22
-  scrollSpeed: 2

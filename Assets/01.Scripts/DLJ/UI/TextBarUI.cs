@@ -47,6 +47,15 @@ public class TextBarUI : DisplayActionUI
 
     protected override void Display() => Show();
 
+    protected override Transform DestructionCrackSurface
+    {
+        get
+        {
+            if (equippedFrame != null && equippedFrame.activeSelf) return equippedFrame.transform;
+            return frameVisibility != null ? frameVisibility.transform : transform;
+        }
+    }
+
     private void Awake()
     {
         icon = GetComponent<Image>();
@@ -159,6 +168,7 @@ public class TextBarUI : DisplayActionUI
         if (equippedFrame != null && equippedFrame.activeSelf != showEquipped)
             equippedFrame.SetActive(showEquipped);
         if (icon != null) icon.enabled = !IsDestroyed && !showEquipped;
+        FitDestructionCrack();
     }
 
     public void Show()

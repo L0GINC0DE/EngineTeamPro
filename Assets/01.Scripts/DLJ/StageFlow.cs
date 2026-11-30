@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using _01.Scripts.TAE.Agents;
 using _01.Scripts.TAE.Managers;
 using _01.Scripts.TAE.Players;
-using DG.Tweening;
-using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,45 +10,56 @@ public sealed class StageFlow : MonoBehaviour
 {
     [SerializeField] private StageSO[] stages;
     [SerializeField] private PlayableUISO[] startingUI;
+    [SerializeField] private List<PlayableUISO> ownedUI = new();
 
     public StageSO CurrentStage { get; private set; }
     private int entryHP;
     private int maxHP;
-    private string status;
 
     private IEnumerator Start()
     {
         DontDestroyOnLoad(gameObject);
-        var owned = new HashSet<PlayableUISO>(startingUI);
+        var owned = new Dictionary<PlayableUISO, int>();
+        ownedUI.Clear();
+        foreach (PlayableUISO ui in startingUI)
+            if (ui != null && owned.TryAdd(ui, 0)) ownedUI.Add(ui);
         foreach (StageSO stage in stages)
         {
             CurrentStage = stage;
             yield return Battle(owned);
-            owned.UnionWith(stage.rewards);
+            foreach (PlayableUISO reward in stage.rewards)
+                if (reward != null && owned.TryAdd(reward, 0)) ownedUI.Add(reward);
             if (!string.IsNullOrEmpty(stage.travelScene))
                 yield return Travel();
         }
-        status = "모든 스테이지 클리어";
     }
 
-    private IEnumerator Battle(HashSet<PlayableUISO> owned)
+    private IEnumerator Battle(Dictionary<PlayableUISO, int> owned)
     {
         while (true)
         {
-            status = CurrentStage.stageName;
             yield return SceneManager.LoadSceneAsync(CurrentStage.battleScene);
-            var player = FindFirstObjectByType<Player>();
-            var health = player.BattleUnit.HealthCompo;
+            Player player = FindFirstObjectByType<Player>();
+            HealthModule health = player.BattleUnit.HealthCompo;
             if (maxHP == 0) SaveHealth(health);
             health.RestoreCheckpointHealth(maxHP, entryHP);
-            foreach (var ui in FindObjectsByType<PlayableUI>(FindObjectsSortMode.None))
-                if (!owned.Contains(ui.UISo)) ui.gameObject.SetActive(false);
+            PlayableUI[] battleUI = FindObjectsByType<PlayableUI>(FindObjectsSortMode.None);
+            foreach (PlayableUI ui in battleUI)
+            {
+                if (ui.UISo != null && owned.TryGetValue(ui.UISo, out int stacks))
+                    ui.SetDestructionStacks(stacks);
+                else ui.gameObject.SetActive(false);
+            }
 
-            var turns = TurnManager.Instance;
-            yield return new WaitUntil(() => turns.BattleEnded);
+            TurnManager turns = TurnManager.Instance;
+            do { yield return null; }
+            while (!turns.BattleEnded);
             if (!health.IsDead)
             {
                 SaveHealth(health);
+                foreach (PlayableUI ui in battleUI)
+                    if (ui != null && ui.UISo != null && owned.ContainsKey(ui.UISo))
+                        owned[ui.UISo] = ui.DestructionStacks;
                 yield break;
             }
         }
@@ -60,24 +69,25 @@ public sealed class StageFlow : MonoBehaviour
     {
         while (true)
         {
-            status = "자동 횡스크롤";
             yield return SceneManager.LoadSceneAsync(CurrentStage.travelScene);
-            var player = FindFirstObjectByType<PlatformPlayer>();
-            // 몸의 기본 체력을 적용하는 PlatformPlayer.Start 이후에 복원.
+            PlatformPlayer player = FindFirstObjectByType<PlatformPlayer>();
+            // 플레이어 기본 체력을 적용하는 PlatformPlayer.Start 이후에 복원.
             yield return null;
-            var health = player.HealthCompo;
-            health.RestoreCheckpointHealth(maxHP, entryHP);
-            var cameraRig = FindFirstObjectByType<CinemachineCamera>();
-            var view = Camera.main;
-            transform.position = player.transform.position;
-            cameraRig.Follow = transform;
-            transform.DOMoveX(CurrentStage.exitX, CurrentStage.scrollSpeed)
-                .SetSpeedBased().SetEase(Ease.Linear).SetLink(cameraRig.gameObject);
+            HealthModule health = player.HealthCompo;
+            health.RestoreCheckpointHealth(maxHP, maxHP);
+            Camera view = Camera.main;
+            Transform playerTransform = player.transform;
+            StageTravelExit exit = FindFirstObjectByType<StageTravelExit>();
+            if (exit == null)
+                Debug.LogWarning($"Travel scene '{CurrentStage.travelScene}' is missing a StageTravelExit.", this);
 
-            while (!health.IsDead && player.transform.position.y > -9f &&
-                   view.WorldToViewportPoint(player.transform.position).x >= 0f)
+            while (!health.IsDead)
             {
-                if (transform.position.x >= CurrentStage.exitX && player.transform.position.x >= CurrentStage.exitX)
+                Vector3 position = playerTransform.position;
+                if (position.y <= -9f || view.WorldToViewportPoint(position).x < 0f)
+                    break;
+
+                if (exit != null && exit.Contains(position))
                 {
                     SaveHealth(health);
                     yield break;
