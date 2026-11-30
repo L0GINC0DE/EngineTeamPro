@@ -5,7 +5,6 @@ using _01.Scripts.TAE.Data;
 using _01.Scripts.TAE.Players;
 using _01.Scripts.TAE.Systems;
 using _01.Scripts.TAE.UI;
-using _01.Scripts.TAE.UI.Slots;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,141 +12,108 @@ namespace _01.Scripts.TAE.Managers
 {
     public class UIManager : MonoSingleton<UIManager>
     {
+        [Serializable]
+        private struct RunningUiOption
+        {
+            public UIDataSO weaponData;
+            public SkillBase skill;
+        }
+
         public Transform holderLayer;
         public DamageTMP damagePrefab;
 
-        public ClothUI clothUI;
-        public GameObject selectUI;
+        [SerializeField] private RunPlayer runningPlayer;
+        [SerializeField] private RunningUiOption[] runningUiOptions = Array.Empty<RunningUiOption>();
+        [SerializeField] private Image[] uiIcons = Array.Empty<Image>();
+        [SerializeField] private Image[] chargePips = Array.Empty<Image>();
 
-        public SelectGroup selectGroup;
-        public SlotGroup slotGroup;
+        private int runningUiIndex;
 
-        private PlatformPlayer _p;
+        private static readonly Color UnselectedIcon = new(0.68f, 0.72f, 0.78f, 0.72f);
+        private static readonly Color EmptyCharge = new(0.28f, 0.34f, 0.41f);
+        private static readonly Color FilledCharge = new(1f, 0.82f, 0.22f);
+        private static readonly Color ChargingColor = new(0.43f, 0.82f, 1f);
 
-        [SerializeField] private Button bodyBtn;
-        [SerializeField] private GimmickSelectUI gimmickSelectUI;
-        
-        public void ShowDamageTMP(Transform trm, int damage)
+        private void OnEnable()
         {
-            var damageFont = PoolManager.Instance.Pop(damagePrefab.Item.ItemName) as DamageTMP;
-            damageFont?.Initialize(holderLayer, trm.position, damage.ToString(), Color.yellow);
+            if (runningPlayer == null) return;
+
+            runningPlayer.InputCompo.OnPrevKeyPressed += SelectPrevious;
+            runningPlayer.InputCompo.OnNextKeyPressed += SelectNext;
+            runningPlayer.SkillCompo.OnChargeChanged += RefreshChargePips;
         }
 
-        public void ShowClothUI()
+        private void Start()
         {
-            GameManager.Instance.TimeStop(true);
-            clothUI.gameObject.SetActive(true);
-            selectUI.SetActive(true);
-            bodyBtn.Select();
-            slotGroup.weaponSlot.gameObject.SetActive(false);
-            slotGroup.bodySlot.gameObject.SetActive(false);
-        }
-        public void OpenBodyList()
-        {
-            selectUI.SetActive(false);
-            clothUI.Push(slotGroup.bodySlot.gameObject);
-            slotGroup.bodySlot.FocusFirstBtn();
-        }
-        public void OpenWeaponList()
-        {
-            selectUI.SetActive(false);
-            clothUI.Push(slotGroup.weaponSlot.gameObject);
-            slotGroup.weaponSlot.FocusFirstBtn();
-        }
-
-        public void CloseClothUI()
-        {
-            clothUI.gameObject.SetActive(false);
-            clothUI.Push(slotGroup.weaponSlot.gameObject);
-            GameManager.Instance.TimeStop(false);
-        }
-
-        public void Initialize(PlatformPlayer player)
-        {
-            _p = player;
-            Initialize(_p.WeaponCompo, _p.AnimCompo);
-
-            selectGroup.weaponSelectUI.SetUp(_p.WeaponCompo.CurrentWeapon.Value.UIData);
-            selectGroup.bodySelectUI.SetUp(_p.CurrentBodyData);
-        }
-
-        private void Initialize(WeaponHolder holder, PlayerAnimator anim)
-        {
-            void RefreshSelection()
+            if (runningPlayer != null && runningUiOptions.Length > 0)
             {
-                selectGroup.bodySelectUI.SetUp(_p.CurrentBodyData);
-                selectGroup.weaponSelectUI.SetUp(holder.CurrentWeapon.Value.UIData);
+                SelectRunningUI(0);
+                RefreshChargePips();
             }
-            
-            slotGroup.weaponSlot.Initialize(holder.WeaponDataList, data =>
-            {
-                var prevWeaponData = holder.CurrentWeapon.Value.UIData;
-                bool swap = data == _p.CurrentBodyData;
-                if (!holder.TryChangeWeapon(data)) return;
-                
-                if (swap)
-                {
-                    anim.ChangeAgent(prevWeaponData);
-                    _p.ApplyStats(prevWeaponData);
-                }
-                
-                RefreshSelection();
-                OnEscape();
-            });
-            
-            slotGroup.bodySlot.Initialize(_p.BodyDataList, data =>
-            {
-                bool swap = data == holder.CurrentWeapon.Value.UIData;
-
-                if (swap && !holder.TryChangeWeapon(_p.CurrentBodyData))
-                    return;
-
-                anim.ChangeAgent(data);
-                _p.ApplyStats(data);
-
-                RefreshSelection();
-                OnEscape();
-            });
         }
 
-        public void ShowGimmickUI(Vector3 pos) => gimmickSelectUI.Show(pos);
-        public void HideGimmickUI() => gimmickSelectUI.Hide();
-        public void MoveGimmickSelection(int direction) => gimmickSelectUI.MoveSelection(direction);
-        public UIDataSO GetSelectedGimmick() => gimmickSelectUI.GetSelectedOption();
-        public void ShowGimmickDirection(bool right) => gimmickSelectUI.ShowLaunchDirection(right);
-
-        #region Escape
-
-        private GameObject previousFocus;
-
-        public void OnEscape()
+        private void OnDisable()
         {
-            if (!clothUI.gameObject.activeInHierarchy) return;
+            if (runningPlayer == null) return;
 
-            if (clothUI.panels.Count == 0)
-            {
-                CloseClothUI();
+            runningPlayer.InputCompo.OnPrevKeyPressed -= SelectPrevious;
+            runningPlayer.InputCompo.OnNextKeyPressed -= SelectNext;
+            runningPlayer.SkillCompo.OnChargeChanged -= RefreshChargePips;
+        }
+
+        private void LateUpdate()
+        {
+            if (runningPlayer != null && runningPlayer.SkillCompo.IsCharging)
+                RefreshChargePips();
+        }
+
+        private void SelectPrevious() => MoveSelection(-1);
+        private void SelectNext() => MoveSelection(1);
+
+        private void MoveSelection(int step)
+        {
+            int count = runningUiOptions.Length;
+            if (count == 0 || runningPlayer.SkillCompo.IsCharging) return;
+
+            SelectRunningUI((runningUiIndex + step + count) % count);
+        }
+
+        private void SelectRunningUI(int index)
+        {
+            var holder = runningPlayer.WeaponCompo;
+            if (holder == null || !holder.TryChangeWeapon(runningUiOptions[index].weaponData))
                 return;
-            }
 
-            clothUI.Pop();
-            selectUI.SetActive(true);
-            bodyBtn.Select();
+            runningUiIndex = index;
+            runningPlayer.SkillCompo.SetSelectedSkill(runningUiOptions[index].skill);
+
+            for (int i = 0; i < uiIcons.Length; i++)
+            {
+                if (uiIcons[i] != null)
+                    uiIcons[i].color = i == runningUiIndex ? Color.white : UnselectedIcon;
+            }
         }
 
-        #endregion
-    }   
+        private void RefreshChargePips()
+        {
+            if (runningPlayer == null) return;
 
-    [Serializable]
-    public struct SlotGroup
-    {
-        public Slot weaponSlot;
-        public Slot bodySlot;
-    }
-    [Serializable]
-    public struct SelectGroup
-    {
-        public SelectUI weaponSelectUI;
-        public SelectUI bodySelectUI;
+            var skills = runningPlayer.SkillCompo;
+            bool isCharging = skills.IsCharging;
+            float fill = isCharging ? skills.ChargeProgress * chargePips.Length : skills.ParryCharge;
+            Color targetColor = isCharging ? ChargingColor : FilledCharge;
+
+            for (int i = 0; i < chargePips.Length; i++)
+            {
+                if (chargePips[i] != null)
+                    chargePips[i].color = Color.Lerp(EmptyCharge, targetColor, Mathf.Clamp01(fill - i));
+            }
+        }
+
+        public void ShowDamageTMP(Transform target, int damage)
+        {
+            var damageText = PoolManager.Instance.Pop(damagePrefab.Item.ItemName) as DamageTMP;
+            damageText?.Initialize(holderLayer, target.position, damage.ToString(), Color.yellow);
+        }
     }
 }

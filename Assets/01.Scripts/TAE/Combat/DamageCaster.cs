@@ -11,8 +11,27 @@ namespace _01.Scripts.TAE.Combat
         [SerializeField] private int detectCount = 1;
 
         private readonly List<Collider2D> targets = new();
+        private readonly List<RaycastHit2D> projectileHits = new();
 
         public void SetRange(float range) => radius = range;
+
+        public bool CastProjectileDamage(Vector2 displacement, int damage)
+        {
+            float distance = displacement.magnitude;
+            Physics2D.CircleCast(transform.position, radius, displacement.normalized,
+                targetFilter, projectileHits, distance);
+            foreach (RaycastHit2D hit in projectileHits)
+            {
+                var damageable = hit.collider.GetComponentInParent<IDamageable>();
+                if (damageable == null)
+                    continue;
+
+                damageable.ApplyDamage(damage, Vector2.zero);
+                return true;
+            }
+
+            return false;
+        }
 
         public bool CastDamage(int damage, float kbPower)
         {

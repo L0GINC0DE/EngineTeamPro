@@ -17,10 +17,11 @@ MonoBehaviour:
   moveSpeed: 10
   health: 50
   spriteLibrary: {fileID: 7108339969198208228, guid: e5178ae4296d6d943b231a340920e3ee, type: 3}
-  weaponSpritePos: {x: 0.325, y: -0.231, z: 0}
+  weaponSpritePos: {x: 0.607097, y: -0.21842, z: 0}
+  weaponSpriteRotation: {x: 0, y: 0, z: -20}
   damage: 15
   swingCoolTime: 0.5
   knockbackPower: 5
   attackRange: 5
   duration: 1.5
-  gimmickPrefab: {fileID: 8364696929294560865, guid: ed1d5396cd2b46c886b372dbc08355ee, type: 3}
+  gimmickPrefab: {fileID: 0}

@@ -1,8 +1,5 @@
-using System.Collections.Generic;
-using System.Linq;
 using _01.Scripts.TAE.CoreLib;
 using _01.Scripts.TAE.Data;
-using _01.Scripts.TAE.Players;
 using UnityEngine;
 
 namespace _01.Scripts.TAE.Combat
@@ -12,68 +9,52 @@ namespace _01.Scripts.TAE.Combat
         [SerializeField] private UIWeapon weaponPrefab;
         [SerializeField] private UIDataListSO weaponDataList;
 
-        public NotifyValue<UIWeapon> CurrentWeapon;
-
-        private PlayerInputReader _playerInput;
-        private PlatformPlayer owner;
-
-        private Dictionary<UIDataSO, UIWeapon> weaponDict = new();
-        
+        public NotifyValue<UIWeapon> CurrentWeapon { get; } = new();
         public UIDataListSO WeaponDataList => weaponDataList;
-        
-        [SerializeField] private UIDataSO shieldData;
 
         private void Awake()
         {
-            CurrentWeapon = new NotifyValue<UIWeapon>();
             CurrentWeapon.OnValueChanged += HandleWeaponChange;
-            
-            MakeWeaponList();
-            TryChangeWeapon(weaponDataList.uiDataList[1]);
-        }
+            if (weaponPrefab == null || weaponDataList == null || weaponDataList.uiDataList == null ||
+                weaponDataList.uiDataList.Count == 0)
+                return;
 
-        private void OnDisable()
-        {
-            if (CurrentWeapon != null)
-                CurrentWeapon.OnValueChanged -= HandleWeaponChange;
-        }
+            if (weaponPrefab.transform.IsChildOf(transform))
+                weaponPrefab.gameObject.SetActive(false);
 
-        public void InitializeWeapons(PlatformPlayer player)
-        {
-            owner = player;
-            _playerInput = player.InputCompo;
-            _playerInput.OnAttackKeyPressed += HandleAttackKeyPressed;
-        }
+            foreach (UIDataSO data in weaponDataList.uiDataList)
+            {
+                UIWeapon weapon = Instantiate(weaponPrefab, transform);
+                weapon.InitWeapon(data);
+                weapon.gameObject.SetActive(false);
+            }
 
-        private void HandleAttackKeyPressed()
-        {
-            if (Time.timeScale > 0.1f && !owner.HasGimmickShield)
-                CurrentWeapon.Value.Attack();
-        }
-
-        private void HandleWeaponChange(UIWeapon prev, UIWeapon next)
-        {
-            prev?.gameObject.SetActive(false);
-            next?.gameObject.SetActive(true);
+            TryChangeWeapon(weaponDataList.uiDataList[0]);
         }
 
         public bool TryChangeWeapon(UIDataSO data)
         {
-            if (data == null) return false;
-            CurrentWeapon.Value = weaponDict[data];
-            return true;
+            if (data == null)
+                return false;
+
+            for (int i = 0; i < transform.childCount; i++)
+            {
+                if (!transform.GetChild(i).TryGetComponent(out UIWeapon weapon) ||
+                    weapon == weaponPrefab || weapon.UIData != data)
+                    continue;
+
+                weapon.SetSpriteOverride();
+                CurrentWeapon.Value = weapon;
+                return true;
+            }
+
+            return false;
         }
 
-        private void MakeWeaponList()
+        private void HandleWeaponChange(UIWeapon previous, UIWeapon next)
         {
-            foreach (var weaponData in weaponDataList.uiDataList)
-            {
-                UIWeapon ui = Instantiate(weaponPrefab, transform);
-                ui.InitWeapon(weaponData);
-                ui.gameObject.SetActive(false);
-                weaponDict.Add(ui.UIData, ui);
-            }
+            previous?.gameObject.SetActive(false);
+            next?.gameObject.SetActive(true);
         }
-        
     }
 }

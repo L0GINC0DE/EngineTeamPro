@@ -2,62 +2,71 @@
 using _01.Scripts.TAE.Data;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 namespace _01.Scripts.TAE.Combat
 {
     public class UIWeapon : MonoBehaviour
     {
-        public UnityEvent OnAttackEvent;
         [field: SerializeField] public UIDataSO UIData { get; private set; }
 
-        [SerializeField] private SpriteRenderer uiWeaponSpriteRenderer;
+        public UnityEvent OnAttackEvent;
+        [FormerlySerializedAs("uiWeaponSpriteRenderer")]
+        [SerializeField] private SpriteRenderer weaponSprite;
         
         [SerializeField] private float attackCoolTime;
         [SerializeField] private int damage;
         [SerializeField] private float kbPower;
 
         public DamageCaster Caster { get; private set; }
+
         private float lastAttackTime;
+
+        private Quaternion SpriteRot => Quaternion.Euler(UIData.weaponSpriteRotation);
 
         public void InitWeapon(UIDataSO data)
         {
             UIData = data;
             Caster = transform.root.GetComponent<DamageCaster>();
-            SetUpWeaponData();
+
+            SetSpriteOverride();
+            ApplyAttackRange();
         }
 
-        private void OnEnable()
+        public void SetSpriteOverride()
         {
-            SetUpWeaponData();
+            if (UIData == null || weaponSprite == null)
+                return;
+
+            weaponSprite.sprite = UIData.uiSprite;
+            weaponSprite.transform.SetLocalPositionAndRotation(UIData.weaponSpritePos, SpriteRot);
+            gameObject.name = UIData.uiName;
         }
+
+        private void OnEnable() => ApplyAttackRange();
 
         private void OnValidate()
         {
-            SetUpWeaponData();
+            if (!Application.isPlaying)
+                SetSpriteOverride();
         }
 
-        private void SetUpWeaponData()
+        private void ApplyAttackRange()
         {
-            if (uiWeaponSpriteRenderer == null || UIData == null) return;
-            uiWeaponSpriteRenderer.sprite = UIData.uiSprite;
-            uiWeaponSpriteRenderer.transform.localPosition = UIData.weaponSpritePos;
-            gameObject.name = UIData.uiName;
-            
-            damage = UIData.damage;
-            attackCoolTime = UIData.swingCoolTime;
-            kbPower = UIData.knockbackPower;
-            
-            Caster.SetRange(UIData.attackRange);
+            if (isActiveAndEnabled && Caster != null && UIData != null)
+                Caster.SetRange(UIData.attackRange);
         }
 
         public void Attack()
         {
-            if (lastAttackTime + attackCoolTime > Time.time) return;
+            if (Caster == null || UIData == null ||
+                Time.time < lastAttackTime + UIData.swingCoolTime)
+                return;
+
             lastAttackTime = Time.time;
-            if (Caster.CastDamage(damage, kbPower))
-            {
+
+            if (Caster.CastDamage(UIData.damage, UIData.knockbackPower))
                 OnAttackEvent?.Invoke();
-            }
         }
     }
 }

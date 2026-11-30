@@ -6,8 +6,11 @@ namespace _01.Scripts.TAE.Agents
 {
     public class HealthModule : MonoBehaviour
     {
+        private const float TemporaryHealthLimit = 5f;
+        private const float TemporaryHealthDecay = 0.55f;
+        private const float ShieldInvulnerabilitySeconds = 1f;
+
         public UnityEvent OnHitEvent = new();
-        
         public delegate void HealthChanged(int prev, int next);
 
         public event Action OnDead;
@@ -15,15 +18,21 @@ namespace _01.Scripts.TAE.Agents
 
         [SerializeField] private int maxHealth = 50;
         [SerializeField] private int currentHealth;
-        [SerializeField] private KTH_HitEffectSO hitEffect; // 비워두면 피격 연출 없음
+        [SerializeField] private KTH_HitEffectSO hitEffect;
+
+        [field: SerializeField] public float TemporaryHealth { get; private set; }
+        [field: SerializeField] public bool HasReturnedShield { get; private set; }
+
         private bool initialized;
+        private float partialDamage;
+        private float shieldInvulnerableUntil;
 
         public int MaxHealth => maxHealth;
         public int CurrentHealth
         {
             get
             {
-                EnsureInitialized();
+                if (!initialized) ResetHealth();
                 return currentHealth;
             }
         }
@@ -31,36 +40,74 @@ namespace _01.Scripts.TAE.Agents
 
         private void Awake()
         {
-            EnsureInitialized();
+            if (!initialized) ResetHealth();
         }
 
         public void ResetHealth()
         {
+            TemporaryHealth = 0f;
+            HasReturnedShield = false;
+            partialDamage = 0f;
+            shieldInvulnerableUntil = 0f;
             maxHealth = Mathf.Max(1, maxHealth);
             initialized = true;
             SetHealth(maxHealth);
         }
 
-        private void EnsureInitialized()
+        public void TickTemporaryHealth(float deltaTime)
+            => TemporaryHealth = Mathf.MoveTowards(TemporaryHealth, 0f, TemporaryHealthDecay * deltaTime);
+
+        public void GrantReturnedShield() => HasReturnedShield = true;
+
+        public bool TryApplyRunningDamage(int damage, Vector3 hitFrom)
         {
-            if (!initialized) ResetHealth();
+            if (damage <= 0 || IsDead || Time.time < shieldInvulnerableUntil)
+                return false;
+
+            if (HasReturnedShield)
+            {
+                HasReturnedShield = false;
+                shieldInvulnerableUntil = Time.time + ShieldInvulnerabilitySeconds;
+                return false;
+            }
+
+            float absorbed = Mathf.Min(TemporaryHealth, damage);
+            TemporaryHealth -= absorbed;
+            partialDamage += damage - absorbed;
+
+            int wholeDamage = Mathf.FloorToInt(partialDamage);
+            partialDamage -= wholeDamage;
+            TakeDamage(wholeDamage, hitFrom);
+            return true;
+        }
+
+        public bool Recover(int healing, float temporaryHealth)
+        {
+            if (IsDead) return false;
+
+            int missing = MaxHealth - CurrentHealth;
+            float overflow = Mathf.Max(0f, healing - missing - partialDamage);
+            Heal(healing);
+            if (healing > missing) partialDamage = 0f;
+
+            TemporaryHealth = Mathf.Min(TemporaryHealthLimit, TemporaryHealth + temporaryHealth + overflow);
+            return true;
         }
 
         public void Heal(int amount)
         {
-            if (amount <= 0 || IsDead) return;
-            SetHealth(currentHealth + Mathf.Min(amount, maxHealth - currentHealth));
+            if (amount > 0 && !IsDead)
+                SetHealth(currentHealth + Mathf.Min(amount, maxHealth - currentHealth));
         }
 
-        // 방향을 모르면 오른쪽에서 맞은 걸로 처리
         public void TakeDamage(int damage)
         {
             if (TryGetComponent(out KTH_DefenseStats defense))
                 damage = Mathf.RoundToInt(damage * defense.TakenCoefficient);
+
             TakeDamage(damage, transform.position + Vector3.right);
         }
 
-        // hitFrom: 공격이 날아온 위치 (넉백 방향 계산용)
         public void TakeDamage(int damage, Vector3 hitFrom)
         {
             if (damage <= 0 || IsDead) return;
@@ -72,31 +119,23 @@ namespace _01.Scripts.TAE.Agents
                 KTH_DamageEffectManager.instance.PlayHit(hitEffect, transform, hitFrom);
         }
 
+        public void SetMaxHealth(int value)
+        {
+            float ratio = CurrentHealth / (float)maxHealth;
+            maxHealth = Mathf.Max(1, value);
+            SetHealth(currentHealth > 0 ? Mathf.Max(1, Mathf.RoundToInt(maxHealth * ratio)) : 0);
+        }
+
         private void SetHealth(int value, bool isHit = false)
         {
             int previous = currentHealth;
             int next = Mathf.Clamp(value, 0, maxHealth);
-
-            if (previous == next)
-                return;
+            if (previous == next) return;
 
             currentHealth = next;
             OnHealthChanged?.Invoke(previous, next);
             if (isHit) OnHitEvent?.Invoke();
-
-            if (previous > 0 && next == 0)
-                OnDead?.Invoke();
-        }
-
-        public void SetMaxHealth(int value)
-        {
-            EnsureInitialized();
-            int previousHealth = currentHealth;
-            float healthRatio = previousHealth / (float)maxHealth;
-
-            maxHealth = Mathf.Max(1, value);
-            int nextHealth = Mathf.RoundToInt(maxHealth * healthRatio);
-            SetHealth(previousHealth > 0 ? Mathf.Max(1, nextHealth) : 0);
+            if (previous > 0 && next == 0) OnDead?.Invoke();
         }
     }
 }
