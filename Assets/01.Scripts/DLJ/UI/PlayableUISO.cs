@@ -16,6 +16,7 @@ public class PlayableUISO : ScriptableObject
 {
     [Header("UI")]
     public UIType uiType;
+    public string displayName;
     
     [Header("Stats")]
     public int damage;

@@ -8,6 +8,7 @@ namespace _01.Scripts.TAE.Agents
     {
         [SerializeField] private float moveSpeed = 3f;
         private Vector2 moveDir;
+        private float platformPush;
 
         private Rigidbody2D rb;
         private Rect? topDownBounds;
@@ -57,6 +58,17 @@ namespace _01.Scripts.TAE.Agents
 
         private void FixedUpdate()
         {
+            if (!topDownBounds.HasValue && checker != null)
+            {
+                if (CanManualMove)
+                    rb.linearVelocityX = moveDir.x * moveSpeed + platformPush;
+
+                IsGrounded.Value = CheckGround();
+                CalculateAirTime();
+                ApplyExtraGravity();
+                return;
+            }
+
             if (CanManualMove || topDownBounds.HasValue)
             {
                 Vector2 velocity = CanManualMove
@@ -142,6 +154,18 @@ namespace _01.Scripts.TAE.Agents
         private float _timeInAir;
         private float _coyoteTimer;
         
+        public void SetPlatformPush(float speed) => platformPush = speed;
+
+        public void Jump()
+        {
+            if (_coyoteTimer <= 0f)
+                return;
+
+            rb.linearVelocityY = 0f;
+            rb.AddForceY(jumpForce, ForceMode2D.Impulse);
+            _coyoteTimer = 0f;
+        }
+
         private bool CheckGround()
         {
             if (checker != null)
@@ -184,6 +208,7 @@ namespace _01.Scripts.TAE.Agents
 
             _timeInAir = 0f;
             _coyoteTimer = 0f;
+            platformPush = 0f;
             SetMoveDir(Vector2.zero);
             rb.position = position;
             StopInput(false);

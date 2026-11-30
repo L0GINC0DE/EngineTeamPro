@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Button))]
-public class HealthBarUI : ActionUI
+public class HealthBarUI : DisplayActionUI
 {
     [Serializable]
     private struct ColorLayer
@@ -18,9 +18,8 @@ public class HealthBarUI : ActionUI
     [SerializeField] private ColorLayer[] colorLayers = Array.Empty<ColorLayer>();
 
     private Slider healthSlider;
-    private Button healthButton;
 
-    protected override PlayerAction CreateAction() => new HealthBarAction(this);
+    protected override void Display() => Refresh();
 
     private void OnEnable()
     {
@@ -31,7 +30,6 @@ public class HealthBarUI : ActionUI
 
     private void OnDisable()
     {
-        if (healthButton != null) healthButton.onClick.RemoveListener(Select);
         if (health != null) health.OnHealthChanged -= OnHealthChanged;
     }
 
@@ -51,10 +49,9 @@ public class HealthBarUI : ActionUI
         if (content != null) content.SetActive(!IsDestroyed);
         if (health == null || healthSlider == null) return;
 
-        int current = health.CurrentHealth;
         healthSlider.minValue = 0f;
         healthSlider.maxValue = health.MaxHealth;
-        healthSlider.SetValueWithoutNotify(current);
+        healthSlider.SetValueWithoutNotify(health.CurrentHealth);
     }
 
     public override void SetDestroyed(bool destroyed)

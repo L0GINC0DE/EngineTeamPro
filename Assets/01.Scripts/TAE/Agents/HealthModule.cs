@@ -54,6 +54,13 @@ namespace _01.Scripts.TAE.Agents
             SetHealth(maxHealth);
         }
 
+        public void RestoreCheckpointHealth(int maximum, int remaining)
+        {
+            maxHealth = Mathf.Max(1, maximum);
+            initialized = true;
+            SetHealth(remaining);
+        }
+
         public void TickTemporaryHealth(float deltaTime)
             => TemporaryHealth = Mathf.MoveTowards(TemporaryHealth, 0f, TemporaryHealthDecay * deltaTime);
 

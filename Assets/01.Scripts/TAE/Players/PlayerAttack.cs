@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using _01.Scripts.TAE.Managers;
 using UnityEngine;
 
@@ -7,9 +9,17 @@ namespace _01.Scripts.TAE.Players
     {
         [SerializeField] private BattleUnit target;
 
-        public void Attack()
+        public void Attack() => TryAttack();
+
+        public bool TryAttack() => TryAttack(null);
+
+        public bool TryAttack(Func<BattleUnit, Func<bool>, IEnumerator> playAnimation)
         {
-            TurnManager.Instance?.PlayerAttack(target != null ? target : TurnManager.Instance.GetFirstLivingEnemy());
+            TurnManager manager = TurnManager.Instance;
+            if (manager == null) return false;
+
+            BattleUnit attackTarget = target != null ? target : manager.GetFirstLivingEnemy();
+            return manager.PlayerAttack(attackTarget, playAnimation);
         }
     }
 }

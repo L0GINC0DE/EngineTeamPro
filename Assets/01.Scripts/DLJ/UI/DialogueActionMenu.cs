@@ -10,6 +10,7 @@ public sealed class DialogueActionMenu : MonoBehaviour
     private struct Choice
     {
         public string label;
+        public string effect;
         [TextArea] public string response;
     }
 
@@ -77,13 +78,11 @@ public sealed class DialogueActionMenu : MonoBehaviour
 
     private void Move(Vector2 direction)
     {
-        int next = selectedChoice;
-        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
-            next = selectedChoice / 2 * 2 + (direction.x > 0f ? 1 : 0);
-        else if (direction.y != 0f)
-            next += direction.y > 0f ? -2 : 2;
+        if (Mathf.Abs(direction.x) <= Mathf.Abs(direction.y)) return;
 
-        if (next == selectedChoice || next < 0 || next >= choices.Length) return;
+        int step = direction.x > 0f ? 1 : -1;
+        int next = (selectedChoice + step + choices.Length) % choices.Length;
+        if (next == selectedChoice) return;
 
         selectedChoice = next;
         ShowChoices();
@@ -100,11 +99,15 @@ public sealed class DialogueActionMenu : MonoBehaviour
     private void ShowChoices()
     {
         string text = prompt ?? string.Empty;
+        string effect = choices[selectedChoice].effect;
+        int firstRowEnd = Mathf.Min(1, choices.Length - 1);
         for (int i = 0; i < choices.Length; i++)
         {
-            text += i % 2 == 0 ? "\n" : "<pos=50%>";
+            text += i % 2 == 0 ? "\n" : "<pos=43%>";
             text += i == selectedChoice ? "> " : "   ";
             text += choices[i].label;
+            if (i == firstRowEnd && !string.IsNullOrWhiteSpace(effect))
+                text += $"<pos=71%><size=71%><color=#C0CAD8>{effect}</color></size>";
         }
         dialogue.Text = text;
     }

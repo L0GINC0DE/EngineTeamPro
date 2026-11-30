@@ -26,14 +26,12 @@ public class PlayerUIManager : MonoBehaviour
 
     public static PlayerUIManager Instance { get; private set; }
 
-    private SelectionStep selectionStep = SelectionStep.Player;
-    public SelectionStep CurrentStep => selectionStep;
+    public SelectionStep CurrentStep { get; private set; }
 
     private PlayableUI selectedPlayer;
     private PlayableUI selectedWeapon;
+    private Button[] navigationButtons;
     private bool inputEnabled;
-
-    private EventSystem EventSystem => EventSystem.current;
 
     private PlayerAppearance playerAppearance;
 
@@ -43,16 +41,19 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance == null)
-            Instance = this;
-        else
+        if (Instance != null)
         {
             Destroy(gameObject);
             return;
         }
+        Instance = this;
 
         if (player != null)
             playerAppearance = player.GetComponentInChildren<PlayerAppearance>(true);
+
+        // 장착 슬롯으로 옮긴 버튼도 원래 UI 순서에서 탐색함
+        if (buttonGroup != null)
+            navigationButtons = buttonGroup.GetComponentsInChildren<Button>(true);
     }
 
     private void OnEnable() => SetInputEnabled(false);
@@ -71,7 +72,8 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Update()
     {
-        if (CanSelect && !inputEnabled)
+        bool canSelect = CanSelect;
+        if (canSelect && !inputEnabled)
         {
             RestoreViews();
             ResetSelection();
@@ -79,17 +81,17 @@ public class PlayerUIManager : MonoBehaviour
             if (player.WeaponUI != null) player.WeaponUI.gameObject.SetActive(true);
             if (playerAppearance != null) playerAppearance.HideSelection();
         }
-        if (!CanSelect) ResetSelection();
-        SetInputEnabled(CanSelect);
+        else if (!canSelect) ResetSelection();
+        SetInputEnabled(canSelect);
     }
 
     private void LateUpdate()
     {
         if (!CanSelect || IsActionMenuOpen || dialogue == null) return;
 
-        GameObject selected = EventSystem != null ? EventSystem.currentSelectedGameObject : null;
+        GameObject selected = EventSystem.current?.currentSelectedGameObject;
         PlayableUI focused = selected != null ? selected.GetComponent<PlayableUI>() : null;
-        dialogue.Refresh(player, TurnManager.Instance.GetFirstLivingEnemy(), selectionStep, focused);
+        dialogue.Refresh(TurnManager.Instance.GetFirstLivingEnemy(), focused);
     }
 
     private void RestoreViews()
@@ -101,49 +103,44 @@ public class PlayerUIManager : MonoBehaviour
 
     private void ResetSelection()
     {
-        selectionStep = SelectionStep.Player;
+        CurrentStep = SelectionStep.Player;
         selectedPlayer = null;
         selectedWeapon = null;
     }
 
     public void SelectPlayableUI(PlayableUI ui)
     {
-        if (!CanSelect || IsActionMenuOpen || ui == null || !ui.CanEquip || selectionStep == SelectionStep.Action
+        if (!CanSelect || IsActionMenuOpen || ui == null || !ui.CanEquip || CurrentStep == SelectionStep.Action
             || ui == selectedPlayer || ui == selectedWeapon) return;
 
         Selectable selectable = ui.GetComponent<Selectable>();
         Selectable next = selectable != null
             ? selectable.FindSelectableOnRight() ?? selectable.FindSelectableOnLeft()
             : null;
-        bool attached = false;
-
-        switch (selectionStep)
+        bool attached;
+        if (CurrentStep == SelectionStep.Player)
         {
-            case SelectionStep.Player:
-                selectedPlayer = ui;
-                if (ui.UISo != null && playerAppearance != null)
-                    playerAppearance.ShowBody(ui.UISo.uiType);
-                attached = bodyUIView != null && bodyUIView.Attach(ui);
-                selectionStep = SelectionStep.Weapon;
-                break;
-            case SelectionStep.Weapon:
-                selectedWeapon = ui;
-                if (ui.UISo != null && playerAppearance != null)
-                    playerAppearance.ShowWeapon(ui.UISo.uiType);
-                attached = weaponUIView != null && weaponUIView.Attach(ui);
-                selectionStep = SelectionStep.Action;
-                break;
+            selectedPlayer = ui;
+            if (ui.UISo != null && playerAppearance != null) playerAppearance.ShowBody(ui.UISo.uiType);
+            attached = bodyUIView != null && bodyUIView.Attach(ui);
+            CurrentStep = SelectionStep.Weapon;
+        }
+        else
+        {
+            selectedWeapon = ui;
+            if (ui.UISo != null && playerAppearance != null) playerAppearance.ShowWeapon(ui.UISo.uiType);
+            attached = weaponUIView != null && weaponUIView.Attach(ui);
+            CurrentStep = SelectionStep.Action;
         }
 
         if (!attached) ui.gameObject.SetActive(false);
         SetInputEnabled(CanSelect);
-        if (EventSystem != null)
-            EventSystem.SetSelectedGameObject(next != null ? next.gameObject : attached ? ui.gameObject : null);
+        EventSystem.current?.SetSelectedGameObject(next != null ? next.gameObject : attached ? ui.gameObject : null);
     }
 
-    public void SelectAction(PlayerAction action)
+    public void SelectAction(IPlayerAction action)
     {
-        if (!CanSelect || IsActionMenuOpen || selectionStep != SelectionStep.Action || action == null) return;
+        if (!CanSelect || IsActionMenuOpen || CurrentStep != SelectionStep.Action || action == null) return;
 
         if (selectedPlayer == null || !selectedPlayer.CanEquip || selectedWeapon == null || !selectedWeapon.CanEquip)
         {
@@ -154,7 +151,7 @@ public class PlayerUIManager : MonoBehaviour
         UseAction(action);
     }
 
-    public void UseAction(PlayerAction action)
+    public void UseAction(IPlayerAction action)
     {
         if (action == null || player == null) return;
         if (player.CanAct) player.DefenseStats.isDefending = false;
@@ -172,19 +169,52 @@ public class PlayerUIManager : MonoBehaviour
 
         bool mainButtonsEnabled = enabled && !IsActionMenuOpen;
         if (buttonGroup != null) buttonGroup.interactable = buttonGroup.blocksRaycasts = mainButtonsEnabled;
+        if (mainButtonsEnabled) RefreshNavigation();
 
-        if (!enabled && EventSystem != null && buttonGroup != null)
+        var events = EventSystem.current;
+        if (!enabled && events != null && buttonGroup != null)
         {
-            GameObject selected = EventSystem.currentSelectedGameObject;
-            if (selected != null)
-                EventSystem.SetSelectedGameObject(null);
+            if (events.currentSelectedGameObject != null) events.SetSelectedGameObject(null);
         }
-        else if (mainButtonsEnabled && !inputEnabled && EventSystem != null && firstSelectedButton != null
+        else if (mainButtonsEnabled && !inputEnabled && events != null && firstSelectedButton != null
             && firstSelectedButton.IsActive() && firstSelectedButton.IsInteractable())
         {
-            EventSystem.SetSelectedGameObject(firstSelectedButton.gameObject);
+            events.SetSelectedGameObject(firstSelectedButton.gameObject);
         }
 
         inputEnabled = enabled;
+    }
+
+    private void RefreshNavigation()
+    {
+        if (navigationButtons == null) return;
+
+        for (int i = 0; i < navigationButtons.Length; i++)
+        {
+            Button button = navigationButtons[i];
+            if (button == null || button.navigation.mode == Navigation.Mode.None) continue;
+
+            button.navigation = new Navigation
+            {
+                mode = Navigation.Mode.Explicit,
+                selectOnLeft = FindNavigationButton(i, -1),
+                selectOnRight = FindNavigationButton(i, 1)
+            };
+        }
+    }
+
+    private Button FindNavigationButton(int start, int direction)
+    {
+        int count = navigationButtons.Length;
+        for (int offset = 1; offset < count; offset++)
+        {
+            int index = (start + offset * direction + count) % count;
+            Button button = navigationButtons[index];
+            if (button != null && button.IsActive() && button.IsInteractable() &&
+                button.navigation.mode != Navigation.Mode.None)
+                return button;
+        }
+
+        return null;
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using _01.Scripts.TAE.CoreLib;
@@ -20,6 +21,7 @@ namespace _01.Scripts.TAE.Managers
         public BattleUnit CurrentUnit { get; private set; }
         public bool BattleEnded { get; private set; }
         public bool IsPlayerTurn => CurrentUnit != null && CurrentUnit == player;
+        public bool CanPlayerAct => IsPlayerTurn && !isProcessing;
 
         private void LateUpdate()
         {
@@ -45,31 +47,35 @@ namespace _01.Scripts.TAE.Managers
             BeginPlayerTurn();
         }
 
-        public bool PlayerAttack(BattleUnit target)
+        public bool PlayerAttack(BattleUnit target) => PlayerAttack(target, null);
+
+        public bool PlayerAttack(BattleUnit target, Func<BattleUnit, Func<bool>, IEnumerator> playAnimation)
         {
-            if (!isActiveAndEnabled || isProcessing) return false;
-            if (!IsPlayerTurn) return false;
+            if (!isActiveAndEnabled || !CanPlayerAct) return false;
             if (target == null || !enemies.Contains(target) || !IsAlive(target)) return false;
-
-            state = BattleState.Processing;
-            bool executed = new AttackCommand(player, target).Execute();
-
-            if (!executed) 
-            {
-                state = BattleState.PlayerTurn;
+            if (!IsAlive(player) || player == target || player.AttackCompo == null || !player.AttackCompo.CanAttack)
                 return false;
+
+            isProcessing = true;
+            state = BattleState.Processing;
+            var attack = new AttackCommand(player, target);
+            bool ApplyHit()
+            {
+                if (!attack.Execute()) return false;
+                Debug.Log($"플레이어가 적 [{target.name}]을 공격", target);
+                return true;
             }
 
-            Debug.Log($"플레이어가 적 [{target.name}]을 공격", target);
-            EndTurn();
+            IEnumerator animation = playAnimation?.Invoke(target, ApplyHit);
+            if (animation == null) ApplyHit();
+            StartCoroutine(EnemyRoutine(animation));
             return true;
         }
 
 
         public void EndTurn()
         {
-            if (!isActiveAndEnabled || isProcessing) return;
-            if (!IsPlayerTurn) return;
+            if (!isActiveAndEnabled || !CanPlayerAct) return;
 
             isProcessing = true;
             StartCoroutine(EnemyRoutine());
@@ -97,31 +103,39 @@ namespace _01.Scripts.TAE.Managers
 
         
 
-        private IEnumerator EnemyRoutine()
+        private IEnumerator EnemyRoutine(IEnumerator playerAnimation = null)
         {
+            if (playerAnimation != null) yield return playerAnimation;
+
             foreach (var enemy in enemies)
             {
-                EnemyTurn(enemy);
+                if (CheckBattleEnd()) break;
+                if (!IsAlive(enemy)) continue;
+
+                CurrentUnit = enemy;
+                Debug.Log($"적 턴: {enemy.name}", enemy);
                 yield return new WaitForSeconds(turnDelay);
 
-                if (!CheckBattleEnd() || IsAlive(enemy))
+                if (CheckBattleEnd()) break;
+                if (!IsAlive(enemy)) continue;
+
+                if (enemy.TryGetComponent(out KTH_Boss boss) && boss.isActiveAndEnabled
+                    && boss.UsesManagedTurns && boss.target != null)
                 {
-                    new AttackCommand(CurrentUnit, player).Execute();
-                    Debug.Log($"적 공격");
+                    bool completed = false;
+                    boss.TakeTurn(() => completed = true);
+                    while (!completed && IsAlive(player) && IsAlive(enemy) && boss != null && boss.isActiveAndEnabled)
+                        yield return null;
+                }
+                else if (new AttackCommand(enemy, player).Execute())
+                {
+                    Debug.Log("적 공격", enemy);
                 }
             }
 
             isProcessing = false;
             BeginPlayerTurn();
         }
-
-        private void EnemyTurn(BattleUnit enemy)
-        {
-            if (CheckBattleEnd() || !IsAlive(enemy)) return;
-            CurrentUnit = enemy;
-            Debug.Log($"적 턴: {CurrentUnit.name}", enemy);
-        }
-
 
         private static bool IsAlive(BattleUnit unit) => unit != null && unit.IsAlive;
     }

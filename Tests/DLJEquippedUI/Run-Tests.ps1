@@ -7,7 +7,8 @@ foreach ($folder in @('Assets/Runtime','Assets/Tests','Assets/Plugins','Packages
 }
 $sources = @('DLJ','TAE/Agents/HealthModule.cs','TAE/CoreLib/MonoSingleton.cs',
     'TAE/BattleUnit.cs','TAE/Attacker.cs','TAE/Interface/ICommand.cs','TAE/AttackCommand.cs',
-    'TAE/Players/PlayerAttack.cs','TAE/Managers/TurnManager.cs','KTH/Parry/KTH_DefenseStats.cs','KTH/HitEffect')
+    'TAE/Players/PlayerAttack.cs','TAE/Managers/TurnManager.cs','KTH/Parry','KTH/HitEffect',
+    'KTH/Boss/KTH_Boss.cs','KTH/Boss/KTH_BossAction.cs','KTH/Boss/KTH_Enemy.cs')
 foreach ($source in $sources) {
     $sourcePath = Join-Path $repoPath "Assets/01.Scripts/$source"
     if (Test-Path -LiteralPath $sourcePath -PathType Container) {
@@ -20,9 +21,9 @@ Copy-Item -LiteralPath (Join-Path $repoPath 'Assets/Plugins/Demigiant/DOTween/DO
 Copy-Item -Path (Join-Path $repoPath 'Assets/Plugins/Demigiant/DOTween/Modules/*.cs') -Destination (Join-Path $ValidationPath 'Assets/Runtime') -Force
 Copy-Item -LiteralPath (Join-Path $repoPath 'ProjectSettings/ProjectVersion.txt') -Destination (Join-Path $ValidationPath 'ProjectSettings') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EquippedUITests.cs') -Destination (Join-Path $ValidationPath 'Assets/Tests') -Force
-'{"name":"DLJEquipped.Runtime","references":["Unity.2D.Animation.Runtime","Unity.ugui","Unity.TextMeshPro","Unity.Cinemachine"]}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Assets/Runtime/DLJEquipped.Runtime.asmdef') -Encoding ascii
-'{"name":"DLJEquipped.Tests","references":["DLJEquipped.Runtime","Unity.ugui","Unity.2D.Animation.Runtime"],"optionalUnityReferences":["TestAssemblies"]}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Assets/Tests/DLJEquipped.Tests.asmdef') -Encoding ascii
-'{"dependencies":{"com.unity.2d.animation":"13.0.5","com.unity.cinemachine":"3.1.7","com.unity.ugui":"2.0.0","com.unity.test-framework":"1.6.0","com.unity.modules.physics2d":"1.0.0","com.unity.modules.audio":"1.0.0"}}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Packages/manifest.json') -Encoding ascii
+'{"name":"DLJEquipped.Runtime","references":["Unity.2D.Animation.Runtime","Unity.ugui","Unity.TextMeshPro","Unity.Cinemachine","Unity.InputSystem"]}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Assets/Runtime/DLJEquipped.Runtime.asmdef') -Encoding ascii
+'{"name":"DLJEquipped.Tests","references":["DLJEquipped.Runtime","Unity.ugui","Unity.2D.Animation.Runtime","Unity.TextMeshPro"],"optionalUnityReferences":["TestAssemblies"]}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Assets/Tests/DLJEquipped.Tests.asmdef') -Encoding ascii
+'{"dependencies":{"com.unity.2d.animation":"13.0.5","com.unity.cinemachine":"3.1.7","com.unity.inputsystem":"1.19.0","com.unity.ugui":"2.0.0","com.unity.test-framework":"1.6.0","com.unity.modules.physics2d":"1.0.0","com.unity.modules.audio":"1.0.0"}}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Packages/manifest.json') -Encoding ascii
 $resultPath = Join-Path $ValidationPath 'results.xml'
 $logPath = Join-Path $ValidationPath 'editor.log'
 if (Test-Path -LiteralPath $resultPath) { Remove-Item -LiteralPath $resultPath }

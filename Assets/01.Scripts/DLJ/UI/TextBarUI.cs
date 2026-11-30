@@ -1,14 +1,13 @@
 using _01.Scripts.TAE;
-using _01.Scripts.TAE.Agents;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TextBarUI : ActionUI
+public class TextBarUI : DisplayActionUI
 {
     private enum Message
     {
-        Status,
         Attack,
         Stats
     }
@@ -24,22 +23,16 @@ public class TextBarUI : ActionUI
     [SerializeField, Min(0.1f)] private float attackPreviewSeconds = 2f;
     [SerializeField, Min(0.1f)] private float attackReminderSeconds = 3f;
 
-    [Header("현재 상태")]
-    [SerializeField, TextArea] private string status;
-    [SerializeField] private string bodyStep;
-    [SerializeField] private string weaponStep;
-    [SerializeField] private string actionStep;
-
     [Header("포커스된 버튼의 SO 스탯")]
     [SerializeField, TextArea] private string focusStats;
 
-    private (string template, string step, int hp, int maxHp, int stacks)? lastStatus;
-    private (BattleUnit enemy, string name, string template) lastAttack;
+    private (BattleUnit enemy, string name, string template)? lastAttack;
     private PlayableUI lastButton;
-    private (string format, int attack, int defend, int utility) lastStats;
+    private (string format, string name, int attack, int defend, int utility) lastStats;
     private (BattleUnit enemy, string text) attackOverride;
     private Message message;
-    private float nextMessageAt;
+    private Tween messageTimer;
+    private bool messageTimeElapsed;
     private Image icon;
 
     internal string Text
@@ -52,7 +45,7 @@ public class TextBarUI : ActionUI
         }
     }
 
-    protected override PlayerAction CreateAction() => new TextBarAction(this);
+    protected override void Display() => Show();
 
     private void Awake()
     {
@@ -60,69 +53,59 @@ public class TextBarUI : ActionUI
         UpdateFrameVisibility();
     }
 
-    public void Refresh(Player player, BattleUnit nextEnemy, SelectionStep step, PlayableUI focused)
+    public void Refresh(BattleUnit nextEnemy, PlayableUI focused)
     {
-        HealthModule health = player.BattleUnit.HealthCompo;
-        if (IsDestroyed || dialogueText == null || health == null) return;
+        if (IsDestroyed || dialogueText == null) return;
 
         Show();
-        string stepText = step switch
-        {
-            SelectionStep.Player => bodyStep,
-            SelectionStep.Weapon => weaponStep,
-            _ => actionStep
-        };
-        var playerStatus = (template: status, step: stepText, hp: health.CurrentHealth,
-            maxHp: health.MaxHealth, stacks: player.DestructionStacks);
         var attack = (enemy: nextEnemy, name: nextEnemy != null ? nextEnemy.name : string.Empty,
             template: AttackText(nextEnemy));
 
-        (string format, int attack, int defend, int utility) buttonStats = default;
+        (string format, string name, int attack, int defend, int utility) buttonStats = default;
         if (focused != null && focused.UISo != null)
-            buttonStats = (focusStats, focused.Attack, focused.Defend, focused.Utility);
+        {
+            var ui = focused.UISo;
+            string uiName = string.IsNullOrWhiteSpace(ui.displayName) ? ui.uiType.ToString() : ui.displayName;
+            buttonStats = (focusStats, uiName, focused.Attack, focused.Defend, focused.Utility);
+        }
 
-        bool attackChanged = lastStatus == null || lastAttack != attack;
-        bool statusChanged = lastStatus != playerStatus;
+        bool attackChanged = lastAttack != attack;
         bool focusChanged = lastButton != focused;
         bool statsChanged = lastStats != buttonStats;
-        lastStatus = playerStatus;
         lastAttack = attack;
         lastButton = focused;
         lastStats = buttonStats;
 
         bool hasAttack = !string.IsNullOrWhiteSpace(attack.template);
-        float now = Time.unscaledTime;
-        float seconds = attackReminderSeconds;
+        float? seconds = attackReminderSeconds;
 
         if (attackChanged && hasAttack)
         {
             message = Message.Attack;
             seconds = attackPreviewSeconds;
         }
-        else if (statusChanged)
-            message = Message.Status;
-        else if (focusChanged || (message == Message.Stats && statsChanged))
-            message = string.IsNullOrWhiteSpace(buttonStats.format) ? Message.Status : Message.Stats;
-        else if (message == Message.Attack && (!hasAttack || now >= nextMessageAt))
-            message = Message.Status;
-        else if (message != Message.Attack && hasAttack && now >= nextMessageAt)
+        else if (attackChanged || focusChanged || (message == Message.Stats && statsChanged) ||
+                 (message == Message.Attack && messageTimeElapsed))
+        {
+            bool showAttack = hasAttack && string.IsNullOrWhiteSpace(buttonStats.format);
+            message = showAttack ? Message.Attack : Message.Stats;
+            if (showAttack || !hasAttack) seconds = null;
+        }
+        else if (message != Message.Attack && hasAttack && messageTimeElapsed)
         {
             message = Message.Attack;
-            seconds = float.PositiveInfinity;
+            seconds = null;
         }
         else return;
 
-        nextMessageAt = now + seconds;
+        SetMessageTimer(seconds);
         Text = message switch
         {
             Message.Attack => attack.template.Replace("{enemy}", attack.name),
-            Message.Stats => buttonStats.format.Replace("{attack}", buttonStats.attack.ToString())
+            _ => (buttonStats.format ?? string.Empty).Replace("{attack}", buttonStats.attack.ToString())
                 .Replace("{defend}", buttonStats.defend.ToString())
-                .Replace("{utility}", buttonStats.utility.ToString()),
-            _ => (playerStatus.template ?? string.Empty).Replace("{hp}", playerStatus.hp.ToString())
-                .Replace("{maxHp}", playerStatus.maxHp.ToString())
-                .Replace("{step}", playerStatus.step ?? string.Empty)
-                .Replace("{stacks}", playerStatus.stacks.ToString())
+                .Replace("{utility}", buttonStats.utility.ToString())
+                .Replace("{ui}", buttonStats.name)
         };
     }
 
@@ -133,7 +116,11 @@ public class TextBarUI : ActionUI
         return nextAttack;
     }
 
-    public void EndTurn() => lastStatus = null;
+    public void EndTurn()
+    {
+        lastAttack = null;
+        SetMessageTimer(null);
+    }
 
     public void SetEnemyIntent(BattleUnit enemy, string text) => attackOverride = (enemy, text);
 
@@ -142,7 +129,26 @@ public class TextBarUI : ActionUI
     internal void ResumeMessages()
     {
         if (message != Message.Attack)
-            nextMessageAt = Time.unscaledTime + attackReminderSeconds;
+            SetMessageTimer(attackReminderSeconds);
+    }
+
+    private void SetMessageTimer(float? seconds)
+    {
+        messageTimer?.Kill();
+        messageTimer = null;
+        messageTimeElapsed = false;
+        if (seconds is float duration)
+        {
+            messageTimer = DOTween.Sequence()
+                .SetUpdate(true)
+                .SetLink(gameObject)
+                .AppendInterval(duration)
+                .AppendCallback(() =>
+                {
+                    messageTimer = null;
+                    messageTimeElapsed = true;
+                });
+        }
     }
 
     private void UpdateFrameVisibility()
