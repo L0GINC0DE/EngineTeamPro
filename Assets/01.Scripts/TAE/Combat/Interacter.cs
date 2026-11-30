@@ -12,7 +12,7 @@ namespace _01.Scripts.TAE.Combat
 
         private PlayerInputReader _playerInput;
 
-        public void Initialize(PlatformPlayer player)
+        public void Initialize(RunPlayer player)
         {
             _playerInput = player.InputCompo;
             _playerInput.OnInteractKeyPressed += HandleInteractKeyPressed;

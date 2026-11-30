@@ -1,27 +1,39 @@
-﻿using System.Collections.Generic;
-using _01.Scripts.TAE.Agents;
-using _01.Scripts.TAE.Data;
-using UnityEngine.U2D.Animation;
+﻿using _01.Scripts.TAE.Agents;
+using DG.Tweening;
+using UnityEngine;
 
 namespace _01.Scripts.TAE.Players
 {
     public class PlayerAnimator : AgentAnimator
     {
-        private SpriteLibrary _spriteLibrary;
-        private PlatformPlayer _owner;
-        
-        private Dictionary<UIDataSO, SpriteLibraryAsset> _dataDict;
+        private static readonly int IsMoveHash = UnityEngine.Animator.StringToHash("IsMove");
 
-        public void Initialize(PlatformPlayer playerController)
+        [SerializeField] private Transform attackVisual;
+
+        public void SetMoving(bool moving)
         {
-            _owner = playerController;
-            _spriteLibrary = GetComponent<SpriteLibrary>();
+            if (Animator.GetBool(IsMoveHash) != moving)
+                SetBoolean(IsMoveHash, moving);
         }
 
-
-        public void ChangeAgent(UIDataSO data)
+        public void PlayParrySwing()
         {
-            _spriteLibrary.spriteLibraryAsset = data.spriteLibrary;
+            if (attackVisual == null)
+                return;
+
+            DOTween.Kill(this);
+            attackVisual.localRotation = Quaternion.Euler(0f, 0f, 50f);
+            DOTween.Sequence()
+                .SetId(this)
+                .Append(attackVisual.DOLocalRotate(new Vector3(0f, 0f, -55f), 0.12f).SetEase(Ease.OutQuad))
+                .Append(attackVisual.DOLocalRotate(Vector3.zero, 0.10f));
+        }
+
+        public void StopParrySwing()
+        {
+            DOTween.Kill(this);
+            if (attackVisual != null)
+                attackVisual.localRotation = Quaternion.identity;
         }
     }
 }

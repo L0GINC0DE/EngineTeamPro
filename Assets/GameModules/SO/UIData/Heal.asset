@@ -17,7 +17,8 @@ MonoBehaviour:
   moveSpeed: 10
   health: 50
   spriteLibrary: {fileID: 7108339969198208228, guid: ee6731eebabb8fd4191bbcdcfbfa93f0, type: 3}
-  weaponSpritePos: {x: 0.121, y: 0.147, z: 0}
+  weaponSpritePos: {x: 0.174008, y: -0.502212, z: 0}
+  weaponSpriteRotation: {x: 0, y: 0, z: -98}
   damage: 15
   swingCoolTime: 0.5
   knockbackPower: 5

@@ -8,7 +8,7 @@ namespace _01.Scripts.TAE.UI.Slots
     {
         public void Interact()
         {
-            UIManager.Instance.ShowClothUI();
+            //UIManager.Instance.ShowClothUI();
         }
     }
 }

@@ -142,7 +142,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2098994097466929149}
-  - component: {fileID: 2164297949276561275}
   m_Layer: 8
   m_Name: Gimmick
   m_TagString: Untagged
@@ -165,18 +164,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7070926013109335446}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2164297949276561275
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5773161207527284974}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86c40efc43114abb9796cca54f718219, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Combat.GimmickController
 --- !u!1 &5827947335419356829
 GameObject:
   m_ObjectHideFlags: 0
@@ -452,8 +439,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffa35dd118d441daa59d63cc7a910a52, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.KTH.Player
-  shieldIcon: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Players.PlatformPlayer
   spriteRenderer: {fileID: 1857171658087177315}
   <BodyDataList>k__BackingField: {fileID: 11400000, guid: ca97c52f0b585a44da8f93c249effc53, type: 2}
 --- !u!114 &5628819096641525361
@@ -467,7 +453,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00eb6bf8bd95477bb8ecf7e2399f51ec, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::DLJ_Parry
+  m_EditorClassIdentifier: Assembly-CSharp::Parry
   OnParryEvent:
     m_PersistentCalls:
       m_Calls: []

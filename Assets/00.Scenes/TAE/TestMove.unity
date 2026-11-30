@@ -1622,17 +1622,6 @@ PrefabInstance:
       addedObject: {fileID: 819743696}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4b618c278b6c68f4ebcec208c2f9a0bd, type: 3}
---- !u!114 &4220314032550501989 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4247084460067566045, guid: f37e2e0287011c24d8907f770f622615, type: 3}
-  m_PrefabInstance: {fileID: 7050462509781841297}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffa35dd118d441daa59d63cc7a910a52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.KTH.Player
 --- !u!1001 &5004490356421229389
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1745,7 +1734,7 @@ PrefabInstance:
     - target: {fileID: 1687959640352050081, guid: 71dfd6bc8bdabcc4cae645c1a1b90c75, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 4220314032550501989}
+      objectReference: {fileID: 0}
     - target: {fileID: 3990693155749012358, guid: 71dfd6bc8bdabcc4cae645c1a1b90c75, type: 3}
       propertyPath: m_Name
       value: GameManager

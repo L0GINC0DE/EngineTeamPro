@@ -15,7 +15,7 @@ namespace _01.Scripts.TAE.Test
         {
             if (other.TryGetComponent(out PlatformPlayer player))
             {
-                player.MoveCompo.SetPushDir((DirType == PushDirType.Left ? Vector2.left : Vector2.right) * power, DirType);
+                player.MoveCompo.SetPlatformPush(DirType == PushDirType.Left ? -power : power);
             }
         }
 
@@ -23,7 +23,7 @@ namespace _01.Scripts.TAE.Test
         {
             if (other.TryGetComponent(out PlatformPlayer player))
             {
-                player.MoveCompo.SetPushDir(Vector2.zero);
+                player.MoveCompo.SetPlatformPush(0f);
             }
         }
     }

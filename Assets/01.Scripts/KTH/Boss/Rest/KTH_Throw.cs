@@ -35,6 +35,43 @@ public static class KTH_Throw
         return tween;
     }
 
+    // 2차 베지어 곡선으로 날림. bend 방향으로 휘었다가 타겟(현재 위치)으로 꺾여 들어감
+    public static Tween Curve(Transform obj, Transform target, Vector3 bend, float duration, Action onHit, bool alignToPath = true)
+    {
+        Vector3 start = obj.position;
+        Vector3 control = start + bend;
+        Tween tween = null;
+        bool hit = false;
+
+        void Hit()
+        {
+            if (hit) return;
+            hit = true;
+            tween.Kill();
+            onHit?.Invoke();
+        }
+
+        tween = DOVirtual.Float(0f, 1f, duration, t =>
+        {
+            if (hit) return;
+            Vector3 end = target != null ? target.position : start;
+            Vector3 a = Vector3.Lerp(start, control, t);
+            Vector3 b = Vector3.Lerp(control, end, t);
+            Vector3 p = Vector3.Lerp(a, b, t);
+            p.z = start.z;
+            obj.position = p;
+            if (alignToPath && (b - a).sqrMagnitude > 0.000001f) obj.rotation = Facing(b - a);
+            if (target != null && Touching(obj, target)) Hit();
+        }).SetEase(Ease.InQuad).OnComplete(Hit);
+        return tween;
+    }
+
+    // 오브젝트 아래쪽이 dir을 향하게 (위쪽은 뒤를 봄)
+    public static Quaternion Facing(Vector2 dir)
+    {
+        return Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + 90f);
+    }
+
     public static Tween Return(Transform obj, float angle, float direction, float distance, float duration)
     {
         float rad = angle * Mathf.Deg2Rad;

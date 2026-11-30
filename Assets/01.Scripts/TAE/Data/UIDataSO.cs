@@ -17,6 +17,8 @@ namespace _01.Scripts.TAE.Data
         
         [Header("Weapon Settings")]
         public Vector3 weaponSpritePos;
+        [Tooltip("Local rotation of the weapon sprite in degrees.")]
+        public Vector3 weaponSpriteRotation;
         public int damage;
         public float swingCoolTime;
         public float knockbackPower;

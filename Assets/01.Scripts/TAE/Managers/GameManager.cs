@@ -6,12 +6,13 @@ namespace _01.Scripts.TAE.Managers
 {
     public class GameManager : MonoSingleton<GameManager>
     {
-        public PlatformPlayer player;
+        public RunPlayer player;
         
         public void TimeStop(bool isTimeStop)
         {
             Time.timeScale = isTimeStop ? 0.015f : 1f;
-            player.MoveCompo.StopInput(isTimeStop);
+            if (player != null)
+                player.MoveCompo.StopInput(isTimeStop);
         }
     }
 }

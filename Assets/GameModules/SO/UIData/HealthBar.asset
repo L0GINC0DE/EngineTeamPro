@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95debfe773ab4519aa1f245023593f8f, type: 3}
+  m_Name: HealthBar
+  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Data.UIDataSO
+  uiName: HealthBar
+  uiSprite: {fileID: 8687495677938482185, guid: b5200ad00a41dfc409c02be91f4e8d4f, type: 3}
+  weaponSpritePos: {x: 0.354997, y: -0.607043, z: 0}
+  weaponSpriteRotation: {x: 0, y: 0, z: -71}
