@@ -10,11 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 100001}
   - component: {fileID: 100002}
+  - component: {fileID: 1922840421173451284}
   - component: {fileID: 100003}
-  - component: {fileID: 100004}
   - component: {fileID: 100005}
   m_Layer: 11
-  m_Name: Bullet
+  m_Name: ParryBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0.45, b: 0.18, a: 1}
+  m_Color: {r: 0.99651504, g: 1, b: 0.18039215, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -94,6 +94,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1922840421173451284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7feb2a4aafa7ca345b93446c99f67e9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Combat.ParryBullet
+  damageCaster: {fileID: 100003}
+  speed: 6.498333
+  damage: 1
+  lifetime: 5
+  spriteRenderer: {fileID: 100002}
+  parryColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!114 &100003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122,25 +140,10 @@ MonoBehaviour:
     maxNormalAngle: 0
   radius: 0.06188889
   detectCount: 1
---- !u!114 &100004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ea9ef2490f14096af3c41e711193f22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Combat.Bullet
-  damageCaster: {fileID: 100003}
-  spriteRenderer: {fileID: 100002}
-  destructible: 1
-  parryColor: {r: 1, g: 0.92, b: 0.016, a: 1}
-  speed: 6.498333
-  damage: 1
-  lifetime: 5
+  parryProfile:
+    mode: 3
+    parryWindow: 0.08
+    counterMultiplier: 1
 --- !u!58 &100005
 CircleCollider2D:
   m_ObjectHideFlags: 0

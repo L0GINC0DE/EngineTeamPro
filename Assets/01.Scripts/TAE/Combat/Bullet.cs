@@ -2,75 +2,60 @@ using UnityEngine;
 
 namespace _01.Scripts.TAE.Combat
 {
-    public sealed class Bullet : MonoBehaviour
+    public abstract class Bullet : MonoBehaviour
     {
         [SerializeField] private DamageCaster damageCaster;
-        [SerializeField] private SpriteRenderer spriteRenderer;
-        [SerializeField] private bool destructible = true;
-        [SerializeField] private Color parryColor = Color.yellow;
-        [SerializeField, Min(0f)] private float speed = 6.498333f;
-        [SerializeField, Min(1)] private int damage = 1;
+        [SerializeField, Min(0f)] protected float speed = 6.498333f;
+        [SerializeField, Min(1)] protected int damage = 1;
         [SerializeField, Min(0.1f)] private float lifetime = 5f;
-        private Color normalColor;
-        private bool parryable;
+
         private bool spent;
 
-        public bool IsParryable => parryable && !spent;
+        protected virtual bool CanParry => false;
+        protected virtual bool Destructible => true;
 
-        private void Awake()
-        {
-            if (spriteRenderer == null)
-                spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
+        public bool IsParryable => CanParry && !spent;
 
-            if (spriteRenderer != null)
-                normalColor = spriteRenderer.color;
-            else
-                Debug.LogError("Bullet needs a SpriteRenderer to display its parry state.", this);
-        }
-
-        public void SetParryable(bool value)
-        {
-            parryable = value;
-            if (spriteRenderer != null)
-                spriteRenderer.color = value ? parryColor : normalColor;
-        }
+        protected virtual void Start() => Destroy(gameObject, lifetime);
 
         public bool TryParry()
         {
-            if (!IsParryable)
-                return false;
+            if (!IsParryable) return false;
 
+            OnParried();
             Consume();
             return true;
         }
 
         public void TryDestroyBySkill()
         {
-            if (destructible && !spent)
+            if (Destructible && !spent)
                 Consume();
         }
 
         public void PushBySkill(Vector2 displacement)
         {
-            if (destructible && !spent)
+            if (Destructible && !spent)
                 transform.position += (Vector3)displacement;
         }
 
-        private void Consume()
+        protected virtual void OnParried() { }
+
+        protected virtual Vector2 GetVelocity() => Vector2.left * speed;
+
+        protected void Consume()
         {
+            if (spent) return;
             spent = true;
             Destroy(gameObject);
         }
 
-        private void Start() => Destroy(gameObject, lifetime);
-
         private void FixedUpdate()
         {
-            if (spent)
-                return;
+            if (spent) return;
 
-            Vector2 displacement = Vector2.left * (speed * Time.fixedDeltaTime);
-            if (damageCaster.CastProjectileDamage(displacement, damage))
+            Vector2 displacement = GetVelocity() * Time.fixedDeltaTime;
+            if (damageCaster != null && damageCaster.CastProjectileDamage(displacement, damage))
             {
                 Consume();
                 return;
