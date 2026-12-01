@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95debfe773ab4519aa1f245023593f8f, type: 3}
   m_Name: Act
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Data.UIWeaponDataSO
+  uiType: 2
   uiName: ActUI
   uiSprite: {fileID: 8687495677938482185, guid: b5200ad00a41dfc409c02be91f4e8d4f, type: 3}
   moveSpeed: 10

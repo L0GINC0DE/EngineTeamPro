@@ -368,7 +368,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Combat.WeaponHolder
   weaponPrefab: {fileID: 6258212577607112350, guid: 95b3136f9fc249144b078a572a79bfee, type: 3}
-  weaponDataList: {fileID: 11400000, guid: ca97c52f0b585a44da8f93c249effc53, type: 2}
+  weaponDataList: {fileID: 11400000, guid: 6af37fc168b44fafa57cdb4d90d09459, type: 2}
   shieldData: {fileID: 11400000, guid: 2895fac2b721f31499aa5deb5cb30212, type: 2}
 --- !u!1 &8637792110162554345
 GameObject:

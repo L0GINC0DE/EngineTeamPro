@@ -7,6 +7,7 @@ namespace _01.Scripts.TAE.Data
     public class UIDataSO : ScriptableObject
     {
         [Header("Common Settings")]
+        public UIType uiType;
         public string uiName;
         public Sprite uiSprite;
         

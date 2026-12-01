@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using _01.Scripts.TAE.Agents;
+using _01.Scripts.TAE.Combat.Patterns;
 using _01.Scripts.TAE.Managers;
 using _01.Scripts.TAE.Players;
 using UnityEngine;
@@ -13,6 +14,8 @@ public sealed class StageFlow : MonoBehaviour
     [SerializeField] private List<PlayableUISO> ownedUI = new();
 
     public StageSO CurrentStage { get; private set; }
+    public bool IsUIUnlocked(UIType type) => ownedUI.Exists(ui => ui != null && ui.uiType == type);
+
     private int entryHP;
     private int maxHP;
 
@@ -70,6 +73,24 @@ public sealed class StageFlow : MonoBehaviour
         while (true)
         {
             yield return SceneManager.LoadSceneAsync(CurrentStage.travelScene);
+            if (FindFirstObjectByType<RunPlayer>() is RunPlayer runner)
+            {
+                PatternRunner patterns = FindFirstObjectByType<PatternRunner>();
+                if (patterns == null)
+                {
+                    Debug.LogError($"Travel scene '{CurrentStage.travelScene}' is missing a PatternRunner.", this);
+                    yield break;
+                }
+
+                yield return null;
+                yield return new WaitUntil(() => runner.HealthCompo.IsDead || patterns.IsComplete);
+                if (!runner.HealthCompo.IsDead)
+                    yield break;
+
+                Time.timeScale = 1f;
+                continue;
+            }
+
             PlatformPlayer player = FindFirstObjectByType<PlatformPlayer>();
             // 플레이어 기본 체력을 적용하는 PlatformPlayer.Start 이후에 복원.
             yield return null;

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95debfe773ab4519aa1f245023593f8f, type: 3}
   m_Name: Heal
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Data.UIWeaponDataSO
+  uiType: 3
   uiName: HealUI
   uiSprite: {fileID: 5088135091866009307, guid: b1762459bcd14484f90b433b14f90346, type: 3}
   moveSpeed: 10

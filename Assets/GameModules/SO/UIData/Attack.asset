@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95debfe773ab4519aa1f245023593f8f, type: 3}
   m_Name: Attack
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Data.UIWeaponDataSO
+  uiType: 0
   uiName: AttackUI
   uiSprite: {fileID: -558371602776143456, guid: fb2360a96ab93e14f9a8b62ad114b226, type: 3}
   moveSpeed: 20

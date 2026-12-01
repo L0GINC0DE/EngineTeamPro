@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95debfe773ab4519aa1f245023593f8f, type: 3}
   m_Name: Setting
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Data.UIDataSO
+  uiType: 5
   uiName: Setting
   uiSprite: {fileID: 7271067372416615815, guid: f0954df162cc0ae408128d7e86e9bc18, type: 3}
   weaponSpritePos: {x: 0.125, y: -0.404, z: 0}

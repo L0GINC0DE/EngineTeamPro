@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40ce48feff5b4204a94058d3c76b85e9, type: 3}
   m_Name: 03_ActionDialogue
   m_EditorClassIdentifier: Assembly-CSharp::StageSO
-  stageName: 행동 · 대사창
+  stageName: "\uD589\uB3D9 \xB7 \uB300\uC0AC\uCC3D"
   battleScene: PlayerTest
   bossPrefab: {fileID: 2731118552181642497, guid: 607c76a16d527f245a8107d28690237e, type: 3}
   rewards:
   - {fileID: 11400000, guid: 832165f0d0fa29847aa68220baebcc4a, type: 2}
   - {fileID: 11400000, guid: 9032bb86141a8ba459d77b963962173c, type: 2}
-  travelScene: ''
+  travelScene: TestRunningScene

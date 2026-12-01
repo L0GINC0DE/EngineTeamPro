@@ -1066,7 +1066,7 @@ Transform:
   m_GameObject: {fileID: 1640099648}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: -8.91, y: -1.21, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1351,19 +1351,19 @@ MonoBehaviour:
   damagePrefab: {fileID: 0}
   runningPlayer: {fileID: 7307000000000000005}
   runningUiOptions:
-  - weaponData: {fileID: 11400000, guid: 75d0dc22d5e64c54a5f9cf6f54785e15, type: 2}
+  - type: 4
     skill: {fileID: 11400000, guid: a6f44f37d248430cb9c30621fab28069, type: 2}
-  - weaponData: {fileID: 11400000, guid: de49aeeed2b247bc9ef662b4f1711496, type: 2}
+  - type: 5
     skill: {fileID: 11400000, guid: bd8be99ec7aa4259b3d1fe43d56f0c39, type: 2}
-  - weaponData: {fileID: 11400000, guid: f05445873c529814e8e567a3c7361398, type: 2}
+  - type: 0
     skill: {fileID: 11400000, guid: 97810f3bbfeb4e85bface41819921c30, type: 2}
-  - weaponData: {fileID: 11400000, guid: 2895fac2b721f31499aa5deb5cb30212, type: 2}
+  - type: 1
     skill: {fileID: 11400000, guid: 2a54e10616a04ad7adcd4e2c6c469b5c, type: 2}
-  - weaponData: {fileID: 11400000, guid: c5359c57167e90748880b20a0c06cedd, type: 2}
+  - type: 2
     skill: {fileID: 11400000, guid: 9df40fc2ed6643468b075b9894c8e752, type: 2}
-  - weaponData: {fileID: 11400000, guid: 28f5082a7c41459696c1b004055424cc, type: 2}
+  - type: 6
     skill: {fileID: 11400000, guid: d2c462c7637f4805bcc14d27d0f3e584, type: 2}
-  - weaponData: {fileID: 11400000, guid: 9e7a5e1a4734ae84d90b2f5756b4c29d, type: 2}
+  - type: 3
     skill: {fileID: 11400000, guid: 274ee1bcfe304c4cb11c6d853a5fd168, type: 2}
   uiIcons:
   - {fileID: 7307000000000000023}
@@ -2255,6 +2255,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 498981310766116870, guid: c023afe7c49d46f89525ba7302e0ad53, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.101
+      objectReference: {fileID: 0}
+    - target: {fileID: 498981310766116870, guid: c023afe7c49d46f89525ba7302e0ad53, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.678
+      objectReference: {fileID: 0}
     - target: {fileID: 1461935737092193267, guid: c023afe7c49d46f89525ba7302e0ad53, type: 3}
       propertyPath: m_SpriteHash
       value: 878028019
@@ -2269,11 +2277,11 @@ PrefabInstance:
       objectReference: {fileID: -3535578335720946827, guid: 8eac68b8f2da8be4bada7359ff4f86c3, type: 3}
     - target: {fileID: 7070926013109335446, guid: c023afe7c49d46f89525ba7302e0ad53, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -8.91
       objectReference: {fileID: 0}
     - target: {fileID: 7070926013109335446, guid: c023afe7c49d46f89525ba7302e0ad53, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1.21
       objectReference: {fileID: 0}
     - target: {fileID: 7070926013109335446, guid: c023afe7c49d46f89525ba7302e0ad53, type: 3}
       propertyPath: m_LocalPosition.z
