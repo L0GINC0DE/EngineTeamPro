@@ -48,11 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e340285fb4ef49718d34c496a43b3d6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Test.TestTurnSystem
-  enemies:
-  - {fileID: 1635540261535588275}
-  - {fileID: 955163292171788432}
-  - {fileID: 6380271238774961054}
-  - {fileID: 815698486758581915}
+  enemy: {fileID: 1635540261535588275}
 --- !u!1 &1745424127105814060
 GameObject:
   m_ObjectHideFlags: 0
@@ -71,7 +67,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8410246083159601419
 Transform:
   m_ObjectHideFlags: 0
@@ -165,7 +161,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4971172813934346170
 Transform:
   m_ObjectHideFlags: 0
@@ -212,7 +208,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1020847389193703739
 Transform:
   m_ObjectHideFlags: 0

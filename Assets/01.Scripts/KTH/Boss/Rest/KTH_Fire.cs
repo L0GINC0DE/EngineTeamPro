@@ -27,7 +27,7 @@ public class KTH_Fire : MonoBehaviour
         move = KTH_Throw.Throw(transform, target, duration, onHit);
     }
 
-    public void Explode()
+    public void Explode(Action onComplete = null)
     {
         if (exploding) return;
         exploding = true;
@@ -36,13 +36,18 @@ public class KTH_Fire : MonoBehaviour
         if (sr == null)
         {
             Destroy(gameObject);
+            onComplete?.Invoke();
             return;
         }
 
         move = DOTween.Sequence()
             .Append(sr.DOFade(0, fadeTime).SetEase(fadeEase))
             .Join(transform.DOScale(transform.localScale * fadeScale, fadeTime).SetEase(fadeEase))
-            .OnComplete(() => Destroy(gameObject));
+            .OnComplete(() =>
+            {
+                Destroy(gameObject);
+                onComplete?.Invoke();
+            });
     }
 
     private void LateUpdate()

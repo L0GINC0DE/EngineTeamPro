@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30342f868cab5f148b2b9f326859ed43, type: 3}
   m_Name: BossHitReaction_DLJ
   m_EditorClassIdentifier: Assembly-CSharp::KTH_HitEffectSO
-  hitStopTime: 0
+  hitStopTime: 0.1
   shakeForce: 0
   knockbackDistance: 0.7
   pushTime: 0.1

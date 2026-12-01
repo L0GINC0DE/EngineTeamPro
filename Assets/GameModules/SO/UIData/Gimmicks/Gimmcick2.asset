@@ -23,4 +23,4 @@ MonoBehaviour:
   knockbackPower: 5
   attackRange: 5
   duration: 15
-  gimmickPrefab: {fileID: 8364696929294560865, guid: ce53813a234340dd94dcdb35a3286839, type: 3}
+  gimmickPrefab: {fileID: 0}

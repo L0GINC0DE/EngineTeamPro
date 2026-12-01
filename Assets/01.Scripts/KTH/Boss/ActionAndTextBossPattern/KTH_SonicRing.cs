@@ -14,6 +14,7 @@ public class KTH_SonicRing : MonoBehaviour
     private float width;
     private Color color;
     private Action onHit;
+    private Action onFinished;
     private bool returning;
 
     private void Awake()
@@ -29,7 +30,7 @@ public class KTH_SonicRing : MonoBehaviour
         line.sortingOrder = 10;
     }
 
-    public void Launch(Vector3 target, KTH_ShoutStyle style, Action onHit)
+    public void Launch(Vector3 target, KTH_ShoutStyle style, Action onHit, Action onFinished = null)
     {
         target.z = transform.position.z;
         hitRadius = Vector3.Distance(transform.position, target);
@@ -38,6 +39,7 @@ public class KTH_SonicRing : MonoBehaviour
         width = style.width;
         color = style.color;
         this.onHit = onHit;
+        this.onFinished = onFinished;
         Draw();
     }
 
@@ -79,6 +81,7 @@ public class KTH_SonicRing : MonoBehaviour
     private void OnDestroy()
     {
         if (onHit != null) Hit();
+        onFinished?.Invoke();
     }
 
     private void Hit()

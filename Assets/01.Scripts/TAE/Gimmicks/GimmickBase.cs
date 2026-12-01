@@ -12,7 +12,7 @@ namespace _01.Scripts.TAE
         private Color originalColor;
         private float flashEndsAt;
 
-        public abstract void Activate(PlatformPlayer player);
+        public abstract void Activate(RunPlayer player);
         public virtual void SetDirection(bool right) { }
 
         protected void Awake()
@@ -39,7 +39,7 @@ namespace _01.Scripts.TAE
             if (!isActiveAndEnabled)
                 return;
 
-            var player = other.GetComponentInParent<PlatformPlayer>();
+            var player = other.GetComponentInParent<RunPlayer>();
             if (player == null || !player.isActiveAndEnabled || player.HealthCompo.IsDead)
                 return;
 

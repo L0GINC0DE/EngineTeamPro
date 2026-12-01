@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using _01.Scripts.TAE.CoreLib;
 using UnityEngine;
 
@@ -15,7 +14,7 @@ namespace _01.Scripts.TAE.Managers
         [SerializeField] private BattleUnit player;
         [SerializeField] private float turnDelay = 0.8f;
 
-        private readonly List<BattleUnit> enemies = new();
+        private BattleUnit enemy;
         private bool isProcessing;
 
         public BattleUnit CurrentUnit { get; private set; }
@@ -28,15 +27,13 @@ namespace _01.Scripts.TAE.Managers
             if (CurrentUnit != null && !isProcessing) CheckBattleEnd();
         }
 
-        public void AddTurn(IEnumerable<BattleUnit> units)
+        public void AddTurn(BattleUnit unit)
         {
             if (isProcessing) return;
 
             CurrentUnit = null;
-            enemies.Clear();
+            enemy = unit;
             BattleEnded = false;
-
-            if (units != null) enemies.AddRange(units);
         }
 
         public void StartTurn()
@@ -52,7 +49,7 @@ namespace _01.Scripts.TAE.Managers
         public bool PlayerAttack(BattleUnit target, Func<BattleUnit, Func<bool>, IEnumerator> playAnimation)
         {
             if (!isActiveAndEnabled || !CanPlayerAct) return false;
-            if (target == null || !enemies.Contains(target) || !IsAlive(target)) return false;
+            if (target != enemy || !IsAlive(target)) return false;
             if (!IsAlive(player) || player == target || player.AttackCompo == null || !player.AttackCompo.CanAttack)
                 return false;
 
@@ -99,37 +96,32 @@ namespace _01.Scripts.TAE.Managers
             return true;
         }
 
-        public BattleUnit GetFirstLivingEnemy() => enemies.Find(IsAlive);
-
-        
+        public BattleUnit GetFirstLivingEnemy() => IsAlive(enemy) ? enemy : null;
 
         private IEnumerator EnemyRoutine(IEnumerator playerAnimation = null)
         {
             if (playerAnimation != null) yield return playerAnimation;
 
-            foreach (var enemy in enemies)
+            if (!CheckBattleEnd())
             {
-                if (CheckBattleEnd()) break;
-                if (!IsAlive(enemy)) continue;
-
                 CurrentUnit = enemy;
                 Debug.Log($"적 턴: {enemy.name}", enemy);
                 yield return new WaitForSeconds(turnDelay);
 
-                if (CheckBattleEnd()) break;
-                if (!IsAlive(enemy)) continue;
-
-                if (enemy.TryGetComponent(out KTH_Boss boss) && boss.isActiveAndEnabled
-                    && boss.UsesManagedTurns && boss.target != null)
+                if (!CheckBattleEnd())
                 {
-                    bool completed = false;
-                    boss.TakeTurn(() => completed = true);
-                    while (!completed && IsAlive(player) && IsAlive(enemy) && boss != null && boss.isActiveAndEnabled)
-                        yield return null;
-                }
-                else if (new AttackCommand(enemy, player).Execute())
-                {
-                    Debug.Log("적 공격", enemy);
+                    if (enemy.TryGetComponent(out KTH_Boss boss) && boss.isActiveAndEnabled
+                        && boss.UsesManagedTurns && boss.target != null)
+                    {
+                        bool completed = false;
+                        boss.TakeTurn(() => completed = true);
+                        while (!completed && IsAlive(player) && IsAlive(enemy) && boss != null && boss.isActiveAndEnabled)
+                            yield return null;
+                    }
+                    else if (new AttackCommand(enemy, player).Execute())
+                    {
+                        Debug.Log("적 공격", enemy);
+                    }
                 }
             }
 

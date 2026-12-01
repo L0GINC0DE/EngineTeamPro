@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using _01.Scripts.TAE.Managers;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -30,6 +31,7 @@ public class PlayerUIManager : MonoBehaviour
 
     private PlayableUI selectedPlayer;
     private PlayableUI selectedWeapon;
+    private PlayableUI[] playableUI;
     private Button[] navigationButtons;
     private bool inputEnabled;
 
@@ -53,7 +55,10 @@ public class PlayerUIManager : MonoBehaviour
 
         // 장착 슬롯으로 옮긴 버튼도 원래 UI 순서에서 탐색함
         if (buttonGroup != null)
+        {
+            playableUI = buttonGroup.GetComponentsInChildren<PlayableUI>(true);
             navigationButtons = buttonGroup.GetComponentsInChildren<Button>(true);
+        }
     }
 
     private void OnEnable() => SetInputEnabled(false);
@@ -91,7 +96,7 @@ public class PlayerUIManager : MonoBehaviour
 
         GameObject selected = EventSystem.current?.currentSelectedGameObject;
         PlayableUI focused = selected != null ? selected.GetComponent<PlayableUI>() : null;
-        dialogue.Refresh(player, TurnManager.Instance.GetFirstLivingEnemy(), CurrentStep, focused);
+        dialogue.Refresh(TurnManager.Instance.GetFirstLivingEnemy(), focused);
     }
 
     private void RestoreViews()
@@ -157,6 +162,23 @@ public class PlayerUIManager : MonoBehaviour
         if (player.CanAct) player.DefenseStats.isDefending = false;
         if (action.PlayAction(player, player.BodyUI, player.WeaponUI)) ResetSelection();
         SetInputEnabled(CanSelect);
+    }
+
+    internal void AddDestructionStack(Player owner)
+    {
+        if (owner != player || playableUI == null) return;
+
+        var candidates = new List<PlayableUI>();
+        foreach (PlayableUI ui in playableUI)
+        {
+            if (ui != null && ui.UISo != null && !ui.IsDestroyed &&
+                (ui.isActiveAndEnabled || ui == selectedPlayer || ui == selectedWeapon))
+                candidates.Add(ui);
+        }
+        if (candidates.Count == 0) return;
+
+        PlayableUI target = candidates[Random.Range(0, candidates.Count)];
+        target.SetDestructionStacks(target.DestructionStacks + 1);
     }
 
     private void SetInputEnabled(bool enabled)

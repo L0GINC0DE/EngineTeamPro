@@ -2033,7 +2033,6 @@ MonoBehaviour:
     weaponSlot: {fileID: 4628365381283077789}
     bodySlot: {fileID: 7577437653189682582}
   bodyBtn: {fileID: 6571282967160402993}
-  gimmickSelectUI: {fileID: 3435335979669627792}
 --- !u!1 &4142139494430339189
 GameObject:
   m_ObjectHideFlags: 0

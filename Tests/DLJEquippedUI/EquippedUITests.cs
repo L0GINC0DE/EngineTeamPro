@@ -179,10 +179,12 @@ public class EquippedUITests
         Set(battle,"player",unit); Set(battle,"turnDelay",.01f);
         var appearanceGo = Make("Visual", typeof(SpriteRenderer), typeof(UnityEngine.U2D.Animation.SpriteLibrary), typeof(PlayerAppearance));
         appearanceGo.transform.SetParent(playerGo.transform);
-        playerGo.SetActive(true); battle.AddTurn(new[]{enemy}); battle.StartTurn();
+        playerGo.SetActive(true); battle.AddTurn(enemy); battle.StartTurn();
         var palette = Make("Palette", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup));
         var body = UI<HealthBarUI>(palette.transform); var weapon = UI<HealUI>(palette.transform);
         var spare = UI<DefendUI>(palette.transform);
+        var unowned = UI<AttackUI>(palette.transform);
+        unowned.gameObject.SetActive(false);
         var bodyView = View(palette.transform); var weaponView = View(palette.transform);
         var managerGo = Make("UIManager"); managerGo.SetActive(false);
         var manager = managerGo.AddComponent<PlayerUIManager>();
@@ -202,12 +204,49 @@ public class EquippedUITests
         weapon.GetComponent<Button>().onClick.Invoke();
         Assert.That(player.BodyUI, Is.SameAs(body)); Assert.That(player.WeaponUI, Is.SameAs(weapon));
         Assert.That(player.BattleUnit.HealthCompo.CurrentHealth, Is.EqualTo(45), "Equipped heal must execute its original action");
+        var cracks = Array.FindAll(palette.GetComponentsInChildren<Image>(true), image => image.name == "Destruction Crack");
+        Assert.That(cracks, Has.Length.EqualTo(1), "Healing must crack exactly one owned UI");
+        Assert.That(cracks[0].transform.parent, Is.Not.EqualTo(unowned.transform));
+        Assert.That(cracks[0].raycastTarget, Is.False);
+        Assert.That(cracks[0].sprite.name, Is.EqualTo("Crack1"));
         yield return new WaitForSeconds(.1f);
         Assert.That(body.transform.parent, Is.EqualTo(palette.transform));
         Assert.That(weapon.transform.parent, Is.EqualTo(palette.transform));
         Assert.That(manager.CurrentStep, Is.EqualTo(SelectionStep.Player));
         manager.SelectPlayableUI(body); manager.enabled = false;
         Assert.That(body.transform.parent, Is.EqualTo(palette.transform));
+    }
+
+    [UnityTest] public IEnumerator RepeatedHealingDeepensTheCrackOnTheSameOwnedUI()
+    {
+        var battle = Make("Battle").AddComponent<TurnManager>();
+        var playerGo = Make("Player"); playerGo.SetActive(false);
+        var player = playerGo.AddComponent<Player>();
+        var unit = playerGo.GetComponent<BattleUnit>(); unit.type = UnitType.Player;
+        var enemy = Make("Enemy").AddComponent<BattleUnit>(); enemy.type = UnitType.Enemy;
+        Set(battle, "player", unit); Set(battle, "turnDelay", .01f);
+        playerGo.SetActive(true); battle.AddTurn(enemy); battle.StartTurn();
+
+        var palette = Make("Palette", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup));
+        var heal = UI<HealUI>(palette.transform);
+        var managerGo = Make("UIManager"); managerGo.SetActive(false);
+        var manager = managerGo.AddComponent<PlayerUIManager>();
+        Set(manager, "player", player); Set(manager, "buttonGroup", palette.GetComponent<CanvasGroup>());
+        managerGo.SetActive(true);
+
+        var action = new HealAction();
+        float opacity = 0f;
+        for (int count = 1; count <= 4; count++)
+        {
+            yield return new WaitUntil(() => player.CanAct);
+            Assert.That(action.PlayAction(player, null, null), Is.True);
+            Assert.That(heal.DestructionStacks, Is.EqualTo(count));
+            var crack = heal.transform.Find("Destruction Crack").GetComponent<Image>();
+            Assert.That(crack.sprite.name, Is.EqualTo($"Crack{Math.Min(count, 3)}"));
+            Assert.That(crack.color.a, Is.GreaterThan(opacity));
+            Assert.That(heal.CanEquip, Is.True);
+            opacity = crack.color.a;
+        }
     }
 
     [UnityTest] public IEnumerator HorizontalNavigationWrapsAndCanSubmitEquippedDefense()
@@ -222,7 +261,7 @@ public class EquippedUITests
         var unit = playerGo.GetComponent<BattleUnit>(); unit.type = UnitType.Player;
         var enemy = Make("Enemy").AddComponent<BattleUnit>(); enemy.type = UnitType.Enemy;
         Set(battle,"player",unit); Set(battle,"turnDelay",.01f);
-        playerGo.SetActive(true); battle.AddTurn(new[]{enemy}); battle.StartTurn();
+        playerGo.SetActive(true); battle.AddTurn(enemy); battle.StartTurn();
         var palette = Make("Palette", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup));
         var canvas = palette.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 100f;
@@ -292,6 +331,42 @@ public class EquippedUITests
             Assert.That(action.PlayAction(null, null, null), Is.False);
             Assert.That(settings.activeSelf, Is.EqualTo(!broken));
             Assert.That(destroyed.activeSelf, Is.EqualTo(broken));
+        }
+    }
+
+    [UnityTest] public IEnumerator DialoguePreviewAndReminderAdvanceWhileGameTimeIsPaused()
+    {
+        var dialogue = UI<TextBarUI>();
+        var text = Make("Dialogue text");
+        text.SetActive(false);
+        var label = text.AddComponent<TextMeshProUGUI>();
+        Set(dialogue, "dialogueText", label);
+        Set(dialogue, "nextAttack", "Incoming attack");
+        Set(dialogue, "focusStats", "Attack {attack}");
+        Set(dialogue, "attackPreviewSeconds", .1f);
+        Set(dialogue, "attackReminderSeconds", .1f);
+        var focused = UI<AttackUI>();
+        var enemy = Make("Enemy").AddComponent<BattleUnit>();
+
+        float previousTimeScale = Time.timeScale;
+        try
+        {
+            Time.timeScale = 0f;
+            dialogue.Refresh(enemy, focused);
+            Assert.That(label.text, Is.EqualTo("Incoming attack"));
+            yield return new WaitForSecondsRealtime(.2f);
+            dialogue.Refresh(enemy, focused);
+            Assert.That(label.text, Is.EqualTo($"Attack {focused.Attack}"));
+            yield return new WaitForSecondsRealtime(.2f);
+            dialogue.Refresh(enemy, focused);
+            Assert.That(label.text, Is.EqualTo("Incoming attack"));
+            yield return new WaitForSecondsRealtime(.2f);
+            dialogue.Refresh(enemy, focused);
+            Assert.That(label.text, Is.EqualTo("Incoming attack"));
+        }
+        finally
+        {
+            Time.timeScale = previousTimeScale;
         }
     }
 

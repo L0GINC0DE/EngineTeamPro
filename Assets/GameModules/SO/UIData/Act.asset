@@ -12,15 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95debfe773ab4519aa1f245023593f8f, type: 3}
   m_Name: Act
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Data.UIWeaponDataSO
+  uiType: 2
   uiName: ActUI
   uiSprite: {fileID: 8687495677938482185, guid: b5200ad00a41dfc409c02be91f4e8d4f, type: 3}
   moveSpeed: 10
   health: 50
   spriteLibrary: {fileID: 7108339969198208228, guid: e5178ae4296d6d943b231a340920e3ee, type: 3}
-  weaponSpritePos: {x: 0.325, y: -0.231, z: 0}
+  weaponSpritePos: {x: 0.607097, y: -0.21842, z: 0}
+  weaponSpriteRotation: {x: 0, y: 0, z: -20}
   damage: 15
   swingCoolTime: 0.5
   knockbackPower: 5
   attackRange: 5
   duration: 1.5
-  gimmickPrefab: {fileID: 8364696929294560865, guid: ed1d5396cd2b46c886b372dbc08355ee, type: 3}
+  gimmickPrefab: {fileID: 0}

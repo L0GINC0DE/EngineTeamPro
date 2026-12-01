@@ -2,7 +2,6 @@ using _01.Scripts.TAE.Agents;
 using _01.Scripts.TAE.Combat;
 using _01.Scripts.TAE.Data;
 using _01.Scripts.TAE.Interface;
-using _01.Scripts.TAE.Managers;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,50 +14,9 @@ namespace _01.Scripts.TAE.Players
         public AgentMovement MoveCompo { get; private set; }
         public HealthModule HealthCompo { get; private set; }
         public WeaponHolder WeaponCompo { get; private set; }
-        public Interactor InteractCompo { get; private set; }
         public PlayerAnimator AnimCompo { get; private set; }
-        public GimmickController GimmickCompo { get; private set; }
 
-        private ShieldGimmick gimmickShield;
         private Parry parry;
-        public bool HasGimmickShield => gimmickShield != null;
-        public float GimmickMoveMultiplier { get; private set; } = 1f;
-
-        public GameObject shieldIcon;
-
-        private SpriteRenderer _spriteRenderer;
-
-        private bool isEquipShield;
-        public bool IsEquipShield
-        {
-            get => isEquipShield;
-            private set
-            {
-                bool isEquip = value != isEquipShield;
-                if (isEquip)
-                {
-                    isEquipShield = value;
-                    shieldIcon.SetActive(isEquipShield);
-                    _spriteRenderer.color = isEquipShield ? Color.aquamarine : Color.white;
-                }
-            }
-        }
-
-        public void EquipGimmickShield(ShieldGimmick source, float moveMultiplier)
-        {
-            gimmickShield = source;
-            GimmickMoveMultiplier = moveMultiplier;
-            IsEquipShield = true;
-        }
-
-        public void ReleaseGimmickShield(ShieldGimmick source)
-        {
-            if (gimmickShield != source)
-                return;
-            gimmickShield = null;
-            GimmickMoveMultiplier = 1f;
-            IsEquipShield = false;
-        }
 
         [SerializeField] private SpriteRenderer spriteRenderer;
         
@@ -72,35 +30,30 @@ namespace _01.Scripts.TAE.Players
             HealthCompo = GetComponent<HealthModule>();
             if (!TryGetComponent(out parry)) parry = gameObject.AddComponent<Parry>();
             WeaponCompo = GetComponentInChildren<WeaponHolder>();
-            InteractCompo = GetComponentInChildren<Interactor>();
             AnimCompo = GetComponentInChildren<PlayerAnimator>();
-            GimmickCompo = GetComponentInChildren<GimmickController>();
 
-            _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
 
         private void Start()
         {
-            WeaponCompo.InitializeWeapons(this);
-            InteractCompo.Initialize(this);
-            AnimCompo.Initialize(this);
-            MoveCompo.Initialize(this);
             ApplyStats(BodyDataList.uiDataList[0]);
-            UIManager.Instance.Initialize(this);
-            BindMoveAndAnimator(true);
-            GimmickCompo.Initialize(this);
         }
 
         private void OnEnable()
         {
-            InputCompo.OnJumpKeyPressed += HandleJumpKeyPressed;
-            InputCompo.OnExitKeyPressed += HandleExitKeyPressed;
+            InputCompo.OnSkillPressed += HandleJumpKeyPressed;
+            InputCompo.OnAttackKeyPressed += Attack;
+            InputCompo.OnPrevKeyPressed += SelectPrevious;
+            InputCompo.OnNextKeyPressed += SelectNext;
+            BindMoveAndAnimator(true);
         }
 
         private void OnDisable()
         {
-            InputCompo.OnJumpKeyPressed -= HandleJumpKeyPressed;
-            InputCompo.OnExitKeyPressed -= HandleExitKeyPressed;
+            InputCompo.OnSkillPressed -= HandleJumpKeyPressed;
+            InputCompo.OnAttackKeyPressed -= Attack;
+            InputCompo.OnPrevKeyPressed -= SelectPrevious;
+            InputCompo.OnNextKeyPressed -= SelectNext;
             BindMoveAndAnimator(false);
         }
 
@@ -116,14 +69,10 @@ namespace _01.Scripts.TAE.Players
             MoveCompo.SetMoveDir(moveInput);
             FlipController(moveInput.x);
 
-            if (Keyboard.current.tKey.wasPressedThisFrame)
+            if (Keyboard.current?.tKey.wasPressedThisFrame == true)
                 ApplyDamage(1, Vector2.zero, ParryProfile.Default, null, transform.position + Vector3.right,
                     applyKnockback: false);
 
-            if (Keyboard.current.cKey.wasPressedThisFrame)
-            {
-                GimmickCompo.StartSelect();
-            }
         }
 
         public void ApplyDamage(int dmg, Vector2 kbPower)
@@ -136,10 +85,6 @@ namespace _01.Scripts.TAE.Players
         {
             if (HealthCompo.IsDead) return;
 
-            bool attackFromFront = Vector2.Dot(transform.right, kbPower) < 0f;
-            if (HasGimmickShield && attackFromFront)
-                return;
-
             parry.JudgeContact(profile, false, succeeded =>
             {
                 var outcome = profile.Resolve(dmg, succeeded);
@@ -147,7 +92,7 @@ namespace _01.Scripts.TAE.Players
                 int damage = Mathf.RoundToInt(dmg * outcome.damageMultiplier * takenCoefficient);
 
                 if (damage > 0) HealthCompo.TakeDamage(damage, hitFrom);
-                if (applyKnockback && !outcome.blocked && !HasGimmickShield)
+                if (applyKnockback && !outcome.blocked)
                     MoveCompo.KnockbackPower(kbPower);
                 if (outcome.counterDamage > 0 && attacker != null && attacker != HealthCompo && attacker.isActiveAndEnabled)
                     attacker.TakeDamage(outcome.counterDamage, transform.position);
@@ -160,7 +105,8 @@ namespace _01.Scripts.TAE.Players
             if (CurrentBodyData != data)
             {
                 CurrentBodyData = data;
-                AnimCompo.ChangeAgent(CurrentBodyData);
+                if (AnimCompo.TryGetComponent(out UnityEngine.U2D.Animation.SpriteLibrary library))
+                    library.spriteLibraryAsset = data.spriteLibrary;
                 MoveCompo.SetSpeed(CurrentBodyData.moveSpeed);
                 HealthCompo.SetMaxHealth(CurrentBodyData.health);
             }
@@ -215,7 +161,10 @@ namespace _01.Scripts.TAE.Players
             if (Time.timeScale > 0.1f)
                 MoveCompo.Jump();
         }
-        private void HandleExitKeyPressed() => UIManager.Instance.OnEscape();
+        private void SelectPrevious() => WeaponCompo.SelectNextUnlocked(-1);
+        private void SelectNext() => WeaponCompo.SelectNextUnlocked(1);
+
+        private void Attack() => WeaponCompo.CurrentWeapon.Value?.Attack();
         
     }
 }

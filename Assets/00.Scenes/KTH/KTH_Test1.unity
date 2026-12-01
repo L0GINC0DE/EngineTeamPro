@@ -658,8 +658,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e340285fb4ef49718d34c496a43b3d6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Test.TestTurnSystem
-  enemies:
-  - {fileID: 1183141846}
+  enemy: {fileID: 1183141846}
 --- !u!114 &1204945008
 MonoBehaviour:
   m_ObjectHideFlags: 0

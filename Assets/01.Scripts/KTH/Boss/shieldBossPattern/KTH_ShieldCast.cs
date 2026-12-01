@@ -21,40 +21,59 @@ public class KTH_ShieldCast : MonoBehaviour
         restLocalPosition = transform.localPosition;
     }
     
-    public void Throw(KTH_Boss boss, KTH_AttackBundle bundle, float flyDuration, float returnDuration, int count)
+    public void Throw(KTH_Boss boss, KTH_AttackBundle bundle, float flyDuration, float returnDuration,
+        int count, Action onComplete = null)
     {
         animator.ResetTrigger(HitEnd);
         animator.SetTrigger(ThrowHash);
-        ThrowOnce(boss, bundle, flyDuration, returnDuration, count, count);
+        ThrowOnce(boss, bundle, flyDuration, returnDuration, count, count, onComplete);
     }
 
     private void ThrowOnce(KTH_Boss boss, KTH_AttackBundle bundle, float flyDuration, float returnDuration,
-        int total, int remaining)
+        int total, int remaining, Action onComplete)
     {
         sr.flipX = false;
         if (remaining <= 0)
         {
             animator.SetTrigger(HitEnd);
+            onComplete?.Invoke();
             return;
         }
-        void Back() => Return(returnDuration, () =>
-            ThrowOnce(boss, bundle, flyDuration, returnDuration, total, remaining - 1));
 
-        Action hit = KTH_Throw.Judge(boss, bundle, transform.position, total);
+        bool returned = false;
+        bool? parried = null;
+        void NextIfReady()
+        {
+            if (!returned || !parried.HasValue) return;
+
+            int nextRemaining = parried.Value ? remaining - 1 : 0;
+            ThrowOnce(boss, bundle, flyDuration, returnDuration, total, nextRemaining, onComplete);
+        }
+
+        Action hit = KTH_Throw.Judge(boss, bundle, transform.position, total, result =>
+        {
+            parried = result.parried;
+            NextIfReady();
+        });
 
         tween?.Kill();
         tween = KTH_Throw.Throw(transform, boss.target, flyDuration, () =>
         {
             animator.SetTrigger(HitHash);
             hit();
-            Back();
-        });
+            Return(returnDuration, () =>
+            {
+                returned = true;
+                NextIfReady();
+            });
+        }).SetLink(gameObject);
     }
 
     private void Return(float duration, TweenCallback onArrived)
     {
         tween?.Kill();
-        tween = transform.DOLocalMove(restLocalPosition, duration).SetEase(Ease.OutQuad).OnComplete(onArrived);
+        tween = transform.DOLocalMove(restLocalPosition, duration).SetEase(Ease.OutQuad)
+            .SetLink(gameObject).OnComplete(onArrived);
         
         sr.flipX = true;
     }

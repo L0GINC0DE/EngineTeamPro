@@ -7,6 +7,7 @@ namespace _01.Scripts.TAE.Data
     public class UIDataSO : ScriptableObject
     {
         [Header("Common Settings")]
+        public UIType uiType;
         public string uiName;
         public Sprite uiSprite;
         
@@ -17,6 +18,8 @@ namespace _01.Scripts.TAE.Data
         
         [Header("Weapon Settings")]
         public Vector3 weaponSpritePos;
+        [Tooltip("Local rotation of the weapon sprite in degrees.")]
+        public Vector3 weaponSpriteRotation;
         public int damage;
         public float swingCoolTime;
         public float knockbackPower;

@@ -94,7 +94,8 @@ public static class DLJ_SwordIdleValidation
             VerifyBehavior();
             var scene = EditorSceneManager.OpenScene("Assets/00.Scenes/DLJ/PlayerTest.unity", OpenSceneMode.Single);
             var appearance = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<PlayerAppearance>(true)).Single();
-            var weapon = (SpriteRenderer)new SerializedObject(appearance).FindProperty("weaponRenderer").objectReferenceValue;
+            var weapon = appearance.Weapon;
+            Check(weapon != null, "Player appearance has no weapon animation assigned");
             var controller = weapon.GetComponent<Animator>().runtimeAnimatorController as AnimatorController;
             Check(controller != null, "Weapon Animator Controller is missing");
             var idle = controller.layers[0].stateMachine.states.Single(child => child.state.name == "SwordIdle").state;

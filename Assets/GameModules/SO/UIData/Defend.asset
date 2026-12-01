@@ -12,15 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95debfe773ab4519aa1f245023593f8f, type: 3}
   m_Name: Defend
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Data.UIWeaponDataSO
+  uiType: 1
   uiName: DefendUI
   uiSprite: {fileID: -7287125110508683139, guid: d0742e7c006826642b061391d03f8df0, type: 3}
   moveSpeed: 10
   health: 50
   spriteLibrary: {fileID: 7108339969198208228, guid: ca0527c7dfb8f284f89a293ff74dd553, type: 3}
-  weaponSpritePos: {x: 0.7, y: 0.0461, z: 0}
+  weaponSpritePos: {x: 0.075, y: -0.404, z: 0}
+  weaponSpriteRotation: {x: 0, y: 0, z: 0}
   damage: 15
   swingCoolTime: 0.5
   knockbackPower: 5
   attackRange: 3
   duration: 2
-  gimmickPrefab: {fileID: 8364696929294560865, guid: 0c9d48251e7344f5ab79596610795c77, type: 3}
+  gimmickPrefab: {fileID: 0}

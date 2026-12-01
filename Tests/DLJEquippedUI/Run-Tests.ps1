@@ -2,7 +2,7 @@ param([string]$ValidationPath)
 $ErrorActionPreference = 'Stop'
 $repoPath = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 if (!$ValidationPath) { $ValidationPath = Join-Path $repoPath '.utmp/DLJ_EquippedUI/Validation' }
-foreach ($folder in @('Assets/Runtime','Assets/Tests','Assets/Plugins','Packages','ProjectSettings')) {
+foreach ($folder in @('Assets/Runtime','Assets/Tests','Assets/Plugins','Assets/Resources','Packages','ProjectSettings')) {
     New-Item -ItemType Directory -Force -Path (Join-Path $ValidationPath $folder) | Out-Null
 }
 $sources = @('DLJ','TAE/Agents/HealthModule.cs','TAE/CoreLib/MonoSingleton.cs',
@@ -12,7 +12,9 @@ $sources = @('DLJ','TAE/Agents/HealthModule.cs','TAE/CoreLib/MonoSingleton.cs',
 foreach ($source in $sources) {
     $sourcePath = Join-Path $repoPath "Assets/01.Scripts/$source"
     if (Test-Path -LiteralPath $sourcePath -PathType Container) {
-        Get-ChildItem -LiteralPath $sourcePath -Filter '*.cs' -Recurse | ForEach-Object {
+        Get-ChildItem -LiteralPath $sourcePath -Filter '*.cs' -Recurse | Where-Object {
+            $_.Name -notin @('BattleSetup.cs', 'StageFlow.cs', 'StageFlowEditor.cs')
+        } | ForEach-Object {
             Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $ValidationPath 'Assets/Runtime') -Force
         }
     } else { Copy-Item -LiteralPath $sourcePath -Destination (Join-Path $ValidationPath 'Assets/Runtime') -Force }
@@ -20,6 +22,9 @@ foreach ($source in $sources) {
 Copy-Item -LiteralPath (Join-Path $repoPath 'Assets/Plugins/Demigiant/DOTween/DOTween.dll') -Destination (Join-Path $ValidationPath 'Assets/Plugins') -Force
 Copy-Item -Path (Join-Path $repoPath 'Assets/Plugins/Demigiant/DOTween/Modules/*.cs') -Destination (Join-Path $ValidationPath 'Assets/Runtime') -Force
 Copy-Item -LiteralPath (Join-Path $repoPath 'ProjectSettings/ProjectVersion.txt') -Destination (Join-Path $ValidationPath 'ProjectSettings') -Force
+foreach ($asset in @('DestructionCracks_DLJ.png','DestructionCracks_DLJ.png.meta')) {
+    Copy-Item -LiteralPath (Join-Path $repoPath "Assets/Resources/$asset") -Destination (Join-Path $ValidationPath 'Assets/Resources') -Force
+}
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EquippedUITests.cs') -Destination (Join-Path $ValidationPath 'Assets/Tests') -Force
 '{"name":"DLJEquipped.Runtime","references":["Unity.2D.Animation.Runtime","Unity.ugui","Unity.TextMeshPro","Unity.Cinemachine","Unity.InputSystem"]}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Assets/Runtime/DLJEquipped.Runtime.asmdef') -Encoding ascii
 '{"name":"DLJEquipped.Tests","references":["DLJEquipped.Runtime","Unity.ugui","Unity.2D.Animation.Runtime","Unity.TextMeshPro"],"optionalUnityReferences":["TestAssemblies"]}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Assets/Tests/DLJEquipped.Tests.asmdef') -Encoding ascii

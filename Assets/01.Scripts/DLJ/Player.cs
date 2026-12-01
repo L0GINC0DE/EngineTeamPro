@@ -12,7 +12,6 @@ public class Player : MonoBehaviour
     public PlayableUI BodyUI { get; private set; }
     public PlayableUI WeaponUI { get; private set; }
     public int BodyUtility => BodyUI != null ? BodyUI.Utility : 0;
-    public int DestructionStacks { get; private set; }
     private TurnManager turnManager;
     public bool CanAct => isActiveAndEnabled && BattleUnit != null && BattleUnit.IsAlive
         && turnManager != null && turnManager.isActiveAndEnabled && !turnManager.BattleEnded
@@ -44,6 +43,4 @@ public class Player : MonoBehaviour
         DefenseStats.bodyDefense = body != null ? body.Defend : 0;
         DefenseStats.weaponDefense = weapon != null ? weapon.Defend : 0;
     }
-
-    public void AddDestructionStacks(int count) => DestructionStacks += Mathf.Max(0, count);
 }

@@ -1,20 +1,32 @@
 using System;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(-100)]
 public class Parry : MonoBehaviour
 {
+    // 시네머신 임펄스에 연결해서 사용
     public UnityEvent OnParryEvent = new();
     public event Action OnPressed;
 
-    [SerializeField] private KeyCode parryKey = KeyCode.F;
+    [SerializeField] private KeyCode parryKey = KeyCode.J;
     [SerializeField, Min(0)] private float whiffLockout = 0.3f;
-    [Tooltip("예고 없이 들어오는 공격에 대비해 입력을 보관하는 최대 시간")]
     [SerializeField, Min(0)] private float whiffWindow = 0.2f;
     [SerializeField] private KTH_ParryEffectSO parryEffect;
+    [SerializeField, Min(0f)] private float parryShakeStrength = 0.08f;
+
+    private static readonly CinemachineImpulseDefinition ParryShake = new()
+    {
+        ImpulseType = CinemachineImpulseDefinition.ImpulseTypes.Uniform,
+        ImpulseDuration = 0.14f,
+        ImpulseShape = CinemachineImpulseDefinition.ImpulseShapes.Custom,
+        CustomImpulseShape = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(.25f, 1f),
+            new Keyframe(.65f, -.7f), new Keyframe(1f, 0f))
+    };
 
     private const float NoPress = float.NegativeInfinity;
     private float storedPress = NoPress;
@@ -24,12 +36,20 @@ public class Parry : MonoBehaviour
 
     private readonly List<(float expiresAt, Action<bool> judge)> pending = new();
 
-    /// <summary>패리 키를 누르고 있는지 (홀딩 패턴용)</summary>
     public bool IsHolding => parryKey != KeyCode.None && Input.GetKey(parryKey);
+
+    protected virtual void OnEnable() => OnParryEvent.AddListener(ShakeOnSuccess);
+
+    private void ShakeOnSuccess()
+    {
+        if (parryShakeStrength > 0f)
+            ParryShake.CreateEvent(transform.position, Vector3.right * parryShakeStrength);
+    }
 
     protected virtual void Update()
     {
-        if (parryKey != KeyCode.None && Input.GetKeyDown(parryKey))
+        if (parryKey != KeyCode.None && Input.GetKeyDown(parryKey)
+            && (parryKey != KeyCode.J || !TryGetComponent(out Player player) || !player.CanAct))
             Press();
 
         ExpireContacts(Time.time);
@@ -38,6 +58,7 @@ public class Parry : MonoBehaviour
 
     protected virtual void OnDisable()
     {
+        OnParryEvent.RemoveListener(ShakeOnSuccess);
         storedPress = NoPress;
         lockedUntil = 0;
         bufferWindow = 0;
@@ -71,7 +92,7 @@ public class Parry : MonoBehaviour
         }
     }
 
-    // 예고 시점에 등록하면 기본 입력 보관 시간보다 긴 판정 창도 사용할 수 있다.
+    // 예고 시점에 등록하면 기본 입력 보관 시간보다 긴 판정 창도 사용할 수 있음
     public void Prepare(ParryProfile profile)
     {
         if (profile.CanParry)

@@ -46,11 +46,7 @@ public class KTH_RestBossPattern1 : KTH_BossAction
     private void FireBallSpawn(KTH_Boss boss, KTH_Fire prefab, float fly, KTH_AttackBundle data, Action onComplete)
     {
         KTH_Fire fireBall = Instantiate(prefab, fireTransform.position, Quaternion.identity);
-        Action hit = KTH_Throw.Judge(boss, data, fireTransform.position, 1, _ =>
-        {
-            fireBall.Explode();
-            onComplete?.Invoke();
-        });
+        Action hit = KTH_Throw.Judge(boss, data, fireTransform.position, 1, _ => fireBall.Explode(onComplete));
         fireBall.Launch(boss.target, fly, hit);
     }
 }
