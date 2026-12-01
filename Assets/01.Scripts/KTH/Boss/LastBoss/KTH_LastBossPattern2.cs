@@ -3,191 +3,125 @@ using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
-[Serializable]
-public class Pattern2Data
-{
-    public int[] groups = { 3, 4, 2, 2 };
-    public float showTime = 0.3f;
-    public float groupInterval = 1f;
-    public float groupWindup = 0.5f;
-
-    [Header("하늘 위치")]
-    public float skyHeight = 6f;
-    public float skyBackOffset = 3f;
-    public float skySpacing = 1.4f;
-    public float skyHeightJitter = 0.6f;
-    public float appearDuration = 0.2f;
-
-    [Header("낙하")]
-    public float fallDuration = 0.35f;
-    public bool damagePerUi = true;
-    public bool alignToFall = true;
-    public float spriteAngleOffset = -90f;
-
-    [Header("착탄")]
-    public GameObject impactEffect;
-    public float impactEffectLife = 1f;
-}
-
-// UI 방출 : 하늘에 UI 묶음 띄우고 플레이어한테 내리꽂음
+// UI를 3 → 2 → 2 웨이브로 부채꼴로 펼쳤다가 휘어지며 플레이어에게 날림. 웨이브 하나 = 패링 1번
+// 스프라이트는 실행할 때마다 섞어서 하나씩 꺼내 씀 (한 번 나온 건 그 실행 동안 다시 안 나옴)
 public class KTH_LastBossPattern2 : KTH_BossAction
 {
-    [SerializeField] private List<GameObject> uiPrefabs = new();
-    [SerializeField, Min(0.05f)] private float uiWorldSize = 1.2f;
+    [SerializeField] private KTH_RandomSpriteListSo spriteListSo;
     [SerializeField] private KTH_AttackBundle bundle = new();
     [SerializeField] private KTH_UiThrowStyle style = new();
-    [SerializeField] private Pattern2Data p7d = new();
 
-    private Sequence seq;
+    [Header("웨이브")]
+    [SerializeField] private int[] waves = { 3, 2, 2 };
+    [SerializeField] private float waveInterval = 0.7f;
+    [SerializeField] private float spreadAngle = 110f;  // 3개 웨이브 부채꼴 전체 각도, 2개는 그 사이로 나감
+    [SerializeField] private float spawnDistance = 2.5f;
+    [SerializeField] private float curve = 4f;          // 바깥으로 휘는 정도
 
-    private void OnDisable() => seq?.Kill();
+    private readonly List<Sprite> bag = new();
 
     public override void Execute(KTH_Boss kthBoss)
     {
-        List<List<GameObject>> groups = PickGroups();
-        if (groups.Count == 0) return;
+        if (kthBoss.target == null || waves.Length == 0) return;
 
-        seq?.Kill();
-        seq = DOTween.Sequence().SetLink(gameObject);
-        seq.AppendInterval(p7d.showTime);
+        int max = 1;
+        foreach (int c in waves) max = Mathf.Max(max, c);
+        float step = max > 1 ? spreadAngle / (max - 1) : 0f;
 
-        for (int i = 0; i < groups.Count; i++)
+        RefillBag();
+        for (int w = 0; w < waves.Length; w++)
         {
-            List<GameObject> group = groups[i];
-            if (i > 0) seq.AppendInterval(p7d.groupInterval);
-            seq.AppendCallback(() =>
-            {
-                List<KTH_Ui> uis = SpawnInSky(kthBoss, group);
-                KTH_Throw.Windup(kthBoss, bundle, p7d.groupWindup, () => Fall(kthBoss, uis, groups.Count));
-            });
+            int count = waves[w];
+            DOVirtual.DelayedCall(w * waveInterval, () => Wave(kthBoss, count, step)).SetLink(gameObject);
         }
     }
 
-    // 전부 한 번씩 쓰기 전까지는 안 겹치게 뽑음
-    private List<List<GameObject>> PickGroups()
+    private void Wave(KTH_Boss kthBoss, int count, float step)
     {
-        List<GameObject> all = new();
-        foreach (GameObject p in uiPrefabs)
-            if (p != null && !all.Contains(p)) all.Add(p);
+        if (kthBoss.target == null) return;
 
-        List<List<GameObject>> result = new();
-        if (all.Count == 0) return result;
+        Vector3 origin = kthBoss.transform.position;
+        Vector2 toTarget = ((Vector2)(kthBoss.target.position - origin)).normalized;
 
-        List<GameObject> pool = new(all);
-        foreach (int n in p7d.groups)
+        List<KTH_Ui> group = new();
+        List<Vector2> bends = new();
+        for (int i = 0; i < count; i++)
         {
-            int size = Mathf.Min(Mathf.Max(1, n), all.Count);
-            List<GameObject> group = new();
-
-            while (group.Count < size)
-            {
-                if (pool.Count == 0)
-                    foreach (GameObject p in all)
-                        if (!group.Contains(p)) pool.Add(p);
-
-                int idx = UnityEngine.Random.Range(0, pool.Count);
-                group.Add(pool[idx]);
-                pool.RemoveAt(idx);
-            }
-            result.Add(group);
+            Vector2 dir = Quaternion.Euler(0f, 0f, (i - (count - 1) * 0.5f) * step) * toTarget;
+            group.Add(Spawn(origin, dir));
+            bends.Add(dir * curve);
         }
-        return result;
+
+        KTH_Throw.Windup(kthBoss, bundle, style.windup, () => Fly(kthBoss, group, bends));
     }
 
-    private List<KTH_Ui> SpawnInSky(KTH_Boss kthBoss, List<GameObject> prefabs)
+    private KTH_Ui Spawn(Vector3 origin, Vector2 dir)
     {
-        List<KTH_Ui> uis = new();
-        Transform target = kthBoss.target;
-        float toBoss = KTH_Throw.Direction(target, kthBoss.transform);
+        // 보스가 뒤집혀도 안 뒤집히게 부모 없이 생성
+        GameObject go = new GameObject("UI");
+        go.transform.SetPositionAndRotation(origin, KTH_Throw.Facing(dir));
+        go.transform.localScale = Vector3.zero;
+        go.AddComponent<SpriteRenderer>();
+        go.AddComponent<BoxCollider2D>();
 
-        Vector3 center = target.position + new Vector3(toBoss * p7d.skyBackOffset, p7d.skyHeight);
-        float startX = -(prefabs.Count - 1) * p7d.skySpacing * 0.5f;
+        KTH_Ui ui = go.AddComponent<KTH_Ui>();
+        ui.Setup(NextSprite());
 
-        for (int i = 0; i < prefabs.Count; i++)
-        {
-            GameObject prefab = prefabs[i];
-            GameObject go = prefab.GetComponent<RectTransform>() != null
-                ? new GameObject($"UI_{prefab.name}", typeof(RectTransform))
-                : new GameObject($"UI_{prefab.name}");
-            go.transform.SetParent(transform, false);
-
-            float jitter = (i % 2 == 0 ? 1f : -1f) * p7d.skyHeightJitter * 0.5f;
-            go.transform.position = center + new Vector3(startX + i * p7d.skySpacing, jitter);
-
-            KTH_Ui ui = go.AddComponent<KTH_Ui>();
-            ui.SetupPrefab(prefab, uiWorldSize);
-            uis.Add(ui);
-
-            AimAt(go.transform, target.position);
-
-            Vector3 scale = go.transform.localScale;
-            go.transform.localScale = Vector3.zero;
-            go.transform.DOScale(scale, p7d.appearDuration).SetEase(Ease.OutBack).SetLink(go);
-        }
-        return uis;
+        go.transform.DOMove(origin + (Vector3)(dir * spawnDistance), style.windup).SetEase(Ease.OutBack).SetLink(go);
+        go.transform.DOScale(1f, style.windup).SetEase(Ease.OutBack).SetLink(go);
+        return ui;
     }
 
-    private void Fall(KTH_Boss kthBoss, List<KTH_Ui> group, int groupCount)
+    private void Fly(KTH_Boss kthBoss, List<KTH_Ui> group, List<Vector2> bends)
     {
-        group.RemoveAll(u => u == null);
-        if (group.Count == 0) return;
-
         List<Tween> tweens = new();
-        bool hitDone = false;
+        bool hit = false;
 
-        Action judge = KTH_Throw.Judge(kthBoss, MakeBundle(group.Count), group[0].transform.position, groupCount, r =>
+        Action judge = KTH_Throw.Judge(kthBoss, bundle, kthBoss.transform.position, waves.Length, r =>
         {
             foreach (KTH_Ui ui in group)
             {
                 if (ui == null) continue;
-                if (r.parried)
-                {
-                    ui.FlyAway(kthBoss, style);
-                }
-                else
-                {
-                    SpawnImpact(ui.transform.position);
-                    Destroy(ui.gameObject);
-                }
+                if (r.parried) ui.FlyAway(kthBoss, style);
+                else Destroy(ui.gameObject);
             }
         });
 
         void OnHit()
         {
-            if (hitDone) return;
-            hitDone = true;
-            foreach (Tween t in tweens) t?.Kill();
+            if (hit) return;
+            hit = true;
+            foreach (Tween t in tweens) t.Kill();
             judge();
         }
 
-        foreach (KTH_Ui ui in group)
+        for (int i = 0; i < group.Count; i++)
         {
-            ui.transform.DOKill();
-            AimAt(ui.transform, kthBoss.target.position);
-            tweens.Add(KTH_Throw.Throw(ui.transform, kthBoss.target, p7d.fallDuration, OnHit).SetEase(Ease.InQuad).SetLink(ui.gameObject));
+            if (group[i] == null) continue;
+            group[i].transform.DOKill();
+            tweens.Add(KTH_Throw.Curve(group[i].transform, kthBoss.target, bends[i], style.flyDuration, OnHit).SetLink(group[i].gameObject));
         }
     }
 
-    private void AimAt(Transform tr, Vector3 to)
+    private void RefillBag()
     {
-        if (!p7d.alignToFall) return;
-        Vector2 dir = to - tr.position;
-        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + p7d.spriteAngleOffset;
-        tr.rotation = Quaternion.Euler(0, 0, angle);
+        bag.Clear();
+        if (spriteListSo == null) return;
+        bag.AddRange(spriteListSo.SpriteList);
+        for (int i = bag.Count - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (bag[i], bag[j]) = (bag[j], bag[i]);
+        }
     }
 
-    private void SpawnImpact(Vector3 pos)
+    // 다 쓰면(스프라이트가 모자라면) 다시 섞어서 채움
+    private Sprite NextSprite()
     {
-        if (p7d.impactEffect == null) return;
-        GameObject fx = Instantiate(p7d.impactEffect, pos, Quaternion.identity);
-        if (p7d.impactEffectLife > 0f) Destroy(fx, p7d.impactEffectLife);
-    }
-
-    private KTH_AttackBundle MakeBundle(int uiCount)
-    {
-        KTH_AttackBundle b = JsonUtility.FromJson<KTH_AttackBundle>(JsonUtility.ToJson(bundle));
-        b.inputCount = 1;
-        if (p7d.damagePerUi) b.baseDamage *= uiCount;
-        return b;
+        if (bag.Count == 0) RefillBag();
+        if (bag.Count == 0) return null;
+        Sprite s = bag[^1];
+        bag.RemoveAt(bag.Count - 1);
+        return s;
     }
 }
