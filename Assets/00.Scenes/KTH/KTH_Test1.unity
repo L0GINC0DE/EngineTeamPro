@@ -776,6 +776,61 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ece144a90cd21c47a1120be18afe4c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTH_LastBossPattern1
+--- !u!114 &1861913626 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3663983259573380044, guid: 313977a48ab108b4792f8572c2865128, type: 3}
+  m_PrefabInstance: {fileID: 1493481498933894140}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab26eed04d8510c4fb92c2523aea899e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_LastBossPattern6
+--- !u!114 &1861913628 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7578050043615036124, guid: 313977a48ab108b4792f8572c2865128, type: 3}
+  m_PrefabInstance: {fileID: 1493481498933894140}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 986332547af44644bb2d42bfb387afd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_LastBossPattern4
+--- !u!114 &1861913630 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7066398187609580809, guid: 313977a48ab108b4792f8572c2865128, type: 3}
+  m_PrefabInstance: {fileID: 1493481498933894140}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d0340deb10d7174e996f41a3b6f5e8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_LastBossPattern7
+--- !u!114 &1861913631 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6718199508298117950, guid: 313977a48ab108b4792f8572c2865128, type: 3}
+  m_PrefabInstance: {fileID: 1493481498933894140}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb59ecdff15225149be8a6ac9af1a000, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_LastBossPattern5
+--- !u!114 &1861913632 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 189705716142219219, guid: 313977a48ab108b4792f8572c2865128, type: 3}
+  m_PrefabInstance: {fileID: 1493481498933894140}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d14c63402ac0a34d8ff677e963ff1df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_LastBossPattern3
 --- !u!1 &1967005346
 GameObject:
   m_ObjectHideFlags: 0
@@ -1812,12 +1867,32 @@ PrefabInstance:
       objectReference: {fileID: 1183141850}
     - target: {fileID: 1534210141160394350, guid: 313977a48ab108b4792f8572c2865128, type: 3}
       propertyPath: patterns.Array.size
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1534210141160394350, guid: 313977a48ab108b4792f8572c2865128, type: 3}
       propertyPath: 'patterns.Array.data[0]'
       value: 
       objectReference: {fileID: 1861913625}
+    - target: {fileID: 1534210141160394350, guid: 313977a48ab108b4792f8572c2865128, type: 3}
+      propertyPath: 'patterns.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1861913632}
+    - target: {fileID: 1534210141160394350, guid: 313977a48ab108b4792f8572c2865128, type: 3}
+      propertyPath: 'patterns.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1861913631}
+    - target: {fileID: 1534210141160394350, guid: 313977a48ab108b4792f8572c2865128, type: 3}
+      propertyPath: 'patterns.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1861913630}
+    - target: {fileID: 1534210141160394350, guid: 313977a48ab108b4792f8572c2865128, type: 3}
+      propertyPath: 'patterns.Array.data[4]'
+      value: 
+      objectReference: {fileID: 1861913628}
+    - target: {fileID: 1534210141160394350, guid: 313977a48ab108b4792f8572c2865128, type: 3}
+      propertyPath: 'patterns.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1861913626}
     - target: {fileID: 1551209110663627426, guid: 313977a48ab108b4792f8572c2865128, type: 3}
       propertyPath: m_Name
       value: Circle (4)
