@@ -1,0 +1,168 @@
+{
+  "format": "pixelforge-fluid",
+  "version": 1,
+  "name": "RestFlame_DLJ",
+  "width": 64,
+  "height": 64,
+  "palette": {
+    "s": "#25434248",
+    "S": "#37655e75",
+    "g": "#075445",
+    "G": "#0aab5e",
+    "l": "#59ee6c",
+    "L": "#b2ff89",
+    "w": "#e4ffb0"
+  },
+  "effects": {
+    "ignite": {
+      "frames": 18,
+      "duration": 40,
+      "loop": false,
+      "seed": 15,
+      "buoyancy": 1.25,
+      "vorticity": 0.76,
+      "dissipation": 0.19,
+      "cooling": 0.26,
+      "emitters": [
+        {
+          "name": "base",
+          "at": [
+            32,
+            50
+          ],
+          "radius": 4,
+          "burst": 1,
+          "temperature": 0.82,
+          "density": 0.5,
+          "velocity": [
+            0,
+            -1.6
+          ],
+          "noise": 0.8
+        },
+        {
+          "name": "main",
+          "at": [
+            32,
+            49
+          ],
+          "radius": 6,
+          "rate": 1.1,
+          "start": 1,
+          "end": 9,
+          "temperature": 1.16,
+          "density": 0.5,
+          "velocity": [
+            0,
+            -3.5
+          ],
+          "noise": 1.25,
+          "flicker": 0.46
+        },
+        {
+          "name": "left",
+          "at": [
+            25,
+            48
+          ],
+          "radius": 4,
+          "rate": 0.95,
+          "start": 3,
+          "end": 7,
+          "temperature": 1.25,
+          "density": 0.38,
+          "velocity": [
+            -0.7,
+            -3.7
+          ],
+          "noise": 1
+        },
+        {
+          "name": "right",
+          "at": [
+            38,
+            43
+          ],
+          "radius": 3.5,
+          "rate": 1,
+          "start": 4,
+          "end": 8,
+          "temperature": 1.2,
+          "density": 0.36,
+          "velocity": [
+            0.35,
+            -4.1
+          ],
+          "noise": 1.1
+        },
+        {
+          "name": "embers",
+          "at": [
+            32,
+            37
+          ],
+          "radius": 8,
+          "rate": 1,
+          "start": 4,
+          "end": 9,
+          "density": 0,
+          "temperature": 0,
+          "sparks": {
+            "count": 1.25,
+            "life": [
+              4,
+              8
+            ],
+            "colors": [
+              "G",
+              "l",
+              "L"
+            ],
+            "trail": true,
+            "angle": [
+              244,
+              296
+            ],
+            "speed": [
+              0.55,
+              1.1
+            ],
+            "drag": 0.04
+          }
+        }
+      ],
+      "look": [
+        {
+          "field": "density",
+          "colors": [
+            "s",
+            "S"
+          ],
+          "thresholds": [
+            0.085,
+            0.19
+          ],
+          "dither": 0
+        },
+        {
+          "field": "temperature",
+          "colors": [
+            "g",
+            "G",
+            "l",
+            "L",
+            "w"
+          ],
+          "thresholds": [
+            0.2,
+            0.32,
+            0.53,
+            0.84,
+            1.2
+          ],
+          "dither": 0
+        }
+      ]
+    }
+  }
+}

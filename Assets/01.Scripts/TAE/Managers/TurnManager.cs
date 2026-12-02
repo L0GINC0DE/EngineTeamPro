@@ -13,6 +13,7 @@ namespace _01.Scripts.TAE.Managers
         
         [SerializeField] private BattleUnit player;
         [SerializeField] private float turnDelay = 0.8f;
+        [SerializeField] private ParticleSystem enemyHitParticles;
 
         private BattleUnit enemy;
         private bool isProcessing;
@@ -58,7 +59,13 @@ namespace _01.Scripts.TAE.Managers
             var attack = new AttackCommand(player, target);
             bool ApplyHit()
             {
+                if (!IsAlive(target)) return false;
+                var health = target.HealthCompo;
+                int previousHealth = health.CurrentHealth;
+                Vector3 hitPosition = target.transform.position;
                 if (!attack.Execute()) return false;
+                if (enemyHitParticles != null && health.CurrentHealth < previousHealth)
+                    Instantiate(enemyHitParticles, hitPosition, Quaternion.identity);
                 Debug.Log($"플레이어가 적 [{target.name}]을 공격", target);
                 return true;
             }

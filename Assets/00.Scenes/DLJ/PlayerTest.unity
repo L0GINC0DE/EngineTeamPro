@@ -583,7 +583,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a04446fdc4144639aa565485545b688, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeaponAnimation
-  swordAttackOffset: {x: 0.41045415, y: -0.04}
+  swordAttackPos: {fileID: 958825608}
+  swordAttackEndPos: {fileID: 2144372586}
+  swordSlashEffect: {fileID: 3869679414611183586, guid: 27b0476499718f44d8f518f1abd0a11c, type: 3}
+  hammerAttackPos: {fileID: 1131563560}
+  hammerCrackEffect: {fileID: 5355015167894128380, guid: d7ead44c5aee6824a9da4b787c0612ae, type: 3}
+  actVoiceEffect: {fileID: 531801701003, guid: f9e010829ec84458862a4ad613468cdb, type: 3}
+  restFlameEffect: {fileID: 5355015167894128380, guid: 410b4662bb1640b6af506af0d0198d76, type: 3}
   onAttackShake:
     m_PersistentCalls:
       m_Calls:
@@ -724,9 +730,33 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1355662933}
     m_Modifications:
+    - target: {fileID: 2731118552181642497, guid: 607c76a16d527f245a8107d28690237e, type: 3}
+      propertyPath: patterns.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2731118552181642497, guid: 607c76a16d527f245a8107d28690237e, type: 3}
+      propertyPath: 'patterns.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1625215778}
+    - target: {fileID: 2731118552181642497, guid: 607c76a16d527f245a8107d28690237e, type: 3}
+      propertyPath: 'patterns.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1625215777}
     - target: {fileID: 3523004219941723716, guid: 607c76a16d527f245a8107d28690237e, type: 3}
       propertyPath: m_Name
       value: Act Boss
+      objectReference: {fileID: 0}
+    - target: {fileID: 3523004219941723716, guid: 607c76a16d527f245a8107d28690237e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720752329550576061, guid: 607c76a16d527f245a8107d28690237e, type: 3}
+      propertyPath: mouthOffset.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720752329550576061, guid: 607c76a16d527f245a8107d28690237e, type: 3}
+      propertyPath: mouthOffset.y
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 6726140337513472374, guid: 607c76a16d527f245a8107d28690237e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -806,6 +836,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Managers.TurnManager
   player: {fileID: 794967393}
   turnDelay: 0.8
+  enemyHitParticles: {fileID: 1849204124451347164, guid: a656497e03cb7ba4ca59dfea05f0cdb7, type: 3}
 --- !u!4 &436986676
 Transform:
   m_ObjectHideFlags: 0
@@ -1296,6 +1327,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!1 &958825607
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 958825608}
+  m_Layer: 0
+  m_Name: SwordAttackPos
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &958825608
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958825607}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.16, y: 2.18, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &985669280
 GameObject:
   m_ObjectHideFlags: 0
@@ -1370,6 +1432,37 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1131563559
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1131563560}
+  m_Layer: 0
+  m_Name: HammerAttackPos
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1131563560
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1131563559}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.44, y: 7.95, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2385,6 +2478,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43e392dd9d7995a4faa54fe941606c0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.BattleUnit
+--- !u!114 &1625215777 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6714368809927609358, guid: 607c76a16d527f245a8107d28690237e, type: 3}
+  m_PrefabInstance: {fileID: 431434433}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce6dc16017e1fa241b5f98994a649460, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_ATPattern2
+--- !u!114 &1625215778 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 221971556069173386, guid: 607c76a16d527f245a8107d28690237e, type: 3}
+  m_PrefabInstance: {fileID: 431434433}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce6dc16017e1fa241b5f98994a649460, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_ATPattern2
 --- !u!114 &1782167708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2862,6 +2977,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4936837781155003418, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
   m_PrefabInstance: {fileID: 1996652941}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2144372585
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2144372586}
+  m_Layer: 0
+  m_Name: SwordAttackEndPos
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2144372586
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144372585}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 9.97, y: -0.81, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &810000000000000001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3550,3 +3696,6 @@ SceneRoots:
   - {fileID: 475741487}
   - {fileID: 1355662933}
   - {fileID: 1302218623}
+  - {fileID: 958825608}
+  - {fileID: 2144372586}
+  - {fileID: 1131563560}

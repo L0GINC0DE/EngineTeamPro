@@ -1,0 +1,1862 @@
+{
+  "version": 1,
+  "name": "SwordHorizontalSlash_DLJ",
+  "width": 88,
+  "height": 88,
+  "anchor": [
+    44,
+    44
+  ],
+  "palette": {
+    "k": "#000000",
+    "m": "#540000",
+    "r": "#ac3232",
+    "h": "#d9a2a2",
+    "g": "#515151",
+    "w": "#ffffff",
+    "far": "#8f1c36a8",
+    "farLight": "#df4b62b8",
+    "outline": "#76122e",
+    "scarlet": "#cc304c",
+    "hot": "#f55363",
+    "edge": "#ff9b9c",
+    "gleam": "#ffd6c4",
+    "fade": "#b124459e",
+    "ember": "#fe63858f"
+  },
+  "frames": [
+    {
+      "name": "Ready",
+      "duration": 70,
+      "anchor": [
+        44,
+        44
+      ],
+      "points": {
+        "grip": [
+          38,
+          54
+        ]
+      },
+      "layers": [
+        {
+          "name": "BackTrail",
+          "ops": []
+        },
+        {
+          "name": "BackSword",
+          "ops": []
+        },
+        {
+          "name": "BackArm",
+          "ops": []
+        },
+        {
+          "name": "Legs",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 39,
+              "y": 64,
+              "rows": [
+                ".....kkkkk.........",
+                ".....kggkkkkk......",
+                "....kkggkwwwk......",
+                "....kgggkwwwkk.....",
+                "....kgggkkwwwk.....",
+                "...kkgggkkwwwk.....",
+                "...kgggkkkwwwkk....",
+                "..kkgggk.kkwwwk....",
+                "..kgggkk..kwwwkk...",
+                "..kgggk...kkwwwk...",
+                ".kkgggk....kwwwk...",
+                "kkgggkk....kwwwkk..",
+                "kggggk.....kkwwwkk.",
+                "kggggk......kwwwwkk",
+                "kkkgkk......kkwwwwk",
+                "..kkk........kkkwkk",
+                "...............kkk."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cape",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 32,
+              "y": 45,
+              "rows": [
+                "..........kkkkkkkk.....",
+                "kkrkk....kkkkkkrrkrr...",
+                ".kk......kkkkkrkkrkrr..",
+                ".k.......kkkkkrkkrr.r..",
+                "........kkkkkkrkrrr.r..",
+                "........kkkkkkkrrkkr...",
+                ".......kkkkkkkkkrkkkr..",
+                ".......kkkkkkkkkrkkkr..",
+                ".......kkkkkkkkkrkkkr..",
+                "......kkkkkkkkkkkkkk...",
+                ".......kkkkkkkkkkkkkk..",
+                ".......kkkkkkkkkkkkkk..",
+                "......kkkkkkkkkkkkkkkk.",
+                "......kkkkkkkkkkkkkkkk.",
+                ".....kkkkkkkkkkkkkkkkk.",
+                ".....kkkkkkkkkkkkkkkkk.",
+                ".....kkkkkkkkkkkkkkkkk.",
+                "....kkkkkkkkkkkkkkkkkk.",
+                "....kkkkkkkkkkkkkkkkkk.",
+                "....kkkkkkkkkkkkkkkkkkk",
+                "....kkkkkkkkkkkkkkkkkkk",
+                "...kkkkkkkkkkkkkkkkkkkk",
+                "...kkkkkkkkkkkkkkkkkkkk",
+                "...kkkkkkkkkkkkkkkkkkkk",
+                "...hhhkkkkkkkkkkkkkkkhk",
+                "..kkrrrrrrrrrkkkkkkhhrk",
+                "....krkrrrrrrrrrrrrrrrk",
+                ".....k..kkkkkkrrrrrrrrk"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hood",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 32,
+              "y": 22,
+              "rows": [
+                "..........kkkkkk.........",
+                "........kkkkkkkkkk.......",
+                ".......kkkkkkkkkkkkk.....",
+                ".....kkkkkkkkkkkkkkkk....",
+                "....kkkkkkkkkkkkkkkkkkk..",
+                "....kkkkkkkkkkkkkkkkkkkk.",
+                "...kkkkkkkkkkkkkkkkkkkkk.",
+                "..kkkkkkkkkkkkkkkkkkkkkkk",
+                "..kkkkkkkkkkkkkkkkkkkkkkk",
+                ".kkkkkkkkkkkkkkkkgggggkkk",
+                ".kkkkkkkkkkkkkggggggggggk",
+                "kkkkkkkkkkkkkkgggwwwwwwgk",
+                "kkkkkkkkkkkkkgwwwwwwwwwwk",
+                "kkkkkkkkkkkkkgwwwkwwwkwwk",
+                "kkkkkkkkkkkkkwwwwwkwwwkwk",
+                "kkkkkkkkkkkkkwwwwwwwwwwwk",
+                "kkkkkkkkkkkkkwwwwwwwwwwk.",
+                "khkkkkkkkkkkkwwwwwwwwwk..",
+                "khkkkkkkkkkkkkwwwwwwwk...",
+                "krhkkkkkkkkkkkkwwwwkk....",
+                "krrhkkkkkkkkkkkkkkk......",
+                "krrrhhkkkkkkkkkkk........",
+                "krrrrkkkkk.kkkkkk........",
+                "krrrkk....kkkkkkkk.......",
+                "kkrkk....kkkkkkrrkr......",
+                "..k......................"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Sword",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 9,
+              "y": 37,
+              "rows": [
+                ".mm.m...............................",
+                "mmmrrrmm............................",
+                ".hhrrrrrrrm.........................",
+                ".mmhhrrrrrrm........................",
+                "...m.hhrrrrrr.......................",
+                ".....mmhrrrrrmm.....................",
+                ".......mmrrrrrrmm...................",
+                "........mhrrrrrrr...................",
+                "..........hhrrrrrr..................",
+                "...........mhrrrrrrm................",
+                "............mmrrrrrrrm...kk.........",
+                "..............mhrrrrrrmmkkkkkk......",
+                "...............hhrrrrrrrm.....kk....",
+                ".................hhrrrrrm......kkk..",
+                ".................mmhrrrrmkk.....kk..",
+                "...................mmrrmkkkk.....k..",
+                "....................mhhmkkkkk....kk.",
+                "......................mkkkkkkkk..kk.",
+                "........................kkkkkkkk.kk.",
+                "...........................kkkkkkkk.",
+                "............................kkkkkkk.",
+                ".............................kkkkkk.",
+                "...............................kkkkk",
+                "................................kkkk"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Arm",
+          "ops": [
+            {
+              "op": "polygon",
+              "color": "k",
+              "points": [
+                [
+                  41,
+                  45
+                ],
+                [
+                  46,
+                  43
+                ],
+                [
+                  42,
+                  54
+                ],
+                [
+                  40,
+                  53
+                ],
+                [
+                  39,
+                  56
+                ],
+                [
+                  38,
+                  58
+                ],
+                [
+                  42,
+                  49
+                ]
+              ]
+            },
+            {
+              "op": "pixel",
+              "color": "g",
+              "x": 37,
+              "y": 55
+            },
+            {
+              "op": "line",
+              "color": "w",
+              "x": 37,
+              "y": 54,
+              "x2": 38,
+              "y2": 54
+            }
+          ]
+        },
+        {
+          "name": "FrontTrail",
+          "ops": []
+        },
+        {
+          "name": "Sparks",
+          "ops": []
+        }
+      ]
+    },
+    {
+      "name": "Draw",
+      "duration": 90,
+      "anchor": [
+        44,
+        44
+      ],
+      "points": {
+        "grip": [
+          43,
+          51
+        ]
+      },
+      "layers": [
+        {
+          "name": "BackTrail",
+          "ops": []
+        },
+        {
+          "name": "BackSword",
+          "ops": []
+        },
+        {
+          "name": "BackArm",
+          "ops": []
+        },
+        {
+          "name": "Legs",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 43,
+              "y": 68,
+              "rows": [
+                ".kkkkk.......",
+                ".kgggkkkkk...",
+                ".kgggkwwwk...",
+                "kkggkkwwwk...",
+                "kgggkkkwwkk..",
+                "kgggk.kwwwk..",
+                "kgggk.kwwwk..",
+                "kgggk.kwwwk..",
+                "kgggkkkkwwkk.",
+                "kggggk.kwwwkk",
+                "kggggk.kwwwwk",
+                "kkgkkk.kkwwkk",
+                ".kkk....kkkk."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cape",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 33,
+              "y": 49,
+              "rows": [
+                "..............k........",
+                "............krkkr......",
+                "...........krkrkrr.....",
+                ".......kk.kkrkrrk.r....",
+                "......kkkkkkrkrrrr.....",
+                "......kkkkkkrrrkkr.....",
+                "......kkkkkkkkrkk.r....",
+                "......kkkkkkkkrkk.r....",
+                "......kkkkkkkkrkk.r....",
+                ".....kkkkkkkkkkkkk.....",
+                ".....kkkkkkkkkkkkk.....",
+                ".....kkkkkkkkkkkkk.....",
+                "....kkkkkkkkkkkkkk.....",
+                "....kkkkkkkkkkkkkkk....",
+                "...kkkkkkkkkkkkkkkkk...",
+                "...kkkkkkkkkkkkkkkkk...",
+                "..kkkkkkkkkkkkkkkkkkk..",
+                "..kkkkkkkkkkkkkkkkkkk..",
+                ".kkkkkkkkkkkkkkkkkkkk..",
+                ".kkkkkkkkkkkkkkkkkkkk..",
+                "khkkkkkkkkkkkkkkkkkkk..",
+                "khhkkkkkkkkkkkkkkkkkkk.",
+                "krrrkkkkkkkkkkkkkkkkkk.",
+                ".krrrrrrrkrkkkkkkkkkrkk",
+                ".kkkkkkkrrkrrrrrrrrrrrk",
+                ".......kkkkkkkkrrrrrkkk",
+                "..............kkkkkk..."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hood",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 31,
+              "y": 24,
+              "rows": [
+                "..........kkkkk...........",
+                "........kkkkkkkkkk........",
+                ".......kkkkkkkkkkkkk......",
+                ".....kkkkkkkkkkkkkkkk.....",
+                ".....kkkkkkkkkkkkkkkkkk...",
+                "....kkkkkkkkkkkkkkkkkkk...",
+                "...kkkkkkkkkkkkkkkkkkkkk..",
+                "..kkkkkkkkkkkkkkkkkkkkkkk.",
+                "..kkkkkkkkkkkkkkkkgggkkkk.",
+                "..kkkkkkkkkkkkkkggggggggk.",
+                ".kkkkkkkkkkkkkggggwwwwggk.",
+                ".kkkkkkkkkkkkkgggwwwwwwwk.",
+                ".kkkkkkkkkkkkggwwwwwwwkwwk",
+                "kkkkkkkkkkkkkgwwwwkwwwkwk.",
+                "kkkkkkkkkkkkkwwwwwkwwwkwk.",
+                "kkkkkkkkkkkkkwwwwwkwwwwwk.",
+                "kkkkkkkkkkkkkwwwwwwwwwwk..",
+                "kkkkkkkkkkkkkwwwwwwwwwk...",
+                "khkkkkkkkkkkkkwwwwwwwk....",
+                "khhkkkkkkkkkkkkkwwwkk.....",
+                "krrhkkkkkkkkkkkkkkk.......",
+                ".krrhkkkkkkkkkkkkk........",
+                ".krrrhhkkkkkkkkkkk........",
+                ".krrrrkkkk..kkkkkkkr......",
+                ".krrrrk...kkkkkkrrk.......",
+                ".kkrkk....kk..............",
+                "...k......................"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Sword",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 21,
+              "y": 28,
+              "rows": [
+                "mmmmm.......................",
+                "mhrrrm......................",
+                "mmhrrrm.....................",
+                ".mhhrrrrm...................",
+                "...hhrrrrm..................",
+                "...mhrrrrr..................",
+                "....mrrrrrr.................",
+                ".....mrrrrrm................",
+                "......mrrrrmm...............",
+                ".......hrrrrmm..............",
+                ".......mhrrrrm..............",
+                ".......mmrrrrr..............",
+                "........mmrrrrm.............",
+                ".........mmrrrrr............",
+                "..........hhrrrrm...........",
+                "...........hhrrrrm..k.......",
+                "............hhrrrrmkkkk.....",
+                "............mhrrrrmm.kkk....",
+                ".............mrrrrmm....k...",
+                "..............mrrmmkk....k..",
+                "...............hmmkkkk...kk.",
+                "................mkkkkk...kkk",
+                ".................kkkkk....kk",
+                "..................kkkkk...kk",
+                "...................kkkkk..kk",
+                "....................kkkk.kkk",
+                ".....................kkkkkkk",
+                ".....................kkkkkkk",
+                "......................kkkkk.",
+                ".......................kkkk.",
+                ".......................kkkk."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Arm",
+          "ops": [
+            {
+              "op": "polygon",
+              "color": "k",
+              "points": [
+                [
+                  41,
+                  47
+                ],
+                [
+                  46,
+                  45
+                ],
+                [
+                  44,
+                  51
+                ],
+                [
+                  45,
+                  50
+                ],
+                [
+                  44,
+                  53
+                ],
+                [
+                  40,
+                  55
+                ],
+                [
+                  42,
+                  51
+                ]
+              ]
+            },
+            {
+              "op": "pixel",
+              "color": "g",
+              "x": 42,
+              "y": 52
+            },
+            {
+              "op": "line",
+              "color": "w",
+              "x": 42,
+              "y": 51,
+              "x2": 43,
+              "y2": 51
+            }
+          ]
+        },
+        {
+          "name": "FrontTrail",
+          "ops": []
+        },
+        {
+          "name": "Sparks",
+          "ops": []
+        }
+      ]
+    },
+    {
+      "name": "Windup",
+      "duration": 100,
+      "anchor": [
+        44,
+        44
+      ],
+      "points": {
+        "grip": [
+          39,
+          56
+        ]
+      },
+      "layers": [
+        {
+          "name": "BackTrail",
+          "ops": []
+        },
+        {
+          "name": "BackSword",
+          "ops": []
+        },
+        {
+          "name": "BackArm",
+          "ops": []
+        },
+        {
+          "name": "Legs",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 42,
+              "y": 68,
+              "rows": [
+                "...............kkk..........",
+                "..........kkkkkkwkk.........",
+                ".........kkgkkwwwwkk........",
+                "........kkgggkwwwwwkkk......",
+                ".......kkggggkkwwwwwwkk.....",
+                "......kkgggggkkkwwwwwwkk....",
+                ".....kkgggggkk.kkkwwwwwkk...",
+                "...kkkgggggkk....kkwwwwwk...",
+                ".kkkggggggkk......kkwwwwkkk.",
+                "kkgggggkkkk........kkwwwwwkk",
+                "kggggkkk............kwwwwwwk",
+                "kkgkkk..............kkwwwwkk",
+                ".kkk.................kkkkkk."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cape",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 29,
+              "y": 47,
+              "rows": [
+                ".....................kk....r.k...",
+                "...................kkk.kkkrrkkr..",
+                "...................kkkkkkkrkkrkr.",
+                "..................kkkkkkkkrkrrkr.",
+                ".................kkkkkkkkkrrrrkkr",
+                ".............kkkkkkkkkkkkkkrkkkr.",
+                "kk.........kkkkkkkkkkkkkkkkrkkr..",
+                "kkk....kkkkkkkkkkkkkkkkkkkkrkkrr.",
+                ".khkkkkkkkkkkkkkkkkkkkkkkkkkkk.r.",
+                ".kkhkkkkkkkkkkkkkkkkkkkkkkkkk....",
+                ".kkrrkkkkkkkkkkkkkkkkkkkkkkkk....",
+                "..krrrkkkkkkkkkkkkkkkkkkkkkkk....",
+                "..kkkrrkkkkkkkkkkkkkkkkkkkkkk....",
+                "...kkkrrrkkkkkkkkkkkkkkkkkkkk....",
+                "....kkkkrkkkkkkkkkkkkkkkkkkk.....",
+                ".....kkkkrkkkkkkkkkkkkkkkkkk.....",
+                "......kkkrrkkkkkkkkkkkkkkkkk.....",
+                ".......kkkkrkkkkkkkkkkkkkkkk.....",
+                "........kkkrrkkkkkkkkkkkkkkk.....",
+                "..........kkkrkkkkkkkkkkkkk......",
+                "...........kkkrkkkkkkkkkkkk......",
+                "............kkrrkkkkkkkkkkk......",
+                ".............kkkrkkkkkkkkkk......",
+                ".............kkkrrkkkkkkkk.......",
+                "...............kkrrrrkkkkkk......",
+                "................kkkkkrkkkkk......",
+                "....................kkrrrkk......",
+                ".....................kkkkkk......",
+                "........................kk......."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hood",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 44,
+              "y": 29,
+              "rows": [
+                "................kkk.........",
+                "...........kkkkkkkkkkk......",
+                "..........kkkkkkkkkkkkk.....",
+                "........kkkkkkkkkkkkkkkk....",
+                ".......kkkkkkkkkkkkkkkkkk...",
+                "......kkkkkkkkkkkkkkkkkkkk..",
+                ".....kkkkkkkkkkkkkkkkkkkkk..",
+                "....kkkkkkkkkkkkkkkkkkkkkkk.",
+                "...kkkkkkkkkkkkkkkkkkkkkkkk.",
+                "..kkkkkkkkkkkkkkkkkkkkkkkkkk",
+                "..kkkkkkkkkkkkkkkkkkkkkkkkkk",
+                "..kkkkkkkkkkkkkkkgggggggkkkk",
+                "..kkkkkkkkkkkkkkgggggggggkkk",
+                ".khkkkkkkkkkkkkgwwwwwwwwggkk",
+                ".khkkkkkkkkkkkkwwwwwwwwwwggk",
+                ".krhkkkkkkkkkkwwwwwkwwwwwwwk",
+                "krrrkkkkkkkkkkwwwwwkwwwkwwk.",
+                "krrrhkkkkkkkkkwwwwwwwwwkwwk.",
+                "krrrrhkkkkkkkkwwwwwwwwwwwk..",
+                "krrrrhkkkkkkkkkwwwwwwwwwk...",
+                "krrrkkkkkkkkkkkkwwwwwwwk....",
+                ".kkk......kkkkkkkkkkkk......",
+                "........kkkkkkkkk...........",
+                "........kkkkkkkk............",
+                "............kkrkk...........",
+                "...............kk..........."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Sword",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 8,
+              "y": 42,
+              "rows": [
+                ".mmmmm................................",
+                "mmrrrrrrrmm...........................",
+                "mhhrrrrrrrr...........................",
+                ".mmhhhrrrrrrrm........................",
+                "....mhhrrrrrrmmm......................",
+                ".....mmmrrrrrrrrm.....................",
+                "........mhrrrrrrrr....................",
+                "..........hhhrrrrrrmr.................",
+                "...........mmhrrrrrrrmm...kkkkk.......",
+                "............mmmrrrrrrrrmmmkkkk.kkk....",
+                "...............hhhrrrrrrrmm.....kkk...",
+                ".................hhhrrrrrrmk.....kkk..",
+                "..................mmhhrrrmkkkk.....k..",
+                "....................mmrrrmkkkkk....kk.",
+                "......................mhmmkkkkkkk..kk.",
+                ".........................kkkkkkkkk.kkk",
+                ".............................kkkkkkkkk",
+                "..............................kkkkkkkk",
+                "................................kkkkkk",
+                "..................................kkkk",
+                "...................................kkk"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Arm",
+          "ops": [
+            {
+              "op": "polygon",
+              "color": "k",
+              "points": [
+                [
+                  52,
+                  52
+                ],
+                [
+                  57,
+                  50
+                ],
+                [
+                  47,
+                  56
+                ],
+                [
+                  41,
+                  55
+                ],
+                [
+                  40,
+                  58
+                ],
+                [
+                  43,
+                  60
+                ],
+                [
+                  53,
+                  56
+                ]
+              ]
+            },
+            {
+              "op": "pixel",
+              "color": "g",
+              "x": 38,
+              "y": 57
+            },
+            {
+              "op": "line",
+              "color": "w",
+              "x": 38,
+              "y": 56,
+              "x2": 39,
+              "y2": 56
+            }
+          ]
+        },
+        {
+          "name": "FrontTrail",
+          "ops": []
+        },
+        {
+          "name": "Sparks",
+          "ops": []
+        }
+      ]
+    },
+    {
+      "name": "Slash",
+      "duration": 60,
+      "anchor": [
+        44,
+        44
+      ],
+      "points": {
+        "grip": [
+          42,
+          59
+        ],
+        "impact": [
+          6,
+          52
+        ]
+      },
+      "layers": [
+        {
+          "name": "BackTrail",
+          "ops": [
+            {
+              "op": "polygon",
+              "color": "far",
+              "points": [
+                [
+                  16,
+                  27
+                ],
+                [
+                  36,
+                  26
+                ],
+                [
+                  56,
+                  28
+                ],
+                [
+                  69,
+                  33
+                ],
+                [
+                  79,
+                  39
+                ],
+                [
+                  84,
+                  47
+                ],
+                [
+                  84,
+                  55
+                ],
+                [
+                  79,
+                  59
+                ],
+                [
+                  77,
+                  51
+                ],
+                [
+                  75,
+                  45
+                ],
+                [
+                  68,
+                  39
+                ],
+                [
+                  56,
+                  34
+                ],
+                [
+                  36,
+                  29
+                ]
+              ]
+            },
+            {
+              "op": "polygon",
+              "color": "farLight",
+              "points": [
+                [
+                  30,
+                  27
+                ],
+                [
+                  53,
+                  29
+                ],
+                [
+                  68,
+                  34
+                ],
+                [
+                  78,
+                  41
+                ],
+                [
+                  82,
+                  48
+                ],
+                [
+                  81,
+                  51
+                ],
+                [
+                  78,
+                  47
+                ],
+                [
+                  74,
+                  42
+                ],
+                [
+                  66,
+                  37
+                ],
+                [
+                  53,
+                  32
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BackSword",
+          "ops": []
+        },
+        {
+          "name": "BackArm",
+          "ops": []
+        },
+        {
+          "name": "Legs",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 45,
+              "y": 68,
+              "rows": [
+                "...........kkk...........",
+                "......kkkkkkwkk..........",
+                ".....kkgkkwwwwkk.........",
+                ".....kgggkwwwwwkkk.......",
+                "....kkgggkkwwwwwwkk......",
+                "...kkggggkkkwwwwwwkk.....",
+                "..kkggggkk.kkkwwwwwkk....",
+                ".kkgggggk....kkwwwwwkk...",
+                "kkgggggkk.....kkwwwwwkkk.",
+                "kgggggkk.......kkwwwwwwkk",
+                "kggggkk.........kkwwwwwwk",
+                "kkkgkk...........kkwwwwkk",
+                "..kkk.............kkkkkk."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cape",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 21,
+              "y": 28,
+              "rows": [
+                "k.....................................",
+                "kkk...................................",
+                "khkk..................................",
+                "krkkkk................................",
+                "krrkkkk...............................",
+                "krrkkkkk..............................",
+                "krrkkkkkk.............................",
+                "krrkkkkkkk............................",
+                "krrkkkkkkkk...........................",
+                "krrkkkkkkkkk..........................",
+                "krrkkkkkkkkkk.........................",
+                "krrkkkkkkkkkkk........................",
+                "krrkkkkkkkkkkkk.......................",
+                "krrkkkkkkkkkkkkkk.....................",
+                "kkrkkkkkkkkkkkkkkk....................",
+                ".krrkkkkkkkkkkkkkkk...................",
+                ".kkrkkkkkkkkkkkkkkkkk.................",
+                "..krkkkkkkkkkkkkkkkkkk................",
+                "..krrkkkkkkkkkkkkkkkkkkkk.............",
+                "..kkrkkkkkkkkkkkkkkkkkkkkk............",
+                "...krkkkkkkkkkkkkkkkkkkkkkkkk.........",
+                "...krrkkkkkkkkkkkkkkkkkkkkkkkkkkrrk...",
+                "...kkrrkkkkkkkkkkkkkkkkkkkkkkkkrrrrkr.",
+                "....kkrkkkkkkkkkkkkkkkkkkkkkkkkrkkrkr.",
+                ".....kkrkkkkkkkkkkkkkkkkkkkkkkkrkrrk.r",
+                "......kkrrkkkkkkkkkkkkkkkkkkkkkrrrkrr.",
+                ".......kkrrrkkkkkkkkkkkkkkkkkkkkrkkkr.",
+                "........kkkrrrrrkkkkkkkkkkkkkkkkrkkrr.",
+                ".........kkkkkrrrrrrrkkkkkkkkkkkrkk.r.",
+                ".........kkkkkkkrrrrrrkkkkkkkkkkkkk.r.",
+                "..........kkkkkkkkkkkkrkkkkkkkkkkkk...",
+                "...........kkkkkkkkkkkkrrkkkkkkkkkk...",
+                "............kkkkkkkkkkkkrrkkkkkkkkk...",
+                "............kkkkkkkkkkkkkrrkkkkkkkkk..",
+                "..............kkkkkkkkkkkkrrkkkkkkkk..",
+                "...............kkkkkkkkkkkkrrrkkkkkk..",
+                "..................kkkkkkk..kkrrkkkk...",
+                "....................kkkkk...kkrrkkk...",
+                ".............................kkrrrk...",
+                "..............................kkkkkk..",
+                "................................kkkk..",
+                "..................................kk..",
+                "...................................k.."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hood",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 39,
+              "y": 27,
+              "rows": [
+                "..............kkkkk.........",
+                "..........kkkkkkkkkkk.......",
+                ".........kkkkkkkkkkkkk......",
+                ".......kkkkkkkkkkkkkkkkk....",
+                "......kkkkkkkkkkkkkkkkkk....",
+                ".....kkkkkkkkkkkkkkkkkkkk...",
+                ".....kkkkkkkkkkkkkkkkkkkkk..",
+                "....kkkkkkkkkkkkkkkkkkkkkkk.",
+                "...kkkkkkkkkkkkkkkkkkkkkkkk.",
+                "...kkkkkkkkkkkkkkkkkkkkkkkk.",
+                "..kkkkkkkkkkkkkkkgggggggkkkk",
+                "..kkkkkkkkkkkkkkgggggggggkkk",
+                ".kkkkkkkkkkkkkkggwwwwwwwggkk",
+                ".kkkkkkkkkkkkkkgwwwwwwwwwwgk",
+                ".khkkkkkkkkkkkwwwwwkwwwkwwk.",
+                ".khkkkkkkkkkkkwwwwwkwwwkwwk.",
+                ".khkkkkkkkkkkkwwwwwkwwwkwwk.",
+                ".krhkkkkkkkkkkwwwwwwwwwwwk..",
+                ".krrhkkkkkkkkkkwwwwwwwwwk...",
+                "krrrrhkkkkkkkkkwwwwwwwwk....",
+                "krrrrhkkkkkkkkkkkkwwkkk.....",
+                "krrrrkkkkk.kkkkkkkkk........",
+                ".kkkk......kkkkkk...........",
+                ".........kkkkkkkkk..........",
+                "...........kkkkrkk.........."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Sword",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 7,
+              "y": 52,
+              "rows": [
+                "..........mm................................",
+                "....mmmmrrrrm...............................",
+                ".mmmrrrrrrrrrrrmmmm..........kkkkkkkkk......",
+                "mmrrrrrrrrrrrrrrrrrrr.......kkkk....kkk.....",
+                ".mhhhhhhhrrrrrrrrrrrrrrrmmmmm.........kk....",
+                "..mm..mmmmmmrrrrrrrrrrrrrrrrrmk.......kkk...",
+                "............hhhhhrrrrrrrrrrrrmkkkk.....kkk..",
+                "..............mmmmmhhrrrrrrrrmkkkkkkkk.kkk..",
+                ".....................hhhhhrrrmkkkkkkkkkkkk..",
+                "......................mmmmmmhmkkkkkkkkkkkkk.",
+                "...............................k..kkkkkkkkkk",
+                "........................................kkk."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Arm",
+          "ops": [
+            {
+              "op": "polygon",
+              "color": "k",
+              "points": [
+                [
+                  48,
+                  50
+                ],
+                [
+                  53,
+                  48
+                ],
+                [
+                  47,
+                  59
+                ],
+                [
+                  44,
+                  58
+                ],
+                [
+                  43,
+                  61
+                ],
+                [
+                  43,
+                  63
+                ],
+                [
+                  49,
+                  54
+                ]
+              ]
+            },
+            {
+              "op": "pixel",
+              "color": "g",
+              "x": 41,
+              "y": 60
+            },
+            {
+              "op": "line",
+              "color": "w",
+              "x": 41,
+              "y": 59,
+              "x2": 42,
+              "y2": 59
+            }
+          ]
+        },
+        {
+          "name": "FrontTrail",
+          "ops": [
+            {
+              "op": "polygon",
+              "color": "outline",
+              "points": [
+                [
+                  4,
+                  49
+                ],
+                [
+                  13,
+                  54
+                ],
+                [
+                  24,
+                  58
+                ],
+                [
+                  38,
+                  61
+                ],
+                [
+                  54,
+                  61
+                ],
+                [
+                  67,
+                  59
+                ],
+                [
+                  77,
+                  55
+                ],
+                [
+                  82,
+                  49
+                ],
+                [
+                  80,
+                  44
+                ],
+                [
+                  84,
+                  47
+                ],
+                [
+                  85,
+                  53
+                ],
+                [
+                  82,
+                  59
+                ],
+                [
+                  75,
+                  63
+                ],
+                [
+                  65,
+                  66
+                ],
+                [
+                  52,
+                  68
+                ],
+                [
+                  37,
+                  67
+                ],
+                [
+                  24,
+                  64
+                ],
+                [
+                  12,
+                  58
+                ]
+              ]
+            },
+            {
+              "op": "polygon",
+              "color": "scarlet",
+              "points": [
+                [
+                  7,
+                  51
+                ],
+                [
+                  18,
+                  56
+                ],
+                [
+                  29,
+                  60
+                ],
+                [
+                  40,
+                  62
+                ],
+                [
+                  56,
+                  62
+                ],
+                [
+                  67,
+                  60
+                ],
+                [
+                  77,
+                  56
+                ],
+                [
+                  83,
+                  50
+                ],
+                [
+                  84,
+                  53
+                ],
+                [
+                  80,
+                  58
+                ],
+                [
+                  74,
+                  62
+                ],
+                [
+                  64,
+                  65
+                ],
+                [
+                  51,
+                  66
+                ],
+                [
+                  37,
+                  66
+                ],
+                [
+                  24,
+                  63
+                ],
+                [
+                  14,
+                  58
+                ]
+              ]
+            },
+            {
+              "op": "polygon",
+              "color": "hot",
+              "points": [
+                [
+                  13,
+                  54
+                ],
+                [
+                  30,
+                  60
+                ],
+                [
+                  43,
+                  63
+                ],
+                [
+                  57,
+                  63
+                ],
+                [
+                  69,
+                  60
+                ],
+                [
+                  77,
+                  57
+                ],
+                [
+                  82,
+                  53
+                ],
+                [
+                  80,
+                  57
+                ],
+                [
+                  73,
+                  61
+                ],
+                [
+                  62,
+                  64
+                ],
+                [
+                  51,
+                  65
+                ],
+                [
+                  39,
+                  65
+                ],
+                [
+                  26,
+                  62
+                ]
+              ]
+            },
+            {
+              "op": "line",
+              "color": "edge",
+              "x": 21,
+              "y": 58,
+              "x2": 37,
+              "y2": 62
+            },
+            {
+              "op": "line",
+              "color": "edge",
+              "x": 37,
+              "y": 62,
+              "x2": 53,
+              "y2": 63
+            },
+            {
+              "op": "line",
+              "color": "edge",
+              "x": 53,
+              "y": 63,
+              "x2": 64,
+              "y2": 62
+            }
+          ]
+        },
+        {
+          "name": "Sparks",
+          "ops": [
+            {
+              "op": "line",
+              "color": "ember",
+              "x": 14,
+              "y": 60,
+              "x2": 20,
+              "y2": 63
+            },
+            {
+              "op": "line",
+              "color": "gleam",
+              "x": 10,
+              "y": 54,
+              "x2": 14,
+              "y2": 55
+            },
+            {
+              "op": "pixel",
+              "color": "hot",
+              "x": 62,
+              "y": 69
+            },
+            {
+              "op": "pixel",
+              "color": "ember",
+              "x": 78,
+              "y": 62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FollowThrough",
+      "duration": 90,
+      "anchor": [
+        44,
+        44
+      ],
+      "points": {
+        "grip": [
+          58,
+          48
+        ]
+      },
+      "layers": [
+        {
+          "name": "BackTrail",
+          "ops": []
+        },
+        {
+          "name": "BackSword",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 42,
+              "y": 36,
+              "rows": [
+                "mmrmmm................",
+                "mrrrrrm...............",
+                "mhhrrrrr..............",
+                "mmhrrrrrm.............",
+                "..mmrrrrrm............",
+                "...mmrrrrrr...........",
+                ".....hhrrrrm....k.....",
+                ".....mhrrrrrmmkkkkk...",
+                "......mmrrrrrmm...kk..",
+                "........hrrrrrk....kk.",
+                ".........hrrrrkk....k.",
+                ".........mmrrkkk....kk",
+                "..........mhkkkkk...kk",
+                "............kkkkkk..kk",
+                ".............kkkkkkkkk",
+                "...............kkkkkkk",
+                "................kkkkkk",
+                "..................kkkk",
+                "...................kkk",
+                "...................kkk"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BackArm",
+          "ops": [
+            {
+              "op": "polygon",
+              "color": "k",
+              "points": [
+                [
+                  53,
+                  48
+                ],
+                [
+                  58,
+                  46
+                ],
+                [
+                  60,
+                  48
+                ],
+                [
+                  60,
+                  47
+                ],
+                [
+                  59,
+                  50
+                ],
+                [
+                  56,
+                  52
+                ],
+                [
+                  54,
+                  52
+                ]
+              ]
+            },
+            {
+              "op": "pixel",
+              "color": "g",
+              "x": 57,
+              "y": 49
+            },
+            {
+              "op": "line",
+              "color": "w",
+              "x": 57,
+              "y": 48,
+              "x2": 58,
+              "y2": 48
+            }
+          ]
+        },
+        {
+          "name": "Legs",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 45,
+              "y": 68,
+              "rows": [
+                "...............kkk..........",
+                "..........kkkkkkwkk.........",
+                ".........kkgkkwwwwkk........",
+                "........kkgggkwwwwwkkk......",
+                ".......kkggggkkwwwwwwkk.....",
+                "......kkgggggkkkwwwwwwkk....",
+                ".....kkgggggkk.kkkwwwwwkk...",
+                "...kkkgggggkk....kkwwwwwk...",
+                ".kkkggggggkk......kkwwwwkkk.",
+                "kkgggggkkkk........kkwwwwwkk",
+                "kggggkkk............kwwwwwwk",
+                "kkgkkk..............kkwwwwkk",
+                ".kkk.................kkkkkk."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cape",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 25,
+              "y": 30,
+              "rows": [
+                "k..................................",
+                "kk.................................",
+                "kk.................................",
+                "kkkk...............................",
+                "kkhkk..............................",
+                "krrkk..............................",
+                "krrkkk.............................",
+                "krrkkkk............................",
+                "krrkkkkkk..........................",
+                "krrkkkkkkk.........................",
+                "krrkkkkkkkkk.......................",
+                "krrkkkkkkkkkk......................",
+                "kkrrkkkkkkkkkk.....................",
+                ".krrkkkkkkkkkkk....................",
+                ".kkrkkkkkkkkkkkkk..................",
+                "..krrkkkkkkkkkkkkk.................",
+                "..krrkkkkkkkkkkkkkk................",
+                "..kkrkkkkkkkkkkkkkkkk..............",
+                "...krrkkkkkkkkkkkkkkkkkkkk.........",
+                "....krkkkkkkkkkkkkkkkkkkkkkkkkr.k..",
+                "....krrkkkkkkkkkkkkkkkkkkkkkkrrkkr.",
+                ".....krrkkkkkkkkkkkkkkkkkkkkrkkrkr.",
+                ".....kkrrkkkkkkkkkkkkkkkkkkkrkkrr.r",
+                "......kkrrrkkkkkkkkkkkkkkkkkkrrrrkr",
+                ".......kkkrrkkkkkkkkkkkkkkkkkrrkrr.",
+                ".......kkkkrrrrrkkkkkkkkkkkkkkrkk..",
+                "........kkkkkrrrrrrkkkkkkkkkkrkk.r.",
+                ".........kkkkkkkrrrrkkkkkkkkkkkk.r.",
+                ".........kkkkkkkkkrrkkkkkkkkkkkk...",
+                "..........kkkkkkkkkrrkkkkkkkkkkk...",
+                "...........kkkkkkkkkrrkkkkkkkkkk...",
+                "...........kkkkkkkkkkrrkkkkkkkkk...",
+                "............kkkkkkkkkkrrkkkkkkkk...",
+                "............kkkkkkkkkkkrkkkkkkkk...",
+                "..............kkkkkkkkkrrkkkkkkk...",
+                "...............kkkkkk..krrrkkkkk...",
+                "................kkkk....kkrkkkk....",
+                ".................kkk....kkrrkkk....",
+                ".........................kkrrkk....",
+                "..........................kkkrk....",
+                ".............................kk....",
+                "..............................k...."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hood",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 44,
+              "y": 25,
+              "rows": [
+                "...............kkkk..........",
+                "...........kkkkkkkkkk........",
+                "..........kkkkkkkkkkkkk......",
+                "........kkkkkkkkkkkkkkkk.....",
+                ".......kkkkkkkkkkkkkkkkkk....",
+                "......kkkkkkkkkkkkkkkkkkkk...",
+                ".....kkkkkkkkkkkkkkkkkkkkkk..",
+                "....kkkkkkkkkkkkkkkkkkkkkkk..",
+                "....kkkkkkkkkkkkkkkkkkkkkkkk.",
+                "...kkkkkkkkkkkkkkkkkkkkkkkkk.",
+                "..kkkkkkkkkkkkkkkkkkggggkkkk.",
+                "..kkkkkkkkkkkkkkkggggggggkkkk",
+                "..kkkkkkkkkkkkkkggggwwwgggkk.",
+                "..kkkkkkkkkkkkkgwwwwwwwwwggk.",
+                ".khhkkkkkkkkkkkwwwwwkwwwwwwk.",
+                ".khhkkkkkkkkkkkwwwwwkwwwkwwk.",
+                ".krrkkkkkkkkkkwwwwwwwwwwkwk..",
+                ".krrhkkkkkkkkkwwwwwwwwwwwwk..",
+                ".krrrkkkkkkkkkkwwwwwwwwwwk...",
+                ".krrrhkkkkkkkkkkwwwwwwwwk....",
+                "krrrrkkkkkkkkkkkkwwwwkk......",
+                ".krrkk.kk..kkkkkkkkkk........",
+                "..kk......kkkkkkk............",
+                ".........kkkkkkkkk...........",
+                "............kkkrkk...........",
+                ".................kr.........."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Sword",
+          "ops": []
+        },
+        {
+          "name": "Arm",
+          "ops": []
+        },
+        {
+          "name": "FrontTrail",
+          "ops": [
+            {
+              "op": "polygon",
+              "color": "fade",
+              "points": [
+                [
+                  8,
+                  55
+                ],
+                [
+                  25,
+                  62
+                ],
+                [
+                  39,
+                  65
+                ],
+                [
+                  53,
+                  65
+                ],
+                [
+                  62,
+                  64
+                ],
+                [
+                  55,
+                  67
+                ],
+                [
+                  40,
+                  67
+                ],
+                [
+                  28,
+                  65
+                ],
+                [
+                  16,
+                  61
+                ]
+              ]
+            },
+            {
+              "op": "line",
+              "color": "ember",
+              "x": 69,
+              "y": 63,
+              "x2": 76,
+              "y2": 60
+            }
+          ]
+        },
+        {
+          "name": "Sparks",
+          "ops": [
+            {
+              "op": "pixel",
+              "color": "ember",
+              "x": 19,
+              "y": 64
+            },
+            {
+              "op": "pixel",
+              "color": "fade",
+              "x": 49,
+              "y": 70
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Finish",
+      "duration": 150,
+      "anchor": [
+        44,
+        44
+      ],
+      "points": {
+        "grip": [
+          44,
+          57
+        ]
+      },
+      "layers": [
+        {
+          "name": "BackTrail",
+          "ops": []
+        },
+        {
+          "name": "BackSword",
+          "ops": []
+        },
+        {
+          "name": "BackArm",
+          "ops": []
+        },
+        {
+          "name": "Legs",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 49,
+              "y": 68,
+              "rows": [
+                "...........kkk...........",
+                "......kkkkkkwkk..........",
+                ".....kkgkkwwwwkk.........",
+                ".....kgggkwwwwwkkk.......",
+                "....kkgggkkwwwwwwkk......",
+                "...kkggggkkkwwwwwwkk.....",
+                "..kkggggkk.kkkwwwwwkk....",
+                ".kkgggggk....kkwwwwwkk...",
+                "kkgggggkk.....kkwwwwwkkk.",
+                "kgggggkk.......kkwwwwwwkk",
+                "kggggkk.........kkwwwwwwk",
+                "kkkgkk...........kkwwwwkk",
+                "..kkk.............kkkkkk."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cape",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 35,
+              "y": 49,
+              "rows": [
+                "....................kk....r.k...",
+                "...................kk.kkkrrkkr..",
+                "..................kkkkkkkrkkrkr.",
+                ".................kkkkkkkkrkrrkrr",
+                "................kkkkkkkkkrrrrrkr",
+                ".............kkkkkkkkkkkkkrkkkr.",
+                "...........kkkkkkkkkkkkkkkrkkr..",
+                "k......kkkkkkkkkkkkkkkkkkkrkk.r.",
+                "kkkkkkkkkkkkkkkkkkkkkkkkkkkkk.r.",
+                "khhkkkkkkkkkkkkkkkkkkkkkkkkkk...",
+                "kkrrkkkkkkkkkkkkkkkkkkkkkkkk....",
+                ".krrrkkkkkkkkkkkkkkkkkkkkkkk....",
+                ".kkkrkkkkkkkkkkkkkkkkkkkkkkk....",
+                "..kkkrrrkkkkkkkkkkkkkkkkkkkk....",
+                "...kkkkrkkkkkkkkkkkkkkkkkkkk....",
+                "....kkkkrkkkkkkkkkkkkkkkkkk.....",
+                ".....kkkrrrkkkkkkkkkkkkkkkk.....",
+                "......kkkkrkkkkkkkkkkkkkkkk.....",
+                ".......kkkkrkkkkkkkkkkkkkkk.....",
+                ".........kkkrkkkkkkkkkkkkkk.....",
+                "..........kkkrkkkkkkkkkkkk......",
+                "...........kkrrrkkkkkkkkkk......",
+                "............kkkrkkkkkkkkkk......",
+                "............kkkkrrkkkkkkkk......",
+                "..............kkkrrrkkkkkk......",
+                "................kkkkrrkkkk......",
+                "...................kkrrrrk......",
+                ".....................kkkkk......",
+                "........................kk......",
+                ".........................k......"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hood",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 49,
+              "y": 29,
+              "rows": [
+                "..............kkkk..........",
+                "..........kkkkkkkkkkk.......",
+                ".........kkkkkkkkkkkkk......",
+                ".......kkkkkkkkkkkkkkkk.....",
+                "......kkkkkkkkkkkkkkkkkkk...",
+                ".....kkkkkkkkkkkkkkkkkkkk...",
+                "....kkkkkkkkkkkkkkkkkkkkkk..",
+                "....kkkkkkkkkkkkkkkkkkkkkk..",
+                "...kkkkkkkkkkkkkkkkkkkkkkkk.",
+                "..kkkkkkkkkkkkkkkkkkkkkkkkk.",
+                ".kkkkkkkkkkkkkkkkkkkggkkkkk.",
+                ".kkkkkkkkkkkkkkkggggggggkkkk",
+                ".kkkkkkkkkkkkkkgggggwwgggkkk",
+                ".kkkkkkkkkkkkkgwwwwwwwwwggk.",
+                ".khkkkkkkkkkkkwwwwwkwwwwwwk.",
+                "krhkkkkkkkkkkkwwwwwkwwwkwwk.",
+                "krrhkkkkkkkkkwwwwwwkwwwkwwk.",
+                "krrhkkkkkkkkkkwwwwwwwwwwwk..",
+                "krrrhkkkkkkkkkwwwwwwwwwwk...",
+                "krrrhhkkkkkkkkkwwwwwwwwk....",
+                "rrrrkkkkkkkkkkkkwwwwwk......",
+                "kkrk..kk..kkkkkkkkkk........",
+                ".........kkkkkkk............",
+                "........kkkkkkkkk...........",
+                "...........kkkrkk...........",
+                "................kr.........."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Sword",
+          "ops": [
+            {
+              "op": "grid",
+              "x": 10,
+              "y": 47,
+              "rows": [
+                "....mmm...m...............................",
+                "mmmmrrrmrrrm..............................",
+                "mhrrrrrrrrrrrrm...........................",
+                "mmhhhhrrrrrrrrrmmmm.......................",
+                "..mm..hhrrrrrrrrrrrr..........kkk.........",
+                "......mmmmmrrrrrrrrrrmrm....kkkkkkkkk.....",
+                "...........hhhhrrrrrrrrrmmmmk......kkk....",
+                ".............mmhrrrrrrrrrrrrm........kk...",
+                "...............mmmhrrrrrrrrrmkkkk.....k...",
+                "...................hhhhhrrrrmkkkkk....kk..",
+                ".....................mmhhrrrmkkkkkkk..kkk.",
+                ".......................mmmmhmkkkkkkkk.kkk.",
+                "............................kkkkkkkkkkkkk.",
+                ".................................kkkkkkkkk",
+                "....................................kkkkkk",
+                ".......................................kk."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Arm",
+          "ops": [
+            {
+              "op": "polygon",
+              "color": "k",
+              "points": [
+                [
+                  57,
+                  52
+                ],
+                [
+                  62,
+                  50
+                ],
+                [
+                  52,
+                  57
+                ],
+                [
+                  46,
+                  56
+                ],
+                [
+                  45,
+                  59
+                ],
+                [
+                  48,
+                  61
+                ],
+                [
+                  58,
+                  56
+                ]
+              ]
+            },
+            {
+              "op": "pixel",
+              "color": "g",
+              "x": 43,
+              "y": 58
+            },
+            {
+              "op": "line",
+              "color": "w",
+              "x": 43,
+              "y": 57,
+              "x2": 44,
+              "y2": 57
+            }
+          ]
+        },
+        {
+          "name": "FrontTrail",
+          "ops": []
+        },
+        {
+          "name": "Sparks",
+          "ops": []
+        }
+      ]
+    }
+  ],
+  "sheet": {
+    "columns": 3,
+    "scale": 1
+  },
+  "animations": {
+    "SwordHorizontalSlash_DLJ": {
+      "frames": [
+        "Ready",
+        "Draw",
+        "Windup",
+        "Slash",
+        "FollowThrough",
+        "Finish"
+      ],
+      "loop": false
+    }
+  }
+}
