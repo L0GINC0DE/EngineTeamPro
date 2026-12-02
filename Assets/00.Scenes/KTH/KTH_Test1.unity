@@ -439,6 +439,8 @@ MonoBehaviour:
   maxHealth: 50
   currentHealth: 0
   hitEffect: {fileID: 11400000, guid: b7a909b72b8073a4d9707441e680441d, type: 2}
+  <TemporaryHealth>k__BackingField: 0
+  <HasReturnedShield>k__BackingField: 0
 --- !u!114 &1183141848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -591,6 +593,7 @@ MonoBehaviour:
   whiffLockout: 0.3
   whiffWindow: 0.2
   parryEffect: {fileID: 11400000, guid: b2367d3e38b04a31b80dacf24b08df6f, type: 2}
+  parryShakeStrength: 0.08
 --- !u!114 &1183141853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -807,7 +810,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d0340deb10d7174e996f41a3b6f5e8d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KTH_LastBossPattern7
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_LastBossPattern2
 --- !u!114 &1861913631 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6718199508298117950, guid: 313977a48ab108b4792f8572c2865128, type: 3}
