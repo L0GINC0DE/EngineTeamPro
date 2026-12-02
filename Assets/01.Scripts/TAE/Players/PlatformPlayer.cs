@@ -43,6 +43,8 @@ namespace _01.Scripts.TAE.Players
         {
             InputCompo.OnSkillPressed += HandleJumpKeyPressed;
             InputCompo.OnAttackKeyPressed += Attack;
+            InputCompo.OnPrevKeyPressed += SelectPrevious;
+            InputCompo.OnNextKeyPressed += SelectNext;
             BindMoveAndAnimator(true);
         }
 
@@ -50,6 +52,8 @@ namespace _01.Scripts.TAE.Players
         {
             InputCompo.OnSkillPressed -= HandleJumpKeyPressed;
             InputCompo.OnAttackKeyPressed -= Attack;
+            InputCompo.OnPrevKeyPressed -= SelectPrevious;
+            InputCompo.OnNextKeyPressed -= SelectNext;
             BindMoveAndAnimator(false);
         }
 
@@ -157,6 +161,9 @@ namespace _01.Scripts.TAE.Players
             if (Time.timeScale > 0.1f)
                 MoveCompo.Jump();
         }
+        private void SelectPrevious() => WeaponCompo.SelectNextUnlocked(-1);
+        private void SelectNext() => WeaponCompo.SelectNextUnlocked(1);
+
         private void Attack() => WeaponCompo.CurrentWeapon.Value?.Attack();
         
     }

@@ -25,6 +25,7 @@ namespace _01.Scripts.TAE.Combat.Patterns
         private float elapsed;
         private bool isRunning;
 
+        public bool IsComplete => !isRunning && elapsed >= duration;
         public bool CanSpawn => isRunning && elapsed < spawnCutoffTime;
 
         private void Start()

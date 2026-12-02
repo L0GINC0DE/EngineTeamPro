@@ -283,16 +283,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d0340deb10d7174e996f41a3b6f5e8d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KTH_LastBossPattern7
-  uiPrefabs:
-  - {fileID: 8936337744868981692, guid: 0cf5bba90b981a54f85e5cf8f8b89b59, type: 3}
-  - {fileID: 1012785127534522529, guid: 8d419bf855cba3cd698db75c935ab6c1, type: 3}
-  - {fileID: 1066876044940726372, guid: 96f7ce5181bcf9c7154811ce9fb24d3e, type: 3}
-  - {fileID: 1058299119283603292, guid: 615e3b6c41a4d8352830122e405a56f2, type: 3}
-  - {fileID: 1067210268967545241, guid: f0d390ee514230471939610cc3b61480, type: 3}
-  - {fileID: 1017040159712192868, guid: fe9ecc775581ca9440e86c1278561931, type: 3}
-  - {fileID: 1046375268840391522, guid: 36af41df9306b78d465513ce90fdd578, type: 3}
-  uiWorldSize: 1.2
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_LastBossPattern2
+  spriteListSo: {fileID: 11400000, guid: 7a95b89aef51e9746a04546ac661e258, type: 2}
   bundle:
     baseDamage: 10
     damageCoefficient: 1
@@ -310,22 +302,11 @@ MonoBehaviour:
     flyAwayDistance: 12
     flyAwayDuration: 0.6
     spinDuration: 0.15
-  p7d:
-    groups: 030000000200000002000000
-    showTime: 0.3
-    groupInterval: 1
-    groupWindup: 0.5
-    skyHeight: 6
-    skyBackOffset: 3
-    skySpacing: 1.4
-    skyHeightJitter: 0.6
-    appearDuration: 0.2
-    fallDuration: 0.35
-    damagePerUi: 1
-    alignToFall: 1
-    spriteAngleOffset: -90
-    impactEffect: {fileID: 0}
-    impactEffectLife: 1
+  waves: 030000000200000002000000
+  waveInterval: 0.7
+  spreadAngle: 110
+  spawnDistance: 2.5
+  curve: 4
 --- !u!114 &2210414511909956384
 MonoBehaviour:
   m_ObjectHideFlags: 0

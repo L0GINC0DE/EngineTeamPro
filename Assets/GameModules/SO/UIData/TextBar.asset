@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95debfe773ab4519aa1f245023593f8f, type: 3}
   m_Name: TextBar
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Data.UIDataSO
+  uiType: 6
   uiName: TextBar
   uiSprite: {fileID: -6574583715001338915, guid: 76e354e94020cd24ebeed69a5929a616, type: 3}
   weaponSpritePos: {x: -0.422728, y: -0.641955, z: 0}

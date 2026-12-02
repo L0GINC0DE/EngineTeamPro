@@ -1,7 +1,6 @@
 using System;
 using _01.Scripts.TAE.Combat;
 using _01.Scripts.TAE.CoreLib;
-using _01.Scripts.TAE.Data;
 using _01.Scripts.TAE.Players;
 using _01.Scripts.TAE.Systems;
 using _01.Scripts.TAE.UI;
@@ -15,7 +14,7 @@ namespace _01.Scripts.TAE.Managers
         [Serializable]
         private struct RunningUiOption
         {
-            public UIDataSO weaponData;
+            public UIType type;
             public SkillBase skill;
         }
 
@@ -24,12 +23,8 @@ namespace _01.Scripts.TAE.Managers
 
         [SerializeField] private RunPlayer runningPlayer;
         [SerializeField] private RunningUiOption[] runningUiOptions = Array.Empty<RunningUiOption>();
-        [SerializeField] private Image[] uiIcons = Array.Empty<Image>();
         [SerializeField] private Image[] chargePips = Array.Empty<Image>();
 
-        private int runningUiIndex;
-
-        private static readonly Color UnselectedIcon = new(0.68f, 0.72f, 0.78f, 0.72f);
         private static readonly Color EmptyCharge = new(0.28f, 0.34f, 0.41f);
         private static readonly Color FilledCharge = new(1f, 0.82f, 0.22f);
         private static readonly Color ChargingColor = new(0.43f, 0.82f, 1f);
@@ -38,6 +33,7 @@ namespace _01.Scripts.TAE.Managers
         {
             if (runningPlayer == null) return;
 
+            runningPlayer.WeaponCompo.CurrentWeapon.OnValueChanged += HandleWeaponChange;
             runningPlayer.InputCompo.OnPrevKeyPressed += SelectPrevious;
             runningPlayer.InputCompo.OnNextKeyPressed += SelectNext;
             runningPlayer.SkillCompo.OnChargeChanged += RefreshChargePips;
@@ -47,7 +43,7 @@ namespace _01.Scripts.TAE.Managers
         {
             if (runningPlayer != null && runningUiOptions.Length > 0)
             {
-                SelectRunningUI(0);
+                HandleWeaponChange(null, runningPlayer.WeaponCompo.CurrentWeapon.Value);
                 RefreshChargePips();
             }
         }
@@ -56,6 +52,7 @@ namespace _01.Scripts.TAE.Managers
         {
             if (runningPlayer == null) return;
 
+            runningPlayer.WeaponCompo.CurrentWeapon.OnValueChanged -= HandleWeaponChange;
             runningPlayer.InputCompo.OnPrevKeyPressed -= SelectPrevious;
             runningPlayer.InputCompo.OnNextKeyPressed -= SelectNext;
             runningPlayer.SkillCompo.OnChargeChanged -= RefreshChargePips;
@@ -72,26 +69,22 @@ namespace _01.Scripts.TAE.Managers
 
         private void MoveSelection(int step)
         {
-            int count = runningUiOptions.Length;
-            if (count == 0 || runningPlayer.SkillCompo.IsCharging) return;
-
-            SelectRunningUI((runningUiIndex + step + count) % count);
+            if (!runningPlayer.SkillCompo.IsCharging)
+                runningPlayer.WeaponCompo.SelectNextUnlocked(step);
         }
 
-        private void SelectRunningUI(int index)
+        private void HandleWeaponChange(UIWeapon previous, UIWeapon current)
         {
-            var holder = runningPlayer.WeaponCompo;
-            if (holder == null || !holder.TryChangeWeapon(runningUiOptions[index].weaponData))
-                return;
-
-            runningUiIndex = index;
-            runningPlayer.SkillCompo.SetSelectedSkill(runningUiOptions[index].skill);
-
-            for (int i = 0; i < uiIcons.Length; i++)
+            SkillBase skill = null;
+            foreach (var option in runningUiOptions)
             {
-                if (uiIcons[i] != null)
-                    uiIcons[i].color = i == runningUiIndex ? Color.white : UnselectedIcon;
+                if (current == null || current.UIData.uiType != option.type) continue;
+
+                skill = option.skill;
+                break;
             }
+
+            runningPlayer.SkillCompo.SetSelectedSkill(skill);
         }
 
         private void RefreshChargePips()

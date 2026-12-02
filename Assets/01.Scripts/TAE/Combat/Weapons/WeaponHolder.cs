@@ -9,11 +9,14 @@ namespace _01.Scripts.TAE.Combat
         [SerializeField] private UIWeapon weaponPrefab;
         [SerializeField] private UIDataListSO weaponDataList;
 
+        private StageFlow stageFlow;
+
         public NotifyValue<UIWeapon> CurrentWeapon { get; } = new();
         public UIDataListSO WeaponDataList => weaponDataList;
 
         private void Awake()
         {
+            stageFlow = FindFirstObjectByType<StageFlow>();
             CurrentWeapon.OnValueChanged += HandleWeaponChange;
             if (weaponPrefab == null || weaponDataList == null || weaponDataList.uiDataList == null ||
                 weaponDataList.uiDataList.Count == 0)
@@ -24,17 +27,37 @@ namespace _01.Scripts.TAE.Combat
 
             foreach (UIDataSO data in weaponDataList.uiDataList)
             {
+                if (data == null) continue;
+
                 UIWeapon weapon = Instantiate(weaponPrefab, transform);
                 weapon.InitWeapon(data);
                 weapon.gameObject.SetActive(false);
             }
+        }
 
-            TryChangeWeapon(weaponDataList.uiDataList[0]);
+        private void Start() => SelectNextUnlocked(1);
+
+        public bool IsUnlocked(UIType type) =>
+            stageFlow != null ? stageFlow.IsUIUnlocked(type) : type == UIType.HealthBar;
+
+        public void SelectNextUnlocked(int step)
+        {
+            var list = weaponDataList?.uiDataList;
+            if (list == null || list.Count == 0) return;
+
+            int index = list.IndexOf(CurrentWeapon.Value?.UIData);
+            if (index < 0 && step < 0) index = 0;
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                index = (index + step + list.Count) % list.Count;
+                if (TryChangeWeapon(list[index])) return;
+            }
         }
 
         public bool TryChangeWeapon(UIDataSO data)
         {
-            if (data == null)
+            if (data == null || !IsUnlocked(data.uiType))
                 return false;
 
             for (int i = 0; i < transform.childCount; i++)
