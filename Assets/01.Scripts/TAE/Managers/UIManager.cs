@@ -23,10 +23,8 @@ namespace _01.Scripts.TAE.Managers
 
         [SerializeField] private RunPlayer runningPlayer;
         [SerializeField] private RunningUiOption[] runningUiOptions = Array.Empty<RunningUiOption>();
-        [SerializeField] private Image[] uiIcons = Array.Empty<Image>();
         [SerializeField] private Image[] chargePips = Array.Empty<Image>();
 
-        private static readonly Color UnselectedIcon = new(0.68f, 0.72f, 0.78f, 0.72f);
         private static readonly Color EmptyCharge = new(0.28f, 0.34f, 0.41f);
         private static readonly Color FilledCharge = new(1f, 0.82f, 0.22f);
         private static readonly Color ChargingColor = new(0.43f, 0.82f, 1f);
@@ -78,17 +76,12 @@ namespace _01.Scripts.TAE.Managers
         private void HandleWeaponChange(UIWeapon previous, UIWeapon current)
         {
             SkillBase skill = null;
-            for (int i = 0; i < runningUiOptions.Length; i++)
+            foreach (var option in runningUiOptions)
             {
-                var option = runningUiOptions[i];
-                bool selected = current != null && current.UIData.uiType == option.type;
-                if (selected) skill = option.skill;
+                if (current == null || current.UIData.uiType != option.type) continue;
 
-                if (i >= uiIcons.Length || uiIcons[i] == null) continue;
-
-                Image icon = uiIcons[i];
-                icon.gameObject.SetActive(runningPlayer.WeaponCompo.IsUnlocked(option.type));
-                icon.color = selected ? Color.white : UnselectedIcon;
+                skill = option.skill;
+                break;
             }
 
             runningPlayer.SkillCompo.SetSelectedSkill(skill);
