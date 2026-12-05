@@ -94,6 +94,29 @@ public class EquippedUITests
         Assert.That(player.CanAct, Is.True);
     }
 
+    [Test] public void EquippedBodyUtilityExtendsTheBossParryWindow()
+    {
+        var (player, _) = StartAttackTurn(0f);
+        var body = UI<DefendUI>();
+        var weapon = UI<AttackUI>();
+        body.UISo.utility = 2;
+        weapon.UISo.utility = 5;
+        player.Equip(body, weapon);
+        player.Equip(body, weapon);
+
+        var parry = player.gameObject.AddComponent<KTH_ParryModule>();
+        var attack = new KTH_AttackBundle { parryMode = ParryMode.Block, parryWindow = .08f };
+        bool? succeeded = null;
+        var incoming = parry.BeginBundle(attack, 1, Vector3.right, result => succeeded = result.succeeded);
+        typeof(Parry).GetField("storedPress", Private).SetValue(parry, Time.time - .10f);
+        incoming.Hit();
+
+        Assert.That(succeeded, Is.True);
+        Assert.That(player.DefenseStats.timingWindowScale, Is.EqualTo(1.44f).Within(.0001f));
+        player.Equip(null, weapon);
+        Assert.That(player.DefenseStats.timingWindowScale, Is.EqualTo(1f));
+    }
+
     [TestCase(ParryMode.Unparryable, false, 40)]
     [TestCase(ParryMode.Block, false, 40)]
     [TestCase(ParryMode.Block, true, 50)]
@@ -502,15 +525,103 @@ public class EquippedUITests
             "The next turn must also leave the equipped dialogue in its slot");
     }
 
-    [UnityTest] public IEnumerator FirstTurnFinishesDialogueBeforeRaisingTheButtons()
+    [UnityTest] public IEnumerator OwnedTurnUIEntersFromTheLeftInScreenOrder()
     {
         var (player, _) = StartAttackTurn(0f);
+        Set(TurnManager.Instance, "turnDelay", .04f);
+        var canvas = Make("Canvas", typeof(RectTransform), typeof(Canvas));
+        var viewport = (RectTransform)canvas.transform;
+        var palette = Make("Palette", typeof(RectTransform), typeof(CanvasGroup));
+        palette.transform.SetParent(viewport, false);
+        var topRight = (RectTransform)UI<AttackUI>(palette.transform).transform;
+        var topLeft = (RectTransform)UI<DefendUI>(palette.transform).transform;
+        var chat = UI<TextBarUI>(palette.transform);
+        var bottom = (RectTransform)chat.transform;
+        var frame = (RectTransform)Make("Dialogue frame", typeof(RectTransform), typeof(CanvasGroup)).transform;
+        frame.SetParent(palette.transform, false);
+        Set(chat, "frameVisibility", frame.GetComponent<CanvasGroup>());
+        var unowned = (RectTransform)UI<ActUI>(palette.transform).transform;
+        unowned.gameObject.SetActive(false);
+        topRight.anchoredPosition = new Vector2(54f, 72f);
+        topLeft.anchoredPosition = new Vector2(-54f, 72f);
+        bottom.anchoredPosition = new Vector2(9f, -70f);
+        frame.anchoredPosition = new Vector2(5f, -72f);
+        unowned.anchoredPosition = new Vector2(-80f, 94f);
+
+        var presentation = Make("Turn presentation").AddComponent<PlayerTurnPresentation>();
+        var managerObject = Make("Player UI");
+        managerObject.SetActive(false);
+        var manager = managerObject.AddComponent<PlayerUIManager>();
+        var group = palette.GetComponent<CanvasGroup>();
+        Set(manager, "player", player);
+        Set(manager, "buttonGroup", group);
+        Set(manager, "turnPresentation", presentation);
+        Canvas.ForceUpdateCanvases();
+        managerObject.SetActive(true);
+        yield return null;
+        yield return null;
+
+        var entranceField = typeof(PlayerTurnPresentation).GetField("equipmentEntrance", Private);
+        Assert.That(entranceField, Is.Not.Null);
+        object entrance = entranceField.GetValue(presentation);
+        Assert.That(entrance, Is.Not.Null);
+        var tweenExtensions = entrance.GetType().Assembly.GetType("DG.Tweening.TweenExtensions");
+        var gotoTime = tweenExtensions.GetMethod("Goto", new[] { entrance.GetType().BaseType, typeof(float), typeof(bool) });
+        void Seek(float seconds, bool play = false) => gotoTime.Invoke(null, new[] { entrance, (object)seconds, play });
+
+        Seek(0f);
+        Assert.That(group.interactable, Is.False);
+        foreach (RectTransform rect in new[] { topRight, topLeft, bottom, frame })
+        {
+            var corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            foreach (Vector3 corner in corners)
+                Assert.That(viewport.InverseTransformPoint(corner).x, Is.LessThan(viewport.rect.xMin));
+        }
+        Vector2 rightStart = topRight.anchoredPosition;
+        Vector2 leftStart = topLeft.anchoredPosition;
+        Vector2 bottomStart = bottom.anchoredPosition;
+        Assert.That(unowned.anchoredPosition.x, Is.EqualTo(-80f));
+
+        Seek(.39f);
+        float progress = .39f / .75f;
+        float eased = Mathf.Sqrt(1f - (progress - 1f) * (progress - 1f));
+        Assert.That(topRight.anchoredPosition.x, Is.EqualTo(Mathf.Lerp(rightStart.x, 54f, eased)).Within(.05f));
+        Assert.That(topLeft.anchoredPosition, Is.EqualTo(leftStart));
+        Assert.That(bottom.anchoredPosition, Is.EqualTo(bottomStart));
+        Seek(.41f);
+        Assert.That(topLeft.anchoredPosition.x, Is.GreaterThan(leftStart.x));
+        Seek(.76f);
+        Assert.That(topRight.anchoredPosition.x, Is.EqualTo(54f).Within(.001f));
+        Assert.That(bottom.anchoredPosition, Is.EqualTo(bottomStart));
+        Seek(.81f);
+        Assert.That(bottom.anchoredPosition.x, Is.GreaterThan(bottomStart.x));
+        Assert.That(frame.anchoredPosition.x - bottom.anchoredPosition.x, Is.EqualTo(-4f).Within(.01f));
+
+        Seek(.81f, play: true);
+        yield return WaitFor(() => group.interactable);
+        Assert.That(Vector2.Distance(topRight.anchoredPosition, new Vector2(54f, 72f)), Is.LessThan(.001f));
+        Assert.That(Vector2.Distance(bottom.anchoredPosition, new Vector2(9f, -70f)), Is.LessThan(.001f));
+        TurnManager.Instance.EndTurn();
+        yield return WaitFor(() => entranceField.GetValue(presentation) != null);
+        Assert.That(group.interactable, Is.False);
+        manager.enabled = false;
+        Assert.That(Vector2.Distance(topRight.anchoredPosition, new Vector2(54f, 72f)), Is.LessThan(.001f));
+        Assert.That(Vector2.Distance(frame.anchoredPosition, new Vector2(5f, -72f)), Is.LessThan(.001f));
+    }
+
+    [UnityTest] public IEnumerator FirstTurnShowsTheButtonsBeforeTheEnemyPreview()
+    {
+        var (player, enemy) = StartAttackTurn(0f);
         var events = Make("EventSystem", typeof(EventSystem)).GetComponent<EventSystem>();
         var palette = Make("Palette", typeof(RectTransform), typeof(CanvasGroup));
+        palette.transform.SetParent(Make("Canvas", typeof(RectTransform), typeof(Canvas)).transform, false);
         var row = (RectTransform)Make("Turn buttons", typeof(RectTransform)).transform;
         row.SetParent(palette.transform, false);
         row.anchoredPosition = new Vector2(0f, -120f);
         var attack = UI<AttackUI>(row);
+        var attackRect = (RectTransform)attack.transform;
+        Vector2 attackPosition = attackRect.anchoredPosition;
         var act = UI<ActUI>(row);
         var setting = UI<SettingUI>(palette.transform);
         var area = (RectTransform)Make("Dialogue area", typeof(RectTransform)).transform;
@@ -561,22 +672,24 @@ public class EquippedUITests
         Set(manager, "turnPresentation", presentation);
         managerObject.SetActive(true);
 
-        yield return null;
+        yield return WaitFor(() => attackRect.anchoredPosition.x < attackPosition.x - 1f || !string.IsNullOrEmpty(label.text));
+        Assert.That(attackRect.anchoredPosition.x, Is.LessThan(attackPosition.x - 1f));
+        Assert.That(row.anchoredPosition.y, Is.EqualTo(95f).Within(.01f));
         Assert.That(group.interactable, Is.False, "The first turn cannot accept input during the opening.");
         Assert.That(label.text, Is.Empty);
         Assert.That(focusLabel.activeSelf, Is.False);
+        Assert.That(area.anchoredPosition.y, Is.EqualTo(-160f).Within(.01f));
+        yield return WaitFor(() => area.anchoredPosition.y > -159f);
+        Assert.That(Vector2.Distance(attackRect.anchoredPosition, attackPosition), Is.LessThan(.01f));
+        Assert.That(label.text, Is.Empty);
         yield return WaitFor(() => label.text == "Incoming attack");
         Assert.That(label.enabled, Is.True);
         Assert.That(area.anchoredPosition.y, Is.EqualTo(155f).Within(.01f));
-        Assert.That(row.anchoredPosition.y, Is.EqualTo(-120f));
         yield return WaitFor(() => label.maxVisibleCharacters > 0);
         Assert.That(label.maxVisibleCharacters, Is.LessThan(label.text.Length));
         yield return WaitFor(() => label.maxVisibleCharacters >= label.text.Length);
         Assert.That(group.interactable, Is.False);
 
-        yield return WaitFor(() => row.anchoredPosition.y > -120f);
-        Assert.That(area.anchoredPosition.y, Is.EqualTo(-160f).Within(.01f));
-        Assert.That(group.interactable, Is.False);
         yield return WaitFor(() => group.interactable);
         Assert.That(row.anchoredPosition.y, Is.EqualTo(95f).Within(.01f));
         Assert.That(attack.GetComponent<Button>().IsInteractable(), Is.True);
@@ -630,8 +743,12 @@ public class EquippedUITests
         var battle = TurnManager.Instance;
         Set(battle, "turnDelay", .1f);
         battle.EndTurn();
+        dialogue.SetEnemyIntent(enemy, "Next attack");
+        yield return WaitFor(() => player.CanAct && attackRect.anchoredPosition.x < attackPosition.x - 1f);
+        Assert.That(label.text, Is.Empty);
         yield return WaitFor(() => group.interactable && player.CanAct);
-        yield return WaitFor(() => Mathf.Abs(area.anchoredPosition.y + 160f) < .01f);
+        yield return WaitFor(() => label.text == "Next attack");
+        Assert.That(area.anchoredPosition.y, Is.EqualTo(-160f).Within(.01f));
         Assert.That(dialogue.GetComponent<Button>().IsInteractable(), Is.True);
         Assert.That(row.anchoredPosition.y, Is.EqualTo(95f).Within(.01f));
 
@@ -706,8 +823,8 @@ public class EquippedUITests
                 yield return WaitFor(() => label.maxVisibleCharacters > 0 && label.text == "Incoming attack");
             else
             {
-                yield return null;
-                Assert.That(label.text, Is.Empty);
+                yield return WaitFor(() => row.anchoredPosition.y >= 94f);
+                Assert.That(label.text, Is.Null.Or.Empty);
             }
 
             Assert.That(group.interactable, Is.False);
@@ -719,7 +836,7 @@ public class EquippedUITests
             Assert.That(label.text, Is.EqualTo("Incoming attack"));
             Assert.That(label.maxVisibleCharacters, Is.GreaterThanOrEqualTo(label.text.Length));
             Assert.That(area.anchoredPosition.y, Is.EqualTo(155f).Within(.01f));
-            Assert.That(row.anchoredPosition.y, Is.EqualTo(-120f).Within(.01f));
+            Assert.That(row.anchoredPosition.y, Is.EqualTo(95f).Within(.01f));
 
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());
             yield return new WaitForSecondsRealtime(1.7f);
@@ -730,12 +847,11 @@ public class EquippedUITests
             yield return WaitFor(() => area.anchoredPosition.y < 154f);
             Assert.That(Time.realtimeSinceStartup - skipTime, Is.LessThan(.75f));
             Assert.That(area.anchoredPosition.y, Is.GreaterThan(-160f));
-            Assert.That(row.anchoredPosition.y, Is.EqualTo(-120f).Within(.01f));
+            Assert.That(row.anchoredPosition.y, Is.EqualTo(95f).Within(.01f));
             Assert.That(group.interactable, Is.False);
 
-            yield return WaitFor(() => row.anchoredPosition.y > -119f);
-            Assert.That(area.anchoredPosition.y, Is.EqualTo(-160f).Within(.01f));
             yield return WaitFor(() => group.interactable);
+            Assert.That(area.anchoredPosition.y, Is.EqualTo(-160f).Within(.01f));
             Assert.That(row.anchoredPosition.y, Is.EqualTo(95f).Within(.01f));
             Assert.That(label.maxVisibleCharacters, Is.GreaterThanOrEqualTo(label.text.Length));
             Assert.That(events.currentSelectedGameObject, Is.EqualTo(attack.gameObject));
@@ -975,7 +1091,12 @@ public class EquippedUITests
         var defend = UI<DefendUI>(palette.transform);
         defend.UISo.damage = 5;
         weapon.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+        var bodyGraphic = body.GetComponent<Image>();
+        var bodyColor = new Color(.9f, .6f, .4f, .75f);
+        var healthColor = new Color(.6f, .9f, .4f, .8f);
+        bodyGraphic.color = bodyColor;
         var healthFrame = Make("Health bar frame", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        healthFrame.color = healthColor;
         healthFrame.rectTransform.SetParent(weapon.transform, false);
         healthFrame.rectTransform.pivot = new Vector2(.2f, .65f);
         healthFrame.rectTransform.sizeDelta = new Vector2(200f, 40f);
@@ -1004,10 +1125,16 @@ public class EquippedUITests
         Assert.That(player.CanAct, Is.False);
         Assert.That(body.IsOnCooldown || weapon.IsOnCooldown, Is.False);
         Assert.That(body.transform.Find("Equipment Cooldown"), Is.Null);
+        Assert.That(bodyGraphic.color, Is.EqualTo(bodyColor));
+        Assert.That(healthFrame.color, Is.EqualTo(healthColor));
 
         yield return WaitFor(() => player.CanAct && group.interactable);
         Assert.That(body.IsOnCooldown && weapon.IsOnCooldown, Is.True);
         Assert.That(defend.IsOnCooldown, Is.False);
+        Assert.That(bodyGraphic.color.r, Is.LessThan(bodyColor.r));
+        Assert.That(healthFrame.color.g, Is.LessThan(healthColor.g));
+        Assert.That(bodyGraphic.color.a, Is.EqualTo(bodyColor.a));
+        Assert.That(healthFrame.color.a, Is.EqualTo(healthColor.a));
         var overlay = Array.Find(body.GetComponentsInChildren<Image>(),
             image => image.sprite != null && image.sprite.name == "CooldownPadlockBody_DLJ");
         Assert.That(overlay, Is.Not.Null);
@@ -1018,6 +1145,7 @@ public class EquippedUITests
             image => image.sprite != null && image.sprite.name == "CooldownPadlockBody_DLJ");
         Assert.That(healthShackle, Is.Not.Null);
         Assert.That(healthLockBody, Is.Not.Null);
+        Assert.That(healthLockBody.color, Is.EqualTo(Color.white));
         Vector3 frameCenter = healthFrame.rectTransform.TransformPoint(healthFrame.rectTransform.rect.center);
         Assert.That(Vector3.Distance(healthLockBody.transform.parent.position, frameCenter), Is.LessThan(.01f));
         Assert.That(healthLockBody.rectTransform.rect.width, Is.GreaterThan(overlay.rectTransform.rect.width * 1.4f));
@@ -1060,12 +1188,34 @@ public class EquippedUITests
         Assert.That(pulse.gameObject.activeSelf, Is.False);
         TurnManager.Instance.EndTurn();
         yield return WaitFor(() => !player.CanAct && !overlay.gameObject.activeInHierarchy);
+        Assert.That(bodyGraphic.color, Is.EqualTo(bodyColor));
+        Assert.That(healthFrame.color, Is.EqualTo(healthColor));
 
         yield return WaitFor(() => player.CanAct && group.interactable);
         Assert.That(body.CanEquip && weapon.CanEquip, Is.True);
         Assert.That(overlay.gameObject.activeInHierarchy, Is.False);
         Assert.That(body.GetComponent<Button>().IsInteractable(), Is.True);
         Assert.That(defend.IsOnCooldown, Is.True);
+        Assert.That(bodyGraphic.color, Is.EqualTo(bodyColor));
+        Assert.That(healthFrame.color, Is.EqualTo(healthColor));
+    }
+
+    [Test] public void TextBarCooldownAlsoDimsItsSeparateFrame()
+    {
+        var palette = Make("Palette");
+        var dialogue = UI<TextBarUI>(palette.transform);
+        var frame = Make("Dialogue Frame", typeof(RectTransform), typeof(Image), typeof(CanvasGroup)).GetComponent<Image>();
+        frame.transform.SetParent(palette.transform);
+        Set(dialogue, "frameVisibility", frame.GetComponent<CanvasGroup>());
+        typeof(PlayableUI).GetMethod("QueueCooldown", Private).Invoke(dialogue, new object[] { 2, 1 });
+        var refresh = typeof(PlayableUI).GetMethod("RefreshCooldown", Private);
+
+        refresh.Invoke(dialogue, new object[] { 2, true, true });
+        Assert.That(frame.color.r, Is.LessThan(1f));
+        Assert.That(frame.color.a, Is.EqualTo(1f));
+
+        refresh.Invoke(dialogue, new object[] { 3, true, true });
+        Assert.That(frame.color, Is.EqualTo(Color.white));
     }
 
     [UnityTest] public IEnumerator DialogueActionLocksEquipmentWhenAChoiceConsumesTheTurn()

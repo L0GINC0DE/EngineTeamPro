@@ -21,6 +21,8 @@ public class TextBarUI : DisplayActionUI
     private Image icon;
 
     internal float AttackPreviewSeconds => attackPreviewSeconds;
+    internal RectTransform EntranceFrame => frameVisibility != null && frameVisibility.transform.parent == transform.parent
+        ? frameVisibility.transform as RectTransform : null;
 
     internal string Text
     {

@@ -18,3 +18,4 @@ MonoBehaviour:
   rewards:
   - {fileID: 11400000, guid: befc422694a17d34aab642530bd0f1f6, type: 2}
   travelScene: TestRunningScene
+  tutorial: {fileID: 11400000, guid: 099deeb8d6534a72bdbb200e7e27a0cf, type: 2}

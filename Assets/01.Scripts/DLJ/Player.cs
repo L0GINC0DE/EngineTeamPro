@@ -8,6 +8,7 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     private const float ParryRingScale = 0.7f;
+    private const float ParryWindowMultiplierPerUtility = 1.2f;
 
     public BattleUnit BattleUnit { get; private set; }
     public PlayerAttack AttackCompo { get; private set; }
@@ -17,6 +18,7 @@ public class Player : MonoBehaviour
     private TurnManager turnManager;
     private HealthModule health;
     private BossHitShake_DLJ hitShake;
+    private float baseParryWindowScale;
     private bool IsDamagingParry => TryGetComponent(out KTH_ParryModule parry) && parry.IsResolvingDamagingParry;
     internal bool IsOwnTurn => turnManager != null && turnManager.IsPlayerTurn && turnManager.CurrentUnit == BattleUnit;
     public bool CanAct => isActiveAndEnabled && BattleUnit != null && BattleUnit.IsAlive
@@ -29,6 +31,7 @@ public class Player : MonoBehaviour
         AttackCompo = GetComponentInChildren<PlayerAttack>(true);
         DefenseStats = GetComponent<KTH_DefenseStats>();
         if (DefenseStats == null) DefenseStats = gameObject.AddComponent<KTH_DefenseStats>();
+        baseParryWindowScale = DefenseStats.timingWindowScale;
         turnManager = TurnManager.Instance;
         health = GetComponent<HealthModule>();
         if (!TryGetComponent(out hitShake)) hitShake = gameObject.AddComponent<BossHitShake_DLJ>();
@@ -75,5 +78,7 @@ public class Player : MonoBehaviour
         WeaponUI = weapon;
         DefenseStats.bodyDefense = body != null ? body.Defend : 0;
         DefenseStats.weaponDefense = weapon != null ? weapon.Defend : 0;
+        int utility = body != null ? body.Utility : 0;
+        DefenseStats.timingWindowScale = baseParryWindowScale * Mathf.Pow(ParryWindowMultiplierPerUtility, utility);
     }
 }

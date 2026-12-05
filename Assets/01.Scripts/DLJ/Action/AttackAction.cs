@@ -88,6 +88,7 @@ public class AttackAction : IPlayerAction
             }
 
             ring.Draw(0f);
+            if (owner.TryGetComponent(out BattleTutorialView_DLJ tutorial)) tutorial.ShowAttack();
             if (usesWeapon)
                 weapon.PlayAttack(type, target.transform, ResolveImpact, MinimumWindup, windup => expectedWindup = windup);
 

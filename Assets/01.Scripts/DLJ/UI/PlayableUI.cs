@@ -1,12 +1,16 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public abstract class PlayableUI : MonoBehaviour
 {
+    private const float CooldownBrightness = .55f;
+
     public PlayableUISO UISo;
     public int Attack => UISo != null ? UISo.damage : 0;
     public int Defend => UISo != null ? UISo.defend : 0;
+    public int Utility => UISo != null ? UISo.utility : 0;
     public bool IsOnCooldown { get; private set; }
     public bool IsDestroyed { get; private set; }
     public int DestructionStacks { get; private set; }
@@ -17,6 +21,7 @@ public abstract class PlayableUI : MonoBehaviour
     private static Sprite[] crackSprites;
     private Image crackOverlay;
     private CooldownLockView_DLJ cooldownOverlay;
+    private readonly Dictionary<Graphic, Color> colorsBeforeCooldown = new();
     private int cooldownStartsOnTurn;
     private int cooldownUntilTurn;
     private bool showingCooldown;
@@ -57,6 +62,34 @@ public abstract class PlayableUI : MonoBehaviour
             cooldownOverlay.SetVisible(show, animate: !hasShownCooldown);
             hasShownCooldown |= show;
         }
+
+        if (show)
+        {
+            DarkenCooldownGraphics(transform);
+            Transform frame = DestructionCrackSurface;
+            if (frame != null && !frame.IsChildOf(transform)) DarkenCooldownGraphics(frame);
+        }
+        else RestoreCooldownColors();
+    }
+
+    private void DarkenCooldownGraphics(Transform root)
+    {
+        foreach (Graphic graphic in root.GetComponentsInChildren<Graphic>(true))
+        {
+            if (cooldownOverlay != null && graphic.transform.IsChildOf(cooldownOverlay.transform)) continue;
+
+            Color original = graphic.color;
+            if (colorsBeforeCooldown.TryAdd(graphic, original))
+                graphic.color = new Color(original.r * CooldownBrightness, original.g * CooldownBrightness,
+                    original.b * CooldownBrightness, original.a);
+        }
+    }
+
+    private void RestoreCooldownColors()
+    {
+        foreach (var entry in colorsBeforeCooldown)
+            if (entry.Key != null) entry.Key.color = entry.Value;
+        colorsBeforeCooldown.Clear();
     }
 
     internal void SetFocusOutline(Color? color, Material material = null)
@@ -157,6 +190,7 @@ public abstract class PlayableUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        RestoreCooldownColors();
         if (crackOverlay != null && !crackOverlay.transform.IsChildOf(transform))
             Destroy(crackOverlay.gameObject);
     }

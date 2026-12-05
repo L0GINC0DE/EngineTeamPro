@@ -53,9 +53,8 @@ public class PlayerUIManager : MonoBehaviour
     private PlayerSelectionArrow_DLJ focusArrow;
     private PlayerSelectionArrow_DLJ selectionArrow;
 
-    // 현재 턴을 가진 플레이어만 UI를 선택할 수 있음
     private bool CanSelect => isActiveAndEnabled && player != null && player.CanAct
-        && (turnPresentation == null || !turnPresentation.IsOpening);
+        && (turnPresentation == null || (!turnPresentation.IsOpening && !turnPresentation.IsEquipmentEntering));
     private bool IsActionMenuOpen => actionMenu != null && actionMenu.IsOpen;
     private bool CanUseTurnButtons => !IsActionMenuOpen
         && (turnPresentation == null || !turnPresentation.BlocksTurnButtons);
@@ -87,6 +86,7 @@ public class PlayerUIManager : MonoBehaviour
 
     private void OnDisable()
     {
+        if (turnPresentation != null) turnPresentation.StopEquipmentEntrance();
         ResetSelection();
         SetInputEnabled(false);
     }
@@ -99,6 +99,9 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Update()
     {
+        if (player != null && player.CanAct && CanUseTurnButtons && turns != null && turnPresentation != null)
+            turnPresentation.BeginEquipmentEntrance(turns.PlayerTurnNumber, buttonGroup, playableUI);
+
         bool canSelect = CanSelect;
         if (canSelect && !inputEnabled)
         {

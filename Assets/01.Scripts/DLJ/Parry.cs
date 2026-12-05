@@ -12,6 +12,7 @@ public class Parry : MonoBehaviour
     // 시네머신 임펄스에 연결해서 사용
     public UnityEvent OnParryEvent = new();
     public event Action OnPressed;
+    internal event Action OnPrepared;
 
     [SerializeField] private KeyCode parryKey = KeyCode.J;
     [SerializeField, Min(0)] private float whiffLockout = 0.3f;
@@ -106,8 +107,10 @@ public class Parry : MonoBehaviour
     // 예고 시점에 등록하면 기본 입력 보관 시간보다 긴 판정 창도 사용할 수 있음
     public void Prepare(ParryProfile profile)
     {
-        if (profile.CanParry)
-            bufferWindow = Mathf.Max(bufferWindow, profile.Window);
+        if (!profile.CanParry) return;
+
+        bufferWindow = Mathf.Max(bufferWindow, profile.Window);
+        OnPrepared?.Invoke();
     }
 
     public void JudgeContact(ParryProfile profile, bool allowLate, Action<bool> judge)

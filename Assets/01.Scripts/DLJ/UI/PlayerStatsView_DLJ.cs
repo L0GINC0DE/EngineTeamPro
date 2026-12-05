@@ -37,7 +37,7 @@ public sealed class PlayerStatsView_DLJ : MonoBehaviour
     {
         int attack = weapon != null ? weapon.Attack : 0;
         int defense = (body != null ? body.Defend : 0) + (weapon != null ? weapon.Defend : 0);
-        int utility = body != null && body.UISo != null ? body.UISo.utility : 0;
+        int utility = body != null ? body.Utility : 0;
         var stats = (attack, defense, utility);
         if (displayedStats == stats) return;
 

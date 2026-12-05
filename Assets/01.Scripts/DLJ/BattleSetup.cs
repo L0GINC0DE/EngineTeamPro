@@ -6,15 +6,16 @@ public class BattleSetup : MonoBehaviour
 {
     private TurnManager TurnManager => TurnManager.Instance;
     [SerializeField] private BattleUnit enemy;
+    [SerializeField] private BattleTutorialView_DLJ tutorialView;
 
     private void Start()
     {
         if (TurnManager == null) return;
 
         var flow = FindFirstObjectByType<StageFlow>();
-        if (flow != null)
+        StageSO stage = flow != null ? flow.CurrentStage : null;
+        if (stage != null)
         {
-            StageSO stage = flow.CurrentStage;
             if (stage.bossPrefab != null)
             {
                 var spawn = enemy.transform;
@@ -37,6 +38,7 @@ public class BattleSetup : MonoBehaviour
             if ((managedBoss != null || enemy.type == UnitType.Boss) && !enemy.TryGetComponent<BossHitShake_DLJ>(out _))
                 enemy.gameObject.AddComponent<BossHitShake_DLJ>();
         }
+        if (tutorialView != null) tutorialView.SetTutorial(stage?.Tutorial);
         TurnManager.AddTurn(enemy);
         TurnManager.StartTurn();
     }
