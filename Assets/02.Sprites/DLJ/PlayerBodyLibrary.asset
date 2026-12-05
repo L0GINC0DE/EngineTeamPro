@@ -60,6 +60,6 @@ MonoBehaviour:
       m_Sprite: {fileID: 7271067372416615815, guid: f0954df162cc0ae408128d7e86e9bc18, type: 3}
     - m_Name: TextBar
       m_Hash: 247661486
-      m_Sprite: {fileID: -6574583715001338915, guid: 76e354e94020cd24ebeed69a5929a616, type: 3}
+      m_Sprite: {fileID: -628062436636877467, guid: f05711f270e2f7949b830088a283be19, type: 3}
   m_ModificationHash: 0
   m_Version: 1

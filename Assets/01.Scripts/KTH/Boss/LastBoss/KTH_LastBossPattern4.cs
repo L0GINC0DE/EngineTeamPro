@@ -30,6 +30,11 @@ public class KTH_LastBossPattern4 : KTH_BossAction
     [SerializeField] private string stanceBool = "IsCounter";
     [SerializeField] private string counterTrigger = "IsCounterAttack";
 
+    [Header("파티클")]
+    [SerializeField] private GameObject stanceParticle;
+    [SerializeField] private Transform particlePoint;
+
+    private GameObject stanceFx;
     private KTH_Boss boss;
     private Animator animator;
     private bool inStance;
@@ -61,6 +66,8 @@ public class KTH_LastBossPattern4 : KTH_BossAction
         inStance = true;
         SetStance(true);
 
+        StartStanceFx();
+
         stanceTimer?.Kill();
         if (p4d.stanceDuration > 0f)
             stanceTimer = DOVirtual.DelayedCall(p4d.stanceDuration, EndStance).SetLink(gameObject);
@@ -71,6 +78,22 @@ public class KTH_LastBossPattern4 : KTH_BossAction
         inStance = false;
         stanceTimer?.Kill();
         SetStance(false);
+        StopStanceFx();
+    }
+
+    private void StartStanceFx()
+    {
+        StopStanceFx();
+        if (stanceParticle == null || boss == null) return;
+
+        Transform at = particlePoint != null ? particlePoint : boss.transform;
+        stanceFx = Instantiate(stanceParticle, at.position, Quaternion.identity, at);
+    }
+
+    private void StopStanceFx()
+    {
+        if (stanceFx != null) Destroy(stanceFx);
+        stanceFx = null;
     }
 
     private void OnBossHealthChanged(int prev, int next)

@@ -20,8 +20,14 @@ public class KTH_LastBossPattern1 : KTH_BossAction
     [SerializeField]private KTH_AttackBundle bundle = new();
     [SerializeField]private KTH_UiThrowStyle style = new();
 
+    [SerializeField]private string throwTrigger = "IsThrow";
+
     public override void Execute(KTH_Boss kthBoss)
     {
+        Animator animator = kthBoss.GetComponentInChildren<Animator>();
+        if (animator != null && !string.IsNullOrEmpty(throwTrigger))
+            animator.SetTrigger(throwTrigger);
+
         KTH_Throw.Windup(kthBoss, bundle, style.windup, () => Spawn(kthBoss));
     }
 
