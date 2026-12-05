@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "ParrySuccessOrb_DLJ",
+  "width": 16,
+  "height": 16,
+  "palette": {
+    "o": "#75410E",
+    "g": "#D8860F",
+    "y": "#FFC62F",
+    "l": "#FFE76A",
+    "w": "#FFF7B9"
+  },
+  "frames": [
+    {
+      "name": "Orb",
+      "ops": [
+        {
+          "op": "grid",
+          "rows": [
+            "................",
+            "......oooo......",
+            "....oolllloo....",
+            "...ollllllygo...",
+            "..olwwwlllyygo..",
+            "..olwwwlllyygo..",
+            ".olwwlllllyyygo.",
+            ".olllllllyyyygo.",
+            ".ollyyyyyyyyygo.",
+            ".oyyyyyyyyyyggo.",
+            "..oyyyyyyygggo..",
+            "..ogyyyyyggggo..",
+            "...oggggggggo...",
+            "....ooggggoo....",
+            "......oooo......",
+            "................"
+          ]
+        }
+      ]
+    }
+  ],
+  "animations": {}
+}

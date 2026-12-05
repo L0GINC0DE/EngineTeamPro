@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayableUISO
   uiType: 3
   displayName: "휴식"
+  selectionArrowColor: {r: 0.4941176, g: 0.8862745, b: 0.2862745, a: 1}
   originalFunction: "최대 체력의 50% 회복. 초과 회복 제거. UI 파괴 스택 +1. 파괴 임계치는 잠정안이라 적용하지 않음."
   platformData: {fileID: 11400000, guid: 80f90e00d6754036bfe2fa38a1cf3892, type: 2}
   damage: 2

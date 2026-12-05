@@ -1,19 +1,13 @@
 using _01.Scripts.TAE;
-using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class TextBarUI : DisplayActionUI
 {
-    private enum Message
-    {
-        Attack,
-        Stats
-    }
-
     [SerializeField] private GameObject content;
     [SerializeField] private TMP_Text dialogueText;
+    [SerializeField] private GameObject focusLabel;
     [SerializeField] private CanvasGroup frameVisibility;
     [SerializeField] private GameObject equippedFrame;
     [SerializeField] private TMP_Text equippedText;
@@ -21,19 +15,12 @@ public class TextBarUI : DisplayActionUI
     [Header("적의 다음 공격")]
     [SerializeField, TextArea] private string nextAttack;
     [SerializeField, Min(0.1f)] private float attackPreviewSeconds = 2f;
-    [SerializeField, Min(0.1f)] private float attackReminderSeconds = 3f;
-
-    [Header("포커스된 버튼의 SO 스탯")]
-    [SerializeField, TextArea] private string focusStats;
 
     private (BattleUnit enemy, string name, string template)? lastAttack;
-    private PlayableUI lastButton;
-    private (string format, string name, int attack, int defend, int utility) lastStats;
     private (BattleUnit enemy, string text) attackOverride;
-    private Message message;
-    private Tween messageTimer;
-    private bool messageTimeElapsed;
     private Image icon;
+
+    internal float AttackPreviewSeconds => attackPreviewSeconds;
 
     internal string Text
     {
@@ -47,6 +34,21 @@ public class TextBarUI : DisplayActionUI
 
     protected override void Display() => Show();
 
+    internal void SetOpeningTextProgress(float progress)
+    {
+        if (dialogueText == null) return;
+
+        dialogueText.maxVisibleCharacters = progress >= 1f
+            ? int.MaxValue
+            : Mathf.FloorToInt((dialogueText.text?.Length ?? 0) * progress);
+    }
+
+    internal void SetFocusPreview(bool focused)
+    {
+        if (focusLabel != null) focusLabel.SetActive(focused);
+        if (dialogueText != null) dialogueText.enabled = !focused;
+    }
+
     protected override Transform DestructionCrackSurface
     {
         get
@@ -59,10 +61,11 @@ public class TextBarUI : DisplayActionUI
     private void Awake()
     {
         icon = GetComponent<Image>();
+        SetFocusPreview(false);
         UpdateFrameVisibility();
     }
 
-    public void Refresh(BattleUnit nextEnemy, PlayableUI focused)
+    public void Refresh(BattleUnit nextEnemy)
     {
         if (IsDestroyed || dialogueText == null) return;
 
@@ -70,52 +73,11 @@ public class TextBarUI : DisplayActionUI
         var attack = (enemy: nextEnemy, name: nextEnemy != null ? nextEnemy.name : string.Empty,
             template: AttackText(nextEnemy));
 
-        (string format, string name, int attack, int defend, int utility) buttonStats = default;
-        if (focused != null && focused.UISo != null)
-        {
-            var ui = focused.UISo;
-            string uiName = string.IsNullOrWhiteSpace(ui.displayName) ? ui.uiType.ToString() : ui.displayName;
-            buttonStats = (focusStats, uiName, focused.Attack, focused.Defend, focused.Utility);
-        }
-
-        bool attackChanged = lastAttack != attack;
-        bool focusChanged = lastButton != focused;
-        bool statsChanged = lastStats != buttonStats;
+        if (lastAttack == attack) return;
         lastAttack = attack;
-        lastButton = focused;
-        lastStats = buttonStats;
-
-        bool hasAttack = !string.IsNullOrWhiteSpace(attack.template);
-        float? seconds = attackReminderSeconds;
-
-        if (attackChanged && hasAttack)
-        {
-            message = Message.Attack;
-            seconds = attackPreviewSeconds;
-        }
-        else if (attackChanged || focusChanged || (message == Message.Stats && statsChanged) ||
-                 (message == Message.Attack && messageTimeElapsed))
-        {
-            bool showAttack = hasAttack && string.IsNullOrWhiteSpace(buttonStats.format);
-            message = showAttack ? Message.Attack : Message.Stats;
-            if (showAttack || !hasAttack) seconds = null;
-        }
-        else if (message != Message.Attack && hasAttack && messageTimeElapsed)
-        {
-            message = Message.Attack;
-            seconds = null;
-        }
-        else return;
-
-        SetMessageTimer(seconds);
-        Text = message switch
-        {
-            Message.Attack => attack.template.Replace("{enemy}", attack.name),
-            _ => (buttonStats.format ?? string.Empty).Replace("{attack}", buttonStats.attack.ToString())
-                .Replace("{defend}", buttonStats.defend.ToString())
-                .Replace("{utility}", buttonStats.utility.ToString())
-                .Replace("{ui}", buttonStats.name)
-        };
+        Text = string.IsNullOrWhiteSpace(attack.template)
+            ? string.Empty
+            : attack.template.Replace("{enemy}", attack.name);
     }
 
     private string AttackText(BattleUnit enemy)
@@ -125,40 +87,11 @@ public class TextBarUI : DisplayActionUI
         return nextAttack;
     }
 
-    public void EndTurn()
-    {
-        lastAttack = null;
-        SetMessageTimer(null);
-    }
+    public void EndTurn() => lastAttack = null;
 
     public void SetEnemyIntent(BattleUnit enemy, string text) => attackOverride = (enemy, text);
 
     private void OnTransformParentChanged() => UpdateFrameVisibility();
-
-    internal void ResumeMessages()
-    {
-        if (message != Message.Attack)
-            SetMessageTimer(attackReminderSeconds);
-    }
-
-    private void SetMessageTimer(float? seconds)
-    {
-        messageTimer?.Kill();
-        messageTimer = null;
-        messageTimeElapsed = false;
-        if (seconds is float duration)
-        {
-            messageTimer = DOTween.Sequence()
-                .SetUpdate(true)
-                .SetLink(gameObject)
-                .AppendInterval(duration)
-                .AppendCallback(() =>
-                {
-                    messageTimer = null;
-                    messageTimeElapsed = true;
-                });
-        }
-    }
 
     private void UpdateFrameVisibility()
     {

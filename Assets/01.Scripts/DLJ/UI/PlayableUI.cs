@@ -13,9 +13,68 @@ public abstract class PlayableUI : MonoBehaviour
     public int DestructionStacks { get; private set; }
     public bool CanEquip => !IsDestroyed && !IsOnCooldown;
 
+    [SerializeField] private Graphic additionalFocusGraphic;
+
     private static Sprite[] crackSprites;
     private Image crackOverlay;
+    private PlayerUIFocusOutline_DLJ focusOutline;
+    private PlayerUIFocusOutline_DLJ additionalFocusOutline;
+    private CanvasGroup selectionGroup;
+    private float? originalSelectionAlpha;
+    private Navigation? originalNavigation;
     protected virtual Transform DestructionCrackSurface => transform;
+
+    internal void SetFocusOutline(Color? color, Material material = null)
+    {
+        var graphic = GetComponent<Selectable>()?.targetGraphic ?? GetComponent<Graphic>();
+        UpdateFocusOutline(ref focusOutline, graphic, color, material);
+        UpdateFocusOutline(ref additionalFocusOutline, additionalFocusGraphic, color, material);
+    }
+
+    private static void UpdateFocusOutline(ref PlayerUIFocusOutline_DLJ outline, Graphic graphic, Color? color, Material material)
+    {
+        if (!color.HasValue)
+        {
+            if (outline != null) outline.enabled = false;
+            return;
+        }
+
+        if (outline == null)
+        {
+            if (graphic == null) return;
+            outline = graphic.gameObject.AddComponent<PlayerUIFocusOutline_DLJ>();
+            outline.effectDistance = new Vector2(3f, 3f);
+        }
+
+        outline.Show(color.Value, material);
+    }
+
+    internal void SetNavigationLocked(bool locked)
+    {
+        if (!TryGetComponent(out Selectable selectable)) return;
+        if (locked)
+        {
+            originalNavigation ??= selectable.navigation;
+            selectable.navigation = new Navigation { mode = Navigation.Mode.None };
+        }
+        else if (originalNavigation.HasValue)
+        {
+            selectable.navigation = originalNavigation.Value;
+            originalNavigation = null;
+        }
+    }
+
+    internal void SetSelectionOpacity(float opacity)
+    {
+        if (opacity >= 1f && !originalSelectionAlpha.HasValue) return;
+
+        if (selectionGroup == null && !TryGetComponent(out selectionGroup))
+            selectionGroup = gameObject.AddComponent<CanvasGroup>();
+
+        originalSelectionAlpha ??= selectionGroup.alpha;
+        selectionGroup.alpha = originalSelectionAlpha.Value * opacity;
+        if (opacity >= 1f) originalSelectionAlpha = null;
+    }
 
     internal void SetDestructionStacks(int count)
     {

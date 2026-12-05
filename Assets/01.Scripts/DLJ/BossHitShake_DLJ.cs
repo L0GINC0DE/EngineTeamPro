@@ -12,6 +12,7 @@ public sealed class BossHitShake_DLJ : MonoBehaviour
     private Transform visual;
     private bool shaking;
     private double hitTime;
+    private float hitMultiplier;
     private float restX;
     private float appliedX;
 
@@ -24,20 +25,28 @@ public sealed class BossHitShake_DLJ : MonoBehaviour
 
     private void OnEnable() => health.OnHitEvent.AddListener(Shake);
 
-    private void Shake()
+    private void Shake() => Shake(1f);
+
+    internal void StrengthenHit(float multiplier)
+    {
+        if (isActiveAndEnabled) Shake(multiplier);
+    }
+
+    private void Shake(float multiplier)
     {
         if (visual == null) return;
         if (!shaking) restX = appliedX = visual.localPosition.x;
         shaking = true;
         hitTime = Time.unscaledTimeAsDouble;
-        ApplyOffset(Strength);
+        hitMultiplier = multiplier;
+        ApplyOffset(Strength * hitMultiplier);
     }
 
     private void LateUpdate()
     {
         if (!shaking || visual == null) return;
-        float progress = Mathf.Clamp01((float)((Time.unscaledTimeAsDouble - hitTime) / Duration));
-        ApplyOffset(Strength * Mathf.Cos(progress * 4f * Mathf.PI) * (1f - progress));
+        float progress = Mathf.Clamp01((float)((Time.unscaledTimeAsDouble - hitTime) / (Duration * hitMultiplier)));
+        ApplyOffset(Strength * hitMultiplier * Mathf.Cos(progress * 4f * Mathf.PI) * (1f - progress));
         shaking = progress < 1f;
     }
 

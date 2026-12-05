@@ -23,7 +23,8 @@ public class HealthBarUI : DisplayActionUI
 
     private void OnEnable()
     {
-        healthSlider = GetComponentInChildren<Slider>(true);
+        healthSlider = content != null ? content.GetComponentInChildren<Slider>(true) : null;
+        if (healthSlider == null) healthSlider = GetComponentInChildren<Slider>(true);
         if (health != null) health.OnHealthChanged += OnHealthChanged;
         Refresh();
     }

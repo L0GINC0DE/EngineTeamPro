@@ -47,25 +47,30 @@ namespace _01.Scripts.TAE.Managers
 
         public bool PlayerAttack(BattleUnit target) => PlayerAttack(target, null);
 
-        public bool PlayerAttack(BattleUnit target, Func<BattleUnit, Func<bool>, IEnumerator> playAnimation)
+        public bool PlayerAttack(BattleUnit target, Func<BattleUnit, Func<bool>, IEnumerator> playAnimation,
+            Func<BattleUnit, bool> executeAttack = null, Action<BattleUnit, ParticleSystem> onDamage = null)
         {
             if (!isActiveAndEnabled || !CanPlayerAct) return false;
             if (target != enemy || !IsAlive(target)) return false;
-            if (!IsAlive(player) || player == target || player.AttackCompo == null || !player.AttackCompo.CanAttack)
-                return false;
+            if (!IsAlive(player) || player == target) return false;
+            var attacker = player.AttackCompo;
+            if (executeAttack == null && (attacker == null || !attacker.CanAttack)) return false;
 
             isProcessing = true;
             state = BattleState.Processing;
-            var attack = new AttackCommand(player, target);
             bool ApplyHit()
             {
-                if (!IsAlive(target)) return false;
+                if (!IsAlive(player) || !IsAlive(target)) return false;
                 var health = target.HealthCompo;
                 int previousHealth = health.CurrentHealth;
                 Vector3 hitPosition = target.transform.position;
-                if (!attack.Execute()) return false;
-                if (enemyHitParticles != null && health.CurrentHealth < previousHealth)
-                    Instantiate(enemyHitParticles, hitPosition, Quaternion.identity);
+                bool applied = executeAttack?.Invoke(target) ?? new AttackCommand(player, target).Execute();
+                if (!applied) return false;
+                if (health.CurrentHealth < previousHealth)
+                {
+                    var particles = SpawnHitParticles(hitPosition);
+                    onDamage?.Invoke(target, particles);
+                }
                 Debug.Log($"플레이어가 적 [{target.name}]을 공격", target);
                 return true;
             }
@@ -76,6 +81,8 @@ namespace _01.Scripts.TAE.Managers
             return true;
         }
 
+        internal ParticleSystem SpawnHitParticles(Vector3 position) => enemyHitParticles != null
+            ? Instantiate(enemyHitParticles, position, Quaternion.identity) : null;
 
         public void EndTurn()
         {

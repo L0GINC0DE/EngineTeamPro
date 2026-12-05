@@ -1,0 +1,371 @@
+{
+  "frames": {
+    "FaceRight": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 30,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 76
+      }
+    },
+    "Windup": {
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 40,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 76
+      }
+    },
+    "SideRight": {
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 20,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 76
+      }
+    },
+    "BackRight": {
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 20,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 76
+      }
+    },
+    "Back": {
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 30,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 76
+      }
+    },
+    "BackLeft": {
+      "frame": {
+        "x": 0,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 20,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 76
+      }
+    },
+    "SideLeft": {
+      "frame": {
+        "x": 64,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 20,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 76
+      }
+    },
+    "FrontLeft": {
+      "frame": {
+        "x": 128,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 20,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 76
+      }
+    },
+    "Front": {
+      "frame": {
+        "x": 192,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 20,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 76
+      }
+    },
+    "Settle": {
+      "frame": {
+        "x": 256,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 50,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.987013
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 76
+      }
+    }
+  },
+  "animations": {
+    "QuickSpin": {
+      "frames": [
+        "FaceRight",
+        "Windup",
+        "SideRight",
+        "BackRight",
+        "Back",
+        "BackLeft",
+        "SideLeft",
+        "FrontLeft",
+        "Front",
+        "Settle"
+      ],
+      "loop": false,
+      "duration": 270
+    }
+  },
+  "meta": {
+    "app": "Pixelbolt",
+    "version": "1",
+    "image": "PlayerQuickSpin_DLJ.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 320,
+      "h": 154
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "QuickSpin",
+        "from": 0,
+        "to": 9,
+        "direction": "forward"
+      }
+    ]
+  }
+}

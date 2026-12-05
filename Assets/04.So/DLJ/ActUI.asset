@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayableUISO
   uiType: 2
   displayName: "행동"
+  selectionArrowColor: {r: 0.9960784, g: 0.6235294, b: 0.1607843, a: 1}
   originalFunction: "적 정보 확인·기타 행동 메뉴. 선택지·효과·개별 행동의 턴 소비 조건 미정."
   platformData: {fileID: 11400000, guid: 2ec2e2f409af4dddb0def963bd8ccc22, type: 2}
   damage: 2
