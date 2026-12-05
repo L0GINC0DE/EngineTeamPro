@@ -8,6 +8,7 @@ public class KTH_CheckHp : MonoBehaviour
     [SerializeField] private HealthModule hm;
     [Range(0, 1)]
     [SerializeField] private float phaseRatio = 0.5f;
+    [SerializeField] private string phaseTrigger = "IsPhaseShift";
 
     private bool changed;
 
@@ -28,5 +29,9 @@ public class KTH_CheckHp : MonoBehaviour
         changed = true;
         phase1.enabled = false;
         phase2.enabled = true;
+
+        Animator animator = GetComponentInChildren<Animator>();
+        if (animator != null && !string.IsNullOrEmpty(phaseTrigger))
+            animator.SetTrigger(phaseTrigger);
     }
 }

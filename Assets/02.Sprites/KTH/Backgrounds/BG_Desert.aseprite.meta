@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0fff6be3c2846794cb89e677290536ac
+guid: e7e0185e26f04945af66fc9d693d24af
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -36,7 +36,7 @@ ScriptedImporter:
     spriteMeshType: 1
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
-    spritePixelsToUnits: 100
+    spritePixelsToUnits: 16
     spriteBorder: {x: 0, y: 0, z: 0, w: 0}
     spriteGenerateFallbackPhysicsShape: 0
     generateCubemap: 6
@@ -104,30 +104,9 @@ ScriptedImporter:
   importFileNodeState: 1
   platformSettingsDirtyTick: 0
   textureAssetName: 
-  singleSpriteImportData:
-  - name: 
-    originalName: 
-    pivot: {x: 0, y: 0}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
-    spriteID: 
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 0, y: 0}
+  singleSpriteImportData: []
   animatedSpriteImportData:
-  - name: BackGround2
+  - name: BG_Desert
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -139,7 +118,7 @@ ScriptedImporter:
       y: 4
       width: 192
       height: 108
-    spriteID: 5d8b5f86fe02ca64695a4cb5bf90203b
+    spriteID: e112a6e79a5dbae4592013eb96abf1af
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -153,17 +132,17 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 2797326188
+      value0: 3445846991
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: BackGround2
+    name: BG_Desert
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: BackGround2
+    - name: BG_Desert
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
@@ -171,7 +150,7 @@ ScriptedImporter:
         y: 0
         width: 192
         height: 108
-      spriteId: 5d8b5f86fe02ca64695a4cb5bf90203b
+      spriteId: e112a6e79a5dbae4592013eb96abf1af
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

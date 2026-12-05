@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using _01.Scripts.TAE.Agents;
+using DG.Tweening;
 using UnityEngine;
 
 public class KTH_RestInterruptedException : Exception
@@ -30,6 +31,16 @@ public class KTH_LastBossPattern3 : KTH_BossAction
     [SerializeField] private List<KTH_BossAction> desperatePatterns = new();
     [SerializeField] private bool noRepeatDesperate = true;
 
+    [Header("애니메이션")]
+    [SerializeField] private string restBool = "IsRest";
+    [SerializeField] private float restHoldTime = 1.2f; // 회복하고 나서 쉬는 모션 유지 시간
+
+    [Header("파티클")]
+    [SerializeField] private GameObject restParticle;
+    [SerializeField] private Transform particlePoint;
+
+    private Animator animator;
+    private GameObject restFx;
     private KTH_BossAction lastDesperate;
 
     private void Awake()
@@ -39,7 +50,36 @@ public class KTH_LastBossPattern3 : KTH_BossAction
 
     public override void Execute(KTH_Boss kthBoss)
     {
+        animator = kthBoss.GetComponentInChildren<Animator>();
+        if (animator != null) animator.SetBool(restBool, true);
+        StartRestFx(kthBoss);
+
         KTH_Throw.Windup(kthBoss, bundle, windupTime, () => HealTiming(kthBoss));
+    }
+
+    private void EndRest()
+    {
+        if (animator != null) animator.SetBool(restBool, false);
+        StopRestFx();
+    }
+
+    private void StartRestFx(KTH_Boss kthBoss)
+    {
+        if (restFx != null) Destroy(restFx);
+        if (restParticle == null) return;
+
+        Transform at = particlePoint != null ? particlePoint : kthBoss.transform;
+        restFx = Instantiate(restParticle, at.position, Quaternion.identity, at);
+    }
+
+    // 바로 지우면 모이던 불빛이 끊겨서 생성만 멈추고 조금 있다 삭제
+    private void StopRestFx()
+    {
+        if (restFx == null) return;
+        foreach (ParticleSystem ps in restFx.GetComponentsInChildren<ParticleSystem>())
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        Destroy(restFx, 1.5f);
+        restFx = null;
     }
 
     private void HealTiming(KTH_Boss kthBoss)
@@ -49,9 +89,11 @@ public class KTH_LastBossPattern3 : KTH_BossAction
             try
             {
                 Rest(result);
+                DOVirtual.DelayedCall(restHoldTime, EndRest).SetLink(gameObject);
             }
             catch (KTH_RestInterruptedException e)
             {
+                EndRest();
                 Debug.Log(e.Message);
                 Desperate(kthBoss);
             }

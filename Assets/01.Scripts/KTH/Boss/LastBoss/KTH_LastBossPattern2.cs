@@ -18,6 +18,9 @@ public class KTH_LastBossPattern2 : KTH_BossAction
     [SerializeField] private float spawnDistance = 2.5f;
     [SerializeField] private float curve = 4f;          // 바깥으로 휘는 정도
 
+    [Header("애니메이션")]
+    [SerializeField] private string throwTrigger = "IsThrow";
+
     private readonly List<Sprite> bag = new();
 
     public override void Execute(KTH_Boss kthBoss)
@@ -51,6 +54,10 @@ public class KTH_LastBossPattern2 : KTH_BossAction
             group.Add(Spawn(origin, dir));
             bends.Add(dir * curve);
         }
+
+        Animator animator = kthBoss.GetComponentInChildren<Animator>();
+        if (animator != null && !string.IsNullOrEmpty(throwTrigger))
+            animator.SetTrigger(throwTrigger);
 
         KTH_Throw.Windup(kthBoss, bundle, style.windup, () => Fly(kthBoss, group, bends));
     }
