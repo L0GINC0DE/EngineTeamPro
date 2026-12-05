@@ -10,6 +10,7 @@ namespace _01.Scripts.TAE.Combat
     {
         [SerializeField] private ContactFilter2D targetFilter;
         [SerializeField] private float radius;
+        [SerializeField] private BoxCollider2D projectileBox;
         [SerializeField] private int detectCount = 1;
         [Tooltip("플랫포머 플레이어에게 적중할 때 사용할 패링 설정")]
         [SerializeField] private ParryProfile parryProfile = ParryProfile.Default;
@@ -21,9 +22,33 @@ namespace _01.Scripts.TAE.Combat
 
         public bool CastProjectileDamage(Vector2 displacement, int damage)
         {
+            if (displacement == Vector2.zero)
+            {
+                Physics2D.OverlapCircle(transform.position, radius, targetFilter, targets);
+                foreach (Collider2D target in targets)
+                {
+                    var damageable = target.GetComponentInParent<IDamageable>();
+                    if (damageable == null) continue;
+
+                    damageable.ApplyDamage(damage, Vector2.zero);
+                    return true;
+                }
+
+                return false;
+            }
+
             float distance = displacement.magnitude;
-            Physics2D.CircleCast(transform.position, radius, displacement.normalized,
-                targetFilter, projectileHits, distance);
+            if (projectileBox != null)
+            {
+                var (center, size, angle) = _01.Scripts.TAE.Utils.Utility.GetWorldBox(projectileBox);
+                Physics2D.BoxCast(center, size, angle, displacement.normalized,
+                    targetFilter, projectileHits, distance);
+            }
+            else
+            {
+                Physics2D.CircleCast(transform.position, radius, displacement.normalized,
+                    targetFilter, projectileHits, distance);
+            }
             foreach (RaycastHit2D hit in projectileHits)
             {
                 var damageable = hit.collider.GetComponentInParent<IDamageable>();

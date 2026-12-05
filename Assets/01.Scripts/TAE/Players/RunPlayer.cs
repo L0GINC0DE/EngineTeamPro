@@ -12,6 +12,7 @@ namespace _01.Scripts.TAE.Players
     public class RunPlayer : MonoBehaviour, IDamageable
     {
         [SerializeField] private PlayerAnimator playerAnimator;
+        [SerializeField] private SpriteRenderer hurtboxMarker;
         [SerializeField, Min(0f)] private float boostedMoveSpeed = 11.217361f;
 
         public PlayerInputReader InputCompo { get; private set; }
@@ -37,6 +38,15 @@ namespace _01.Scripts.TAE.Players
 
         private void Start()
         {
+            if (hurtboxMarker != null && hurtboxMarker.transform.parent.TryGetComponent(out CircleCollider2D hurtbox))
+            {
+                Transform marker = hurtboxMarker.transform;
+                Vector2 size = hurtbox.bounds.size;
+                Vector3 scale = hurtbox.transform.lossyScale;
+                marker.localPosition = hurtbox.offset;
+                marker.localScale = new Vector3(size.x / Mathf.Abs(scale.x), size.y / Mathf.Abs(scale.y), 1f);
+            }
+
             var mainCam = Camera.main;
             if (mainCam == null || !mainCam.orthographic) return;
 

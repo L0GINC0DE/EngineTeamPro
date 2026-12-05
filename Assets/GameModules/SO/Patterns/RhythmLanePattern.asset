@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7569a73854eb470e904bcf80a649bde4, type: 3}
+  m_Name: RhythmLanePattern
+  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Combat.Patterns.RhythmLanePattern
+  normalBullet: {fileID: 11400000, guid: 1a4a1f4220f54034a878f561d634d93d, type: 2}
+  parryBullet: {fileID: 11400000, guid: 40458070c0c44de3bd5c58923e5b0b55, type: 2}
+  laneSpacing: 2
+  beats: 16
+  beatInterval: 1

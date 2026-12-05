@@ -25,6 +25,19 @@ namespace _01.Scripts.TAE.Players
 
         private Action onStopSustained;
 
+        public bool IsLocked { get; private set; }
+
+        public void SetLocked(bool locked)
+        {
+            if (IsLocked == locked) return;
+
+            IsLocked = locked;
+            if (!locked) return;
+
+            if (IsSustaining) ParryCharge = MaxCharge;
+            ClearTransientState();
+        }
+
         public bool IsCharging => chargingSkill != null;
         public bool IsSustaining => onStopSustained != null;
         public bool IsUsingSkill => IsCharging || IsSustaining;
@@ -69,7 +82,7 @@ namespace _01.Scripts.TAE.Players
 
         public void OnSkillPressed(RunPlayer player)
         {
-            if (player.HealthCompo.IsDead || IsCharging) return;
+            if (IsLocked || player.HealthCompo.IsDead || IsCharging) return;
 
             if (IsSustaining)
             {
@@ -93,7 +106,7 @@ namespace _01.Scripts.TAE.Players
 
         public void OnSkillReleased(RunPlayer player)
         {
-            if (player.HealthCompo.IsDead || !IsCharging) return;
+            if (IsLocked || player.HealthCompo.IsDead || !IsCharging) return;
 
             SkillBase skill = chargingSkill;
             float power = ChargeProgress;

@@ -1,3 +1,4 @@
+using System;
 using _01.Scripts.TAE.Systems;
 using UnityEngine;
 
@@ -11,12 +12,23 @@ namespace _01.Scripts.TAE.Combat
         [SerializeField, Min(1)] protected int damage = 1;
         [SerializeField, Min(0.1f)] private float lifetime = 5f;
 
+        [Header("Optional vertical growth")]
+        [SerializeField, Min(0f)] private float growthSeconds;
+        [SerializeField, Min(1f)] private float maximumHeightMultiplier = 1f;
+
+        private Vector3 startingScale;
+
         public GameObject GameObject => gameObject;
         public bool IsParryable => CanParry && !spent;
 
         protected virtual bool CanParry => false;
         protected virtual bool Destructible => true;
 
+        private Vector2 direction = Vector2.left;
+        private float speedMultiplier = 1f;
+        private float travelRemaining;
+        private Action<Vector2> onArrival;
+        private bool impactOnly;
         private bool spent;
         private float lifeTimer;
 
@@ -24,8 +36,14 @@ namespace _01.Scripts.TAE.Combat
 
         public virtual void ResetItem()
         {
+            direction = Vector2.left;
+            speedMultiplier = 1f;
             spent = false;
+            onArrival = null;
+            impactOnly = false;
             lifeTimer = lifetime;
+            if (startingScale == Vector3.zero) startingScale = transform.localScale;
+            transform.localScale = startingScale;
         }
 
         public bool TryParry()
@@ -52,7 +70,18 @@ namespace _01.Scripts.TAE.Combat
         public void ForceReturn() => Consume();
 
         protected virtual void OnParried() { }
-        protected virtual Vector2 GetVelocity() => Vector2.left * speed;
+        public void SetDirection(Vector2 value) => direction = value.normalized;
+
+        public void OnTravelComplete(float distance, Action<Vector2> callback, bool damageOnArrivalOnly = false)
+        {
+            travelRemaining = Mathf.Max(0f, distance);
+            onArrival = callback;
+            impactOnly = damageOnArrivalOnly;
+        }
+
+        public void SetSpeedMultiplier(float multiplier) => speedMultiplier = multiplier;
+
+        protected virtual Vector2 GetVelocity() => direction * (speed * speedMultiplier);
 
         protected void Consume()
         {
@@ -76,14 +105,33 @@ namespace _01.Scripts.TAE.Combat
                 return;
             }
 
+            if (growthSeconds > 0f)
+            {
+                Vector3 scale = startingScale;
+                scale.y *= Mathf.Lerp(1f, maximumHeightMultiplier, (lifetime - lifeTimer) / growthSeconds);
+                transform.localScale = scale;
+            }
+
             Vector2 displacement = GetVelocity() * Time.fixedDeltaTime;
-            if (damageCaster != null && damageCaster.CastProjectileDamage(displacement, damage))
+            if (onArrival != null)
+                displacement = Vector2.ClampMagnitude(displacement, travelRemaining);
+            if (!impactOnly && damageCaster != null && damageCaster.CastProjectileDamage(displacement, damage))
             {
                 Consume();
                 return;
             }
 
             transform.position += (Vector3)displacement;
+            if (onArrival == null) return;
+
+            travelRemaining -= displacement.magnitude;
+            if (travelRemaining > 0.001f) return;
+
+            Action<Vector2> arrived = onArrival;
+            onArrival = null;
+            impactOnly = false;
+            arrived(transform.position);
+            Consume();
         }
     }
 }
