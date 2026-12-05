@@ -8,6 +8,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/00.Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/00.Scenes/Bchera/00.Scene/title.unity
+    guid: 6b27d6d1caa59d54bad153ca3bd79181
+  - enabled: 1
+    path: Assets/00.Scenes/Bchera/00.Scene/setting.unity
+    guid: b12cfcb2157fe67468fb35bc80b240c0
+  - enabled: 1
+    path: Assets/00.Scenes/Bchera/00.Scene/ending.unity
+    guid: 84dd1d54f1d2c7447b04ed2d63ece7f0
+  - enabled: 1
+    path: Assets/00.Scenes/DLJ/PlayerTest.unity
+    guid: 04fee762d7e5b0e46aa8ddf999ef597c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
