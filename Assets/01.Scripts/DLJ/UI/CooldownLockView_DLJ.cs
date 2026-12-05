@@ -6,6 +6,7 @@ using UnityEngine.UI;
 internal sealed class CooldownLockView_DLJ : MonoBehaviour
 {
     private const float IconSize = .54f;
+    private const float HealthBarIconSize = .8f;
     private const float CloseDuration = .22f;
     private const float ImpactDuration = .24f;
     private const float ImpactScale = 1.55f;
@@ -50,8 +51,16 @@ internal sealed class CooldownLockView_DLJ : MonoBehaviour
         var canvas = GetComponentInParent<Canvas>();
         transform.rotation = canvas != null ? canvas.rootCanvas.transform.rotation : Quaternion.identity;
 
-        Rect buttonRect = ((RectTransform)transform.parent).rect;
-        float width = Mathf.Min(buttonRect.width, buttonRect.height) * IconSize;
+        var target = (RectTransform)transform.parent;
+        bool isHealthBar = target.TryGetComponent<HealthBarUI>(out _);
+        if (isHealthBar && target.TryGetComponent(out Button button) && button.targetGraphic != null)
+        {
+            RectTransform frame = button.targetGraphic.rectTransform;
+            transform.position = frame.TransformPoint(frame.rect.center);
+        }
+
+        Rect buttonRect = target.rect;
+        float width = Mathf.Min(buttonRect.width, buttonRect.height) * (isHealthBar ? HealthBarIconSize : IconSize);
         var shackleSize = shackle.GetComponent<Image>().sprite.rect.size;
         var bodySize = lockBody.GetComponent<Image>().sprite.rect.size;
         float scale = width / Mathf.Max(shackleSize.x, bodySize.x);

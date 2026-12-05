@@ -975,6 +975,12 @@ public class EquippedUITests
         var defend = UI<DefendUI>(palette.transform);
         defend.UISo.damage = 5;
         weapon.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+        var healthFrame = Make("Health bar frame", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        healthFrame.rectTransform.SetParent(weapon.transform, false);
+        healthFrame.rectTransform.pivot = new Vector2(.2f, .65f);
+        healthFrame.rectTransform.sizeDelta = new Vector2(200f, 40f);
+        healthFrame.rectTransform.anchoredPosition = new Vector2(27f, 4f);
+        weapon.GetComponent<Button>().targetGraphic = healthFrame;
         UI<HealUI>(palette.transform).SetDestroyed(true);
         UI<ActUI>(palette.transform).SetDestroyed(true);
         UI<TextBarUI>(palette.transform).SetDestroyed(true);
@@ -1012,6 +1018,9 @@ public class EquippedUITests
             image => image.sprite != null && image.sprite.name == "CooldownPadlockBody_DLJ");
         Assert.That(healthShackle, Is.Not.Null);
         Assert.That(healthLockBody, Is.Not.Null);
+        Vector3 frameCenter = healthFrame.rectTransform.TransformPoint(healthFrame.rectTransform.rect.center);
+        Assert.That(Vector3.Distance(healthLockBody.transform.parent.position, frameCenter), Is.LessThan(.01f));
+        Assert.That(healthLockBody.rectTransform.rect.width, Is.GreaterThan(overlay.rectTransform.rect.width * 1.4f));
         Assert.That(Quaternion.Angle(healthShackle.transform.rotation, Quaternion.identity), Is.LessThan(.01f));
         Assert.That(Quaternion.Angle(healthLockBody.transform.rotation, Quaternion.identity), Is.LessThan(.01f));
         Assert.That(healthShackle.raycastTarget || healthLockBody.raycastTarget, Is.False);
