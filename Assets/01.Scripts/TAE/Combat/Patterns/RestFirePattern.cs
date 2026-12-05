@@ -42,14 +42,8 @@ namespace _01.Scripts.TAE.Combat.Patterns
                         runner.SpawnBullet(shot % 3 == 2 ? parryFire : fire, right);
                         break;
                     case Attack.Wall:
-                        int opening = Random.Range(1, 8);
-                        for (int lane = 0; lane < 9; lane++)
-                        {
-                            float laneY = runner.ViewportPoint(1f, Mathf.Lerp(0.21f, 0.79f, lane / 8f)).y;
-                            Bullet wallBullet = runner.SpawnBullet(lane == opening ? parryFire : fire,
-                                runner.GetRightSpawnPosition(laneY));
-                            wallBullet?.SetSpeedMultiplier(wallSpeedMultiplier);
-                        }
+                        if (player != null && player.MoveCompo.TopDownBounds is Rect bounds)
+                            LaunchWall(runner, bounds);
                         break;
                     case Attack.Pillar:
                         yield return RunPillar(runner);
@@ -81,6 +75,20 @@ namespace _01.Scripts.TAE.Combat.Patterns
 
                 if (shot + 1 < shots)
                     yield return new WaitForSeconds(attack == Attack.Barrage ? Random.Range(interval * 0.75f, interval * 1.25f) : interval);
+            }
+        }
+
+        private void LaunchWall(PatternRunner runner, Rect bounds)
+        {
+            const int laneCount = 6;
+            int opening = Random.Range(1, laneCount - 2);
+            for (int lane = 0; lane < laneCount; lane++)
+            {
+                if (lane == opening || lane == opening + 1) continue;
+
+                float y = Mathf.Lerp(bounds.yMin, bounds.yMax, lane / (float)(laneCount - 1));
+                var item = lane == opening - 1 ? parryFire : fire;
+                runner.SpawnBullet(item, runner.GetRightSpawnPosition(y))?.SetSpeedMultiplier(wallSpeedMultiplier);
             }
         }
 
