@@ -17,6 +17,7 @@ namespace _01.Scripts.TAE.Agents
         
         public bool CanManualMove { get; private set; } = true;
         public float MoveSpeed => moveSpeed;
+        public Rect? TopDownBounds => topDownBounds;
         
         public NotifyValue<bool> IsGrounded = new();
         public NotifyValue<bool> IsMove = new();
