@@ -19,12 +19,20 @@ public class KTH_ShieldBossPattern1 : KTH_BossAction
     [SerializeField] private float parryOvershoot = 3f;
     [SerializeField] private float overshootDuration = 0.3f;
 
+    [Header("애니메이션")]
+    [Tooltip("X 돌진 시작 후 Swing 트리거까지의 시간(타격 프레임이 접촉 순간에 맞도록)")]
+    [SerializeField] private float swingDelay = 0.55f;
+
+    private static readonly int SwingHash = Animator.StringToHash("Swing");
+    private static readonly int HitHash = Animator.StringToHash("Hit");
+
     public override void Execute(KTH_Boss boss) => ExecuteTurn(boss, false, null);
 
     public override void ExecuteTurn(KTH_Boss boss, bool enhanced, Action onComplete)
     {
         Transform t = boss.transform;
         Vector3 origin = t.position;
+        Animator animator = boss.GetComponent<Animator>();
         
         float contactDist = HalfWidth(t) + HalfWidth(boss.target);
         bool dashing = false;
@@ -50,6 +58,7 @@ public class KTH_ShieldBossPattern1 : KTH_BossAction
             if (result.parried)
             {
                 returned = false;
+                if (animator != null) animator.SetTrigger(HitHash);
                 Overshoot(boss, seq, origin, OnReturned);
             }
             FinishIfReady();
@@ -68,6 +77,8 @@ public class KTH_ShieldBossPattern1 : KTH_BossAction
         });
         seq.Append(t.DOMoveX(origin.x, returnDuration).SetEase(returnXEasing));
         seq.Append(t.DOMoveY(origin.y, returnDuration).SetEase(yEasing));
+        if (animator != null)
+            seq.InsertCallback(dashDuration + 0.2f + Mathf.Max(0f, swingDelay), () => animator.SetTrigger(SwingHash));
         seq.OnComplete(OnReturned);
 
         seq.OnUpdate(() =>
