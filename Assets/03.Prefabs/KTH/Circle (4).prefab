@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 2210414511909956384}
   - component: {fileID: 7578050043615036124}
   - component: {fileID: 3663983259573380044}
+  - component: {fileID: 4076992370853100337}
   m_Layer: 0
   m_Name: Circle (4)
   m_TagString: Untagged
@@ -93,12 +94,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 1703967638095605853, guid: 61e658943fbddc547b59b54f622d474d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 5.1, y: 5.8}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -121,6 +122,8 @@ MonoBehaviour:
   maxHealth: 50
   currentHealth: 0
   hitEffect: {fileID: 11400000, guid: b7a909b72b8073a4d9707441e680441d, type: 2}
+  <TemporaryHealth>k__BackingField: 0
+  <HasReturnedShield>k__BackingField: 0
 --- !u!114 &3326089356166625264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153,10 +156,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KTH_Boss
   patterns:
   - {fileID: 4705234747338858172}
-  - {fileID: 7066398187609580809}
   - {fileID: 189705716142219219}
-  - {fileID: 7578050043615036124}
   - {fileID: 6718199508298117950}
+  - {fileID: 7066398187609580809}
+  - {fileID: 7578050043615036124}
   _target: {fileID: 0}
   useManagedTurns: 0
   randomOrder: 1
@@ -181,9 +184,7 @@ MonoBehaviour:
     parryable: 1
     counterMultiplier: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   style:
     windup: 0.4
     flyDuration: 0.6
@@ -191,6 +192,7 @@ MonoBehaviour:
     flyAwayDistance: 12
     flyAwayDuration: 0.6
     spinDuration: 0.15
+  throwTrigger: IsThrow
 --- !u!114 &189705716142219219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,15 +216,17 @@ MonoBehaviour:
     parryable: 1
     counterMultiplier: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   interruptThreshold: 0.5
   desperatePatterns:
   - {fileID: 4705234747338858172}
   - {fileID: 7066398187609580809}
   - {fileID: 6718199508298117950}
   noRepeatDesperate: 1
+  restBool: IsRest
+  restHoldTime: 1.2
+  restParticle: {fileID: 8752620931143619359, guid: ca0fe55d8d764d00b2476e9b93769391, type: 3}
+  particlePoint: {fileID: 5945113304096868242}
 --- !u!114 &6718199508298117950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,16 +246,14 @@ MonoBehaviour:
     parryable: 1
     counterMultiplier: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   p5d:
     <WindupTime>k__BackingField: 0.9
     <ApproachDuration>k__BackingField: 1
     <Reach>k__BackingField: 1
     <ReturnDuration>k__BackingField: 0.4
-    <AttackDelayTime>k__BackingField: 0
-    <RecoverTime>k__BackingField: 0
+    <AttackDelayTime>k__BackingField: 0.39
+    <RecoverTime>k__BackingField: 0.3
   scratchTrigger: IsScratch
   knockbackAngle: 30
   knockbackDistance: 2
@@ -272,6 +274,7 @@ MonoBehaviour:
   phase2: {fileID: 3326089356166625264}
   hm: {fileID: 5390604489266466977}
   phaseRatio: 0.399
+  phaseTrigger: IsPhaseShift
 --- !u!114 &7066398187609580809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292,9 +295,7 @@ MonoBehaviour:
     parryable: 1
     counterMultiplier: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   style:
     windup: 0.4
     flyDuration: 0.6
@@ -307,6 +308,7 @@ MonoBehaviour:
   spreadAngle: 110
   spawnDistance: 2.5
   curve: 4
+  throwTrigger: IsThrow
 --- !u!114 &2210414511909956384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -342,6 +344,8 @@ MonoBehaviour:
     counterOnSuccess: 1
   stanceBool: IsCounter
   counterTrigger: IsCounterAttack
+  stanceParticle: {fileID: 7791499982236944151, guid: 64ee647029fd4c5eaa6b528cb0dc6bc7, type: 3}
+  particlePoint: {fileID: 5945113304096868242}
 --- !u!114 &3663983259573380044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -364,19 +368,39 @@ MonoBehaviour:
     parryable: 1
     counterMultiplier: 1
     inputCount: 1
-    goodCoefficient: 0.5
-    perfectWindow: 0.08
-    goodWindow: 0.2
+    parryWindow: 0.08
   p6d:
     chargeTime: 1.2
     beamDuration: 2.5
-    beamWidth: 9
+    beamWidth: 12
     successRatio: 0.8
     tickInterval: 0.25
     tickDamage: 5
     hitMask:
       serializedVersion: 2
       m_Bits: 4294967295
+--- !u!95 &4076992370853100337
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1551209110663627426}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2be87f0599f61b944a1c38cb040941d9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1579975010519931557
 GameObject:
   m_ObjectHideFlags: 0
@@ -402,7 +426,7 @@ Transform:
   m_GameObject: {fileID: 1579975010519931557}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.023, y: -0.542, z: 0}
+  m_LocalPosition: {x: 0.16, y: 1.24, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

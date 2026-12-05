@@ -19,7 +19,7 @@ public class Pattern6Data
 // 매 프레임 레이캐스트로 맞은 걸 보고 막는 중이면 플레이어 앞에서 끊김
 public class KTH_LastBossPattern6 : KTH_BossAction
 {
-    private const float Overreach = 6f;
+    private const float Overreach = 16f;
     private const float GrowTime = 0.15f;
     private const float StartGrace = 0.15f;
     private const float HoldShake = 0.15f;
