@@ -16,6 +16,7 @@ namespace _01.Scripts.TAE.Agents
         public event Action OnDead;
         public event HealthChanged OnHealthChanged;
 
+        [SerializeField, Min(0f)] private float runningHitInvulnerabilitySeconds = 1f;
         [SerializeField] private int maxHealth = 50;
         [SerializeField] private int currentHealth;
         [SerializeField] private KTH_HitEffectSO hitEffect;
@@ -25,7 +26,7 @@ namespace _01.Scripts.TAE.Agents
 
         private bool initialized;
         private float partialDamage;
-        private float shieldInvulnerableUntil;
+        private float runningInvulnerableUntil;
 
         public int MaxHealth => maxHealth;
         public int CurrentHealth
@@ -48,7 +49,7 @@ namespace _01.Scripts.TAE.Agents
             TemporaryHealth = 0f;
             HasReturnedShield = false;
             partialDamage = 0f;
-            shieldInvulnerableUntil = 0f;
+            runningInvulnerableUntil = 0f;
             maxHealth = Mathf.Max(1, maxHealth);
             initialized = true;
             SetHealth(maxHealth);
@@ -68,16 +69,17 @@ namespace _01.Scripts.TAE.Agents
 
         public bool TryApplyRunningDamage(int damage, Vector3 hitFrom)
         {
-            if (damage <= 0 || IsDead || Time.time < shieldInvulnerableUntil)
+            if (damage <= 0 || IsDead || Time.time < runningInvulnerableUntil)
                 return false;
 
             if (HasReturnedShield)
             {
                 HasReturnedShield = false;
-                shieldInvulnerableUntil = Time.time + ShieldInvulnerabilitySeconds;
+                runningInvulnerableUntil = Time.time + ShieldInvulnerabilitySeconds;
                 return false;
             }
 
+            runningInvulnerableUntil = Time.time + runningHitInvulnerabilitySeconds;
             float absorbed = Mathf.Min(TemporaryHealth, damage);
             TemporaryHealth -= absorbed;
             partialDamage += damage - absorbed;

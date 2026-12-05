@@ -31,6 +31,7 @@ Material:
     m_Floats:
     - _ScrollSpeed: 0.35
     - _StripeStrength: 0
+    - _VisualOffsetY: -4.6
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1
