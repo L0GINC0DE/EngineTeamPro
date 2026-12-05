@@ -41,6 +41,7 @@ public class KTH_ParryModule : Parry
 {
     public event Action<KTH_DefenseResult> OnBundleResolved;
     public event Action<KTH_DefenseResult> OnParried;
+    internal bool IsResolvingDamagingParry { get; private set; }
 
     public KTH_DefenseBundle BeginBundle(KTH_AttackBundle data, int bundleCount, Vector3 hitFrom,
         Action<KTH_DefenseResult> onResolved = null, HealthModule attacker = null, int? contactCount = null)
@@ -53,7 +54,16 @@ public class KTH_ParryModule : Parry
             succeeded =>
             {
                 var result = KTH_DefenseCalculator.Calculate(data, succeeded, bundleCount, stats);
-                Resolve(result, hitFrom, attacker);
+                bool previous = IsResolvingDamagingParry;
+                IsResolvingDamagingParry = result.succeeded && result.damage > 0;
+                try
+                {
+                    Resolve(result, hitFrom, attacker);
+                }
+                finally
+                {
+                    IsResolvingDamagingParry = previous;
+                }
                 OnBundleResolved?.Invoke(result);
                 onResolved?.Invoke(result);
             });

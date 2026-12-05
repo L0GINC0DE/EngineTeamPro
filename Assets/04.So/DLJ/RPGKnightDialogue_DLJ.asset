@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d0c3d2aefabccc44aac1497ede4e568, type: 3}
+  m_Name: RPGKnightDialogue_DLJ
+  m_EditorClassIdentifier: Assembly-CSharp::RPGDialogueSO_DLJ
+  entries:
+  - speakerName: Knight
+    portrait: {fileID: 21300000, guid: e557f49435db59844951883f24f3fe37, type: 3}
+    dialogueText: "\uC5EC\uAE30\uAC00 \uC5B4\uB514\uC9C0?"
+  - speakerName: System
+    portrait: {fileID: 0}
+    dialogueText: "* [\uC8FC\uC704\uB97C \uB458\uB7EC\uBCF4\uC790]"
+  - speakerName: System
+    portrait: {fileID: 0}
+    dialogueText: "* w/a/s/d \xB7 [\uC774\uB3D9]\nJ \xB7 [\uACF5\uACA9]\nK \xB7 [\uBC29\uC5B4]"

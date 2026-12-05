@@ -1,0 +1,1679 @@
+{
+  "format": "pixelforge-poses",
+  "version": 1,
+  "name": "RPGKnightAttack_DLJ",
+  "width": 88,
+  "height": 88,
+  "palette": {
+    "a": "#081f3b",
+    "b": "#386294",
+    "c": "#8cb5e7",
+    "d": "#1a3351",
+    "e": "#1e3b5b",
+    "f": "#436a98",
+    "g": "#540c17",
+    "h": "#ff0061",
+    "i": "#9dc6f8",
+    "j": "#4f81be",
+    "k": "#201d1a",
+    "l": "#a8cfff",
+    "m": "#758add",
+    "n": "#300209",
+    "o": "#ffffff",
+    "p": "#d8f2ff",
+    "q": "#4457a2"
+  },
+  "parts": {
+    "Gauntlet": {
+      "rows": [
+        "..aaaa.",
+        ".abjja.",
+        "abjjcba",
+        "adbjjba",
+        "aefbbda",
+        ".aaaaa."
+      ],
+      "anchor": [
+        3,
+        3
+      ]
+    },
+    "Down_Windup_Body": {
+      "rows": [
+        "............aaafd............",
+        "..........aaaabbccc..........",
+        "........aaaaaabbbcccc........",
+        "......aaaaaaabbbbbccccc......",
+        "....aaaaaaaabbbbbbbcccccc....",
+        "..aaaaaaaaabbbbbbbbcccccccl..",
+        "aaaaaaaaaaabbbbbbbbbcccccclll",
+        "aaaaaaaaaabbbbbbbbbbcccccccll",
+        "aaaaaaaaaabbbbbbbbbbcccccccll",
+        "aaaaaaaaaabbbbbbbbbbcccccccll",
+        "aaaaaaaaabbbbbbbbbbbcccccccll",
+        ".aaaaaaaabbbbbbbbbbbcccccccl.",
+        ".aaaaaaaabbbbbbbbbbbcccccccl.",
+        ".aaaaaaaabbbbbbbbbbcccccccll.",
+        ".aaaaaaaabbbbbbbbbbcccccccll.",
+        ".aaaaaaaaabbbbbbbbbcccccccll.",
+        ".aaaaaaakabbbbbbbbcckcccccll.",
+        ".aaaaaaakabbbbbbbbcckcccclll.",
+        "..aaaaaakaabbbkbbccckccccll..",
+        "..aaaaaakaabbbkbbccckccccll..",
+        "..aaaaaakaaabbkbbccckccclll..",
+        "..aaaaaakaaabbkbcccckclllll..",
+        "....aaaakaaaabkbcccckllll....",
+        ".....ooakaaaabkccccckloo.....",
+        "....ddooooaaaakccccoooodd....",
+        "...bddddoooooakcoooooddddb...",
+        "..iibbddddoooooooooddddbbii..",
+        "..giiibbdccccppplllldbbiii...",
+        "..ggffjjfcccicccliicfjfffg...",
+        ".akgggemcccilddeplilimdggkd..",
+        ".adkgggemmmicffflicccegggded.",
+        ".ebdagnnebbbfcpcfffbenggdefb.",
+        "debbekgggebbbbcffffegggdbfjbe",
+        "deefjehggkbbbbefffbggghejjbee",
+        "debfmbhhgabeeenbfbbakhhejfbbd",
+        "debjfdhhkdaaknnnbaddahhabjfed",
+        ".deee...nkkknnnnkadak...deed.",
+        "..aa....nnnggnnnnkknn....aa..",
+        "........aefmbdkdfmfea........",
+        "........aefjfeadfmjba........",
+        "........aeebfeaebbbea........",
+        ".........aeeea.dbjea.........",
+        "..........aaa..addda........."
+      ],
+      "anchor": [
+        -9,
+        -5
+      ]
+    },
+    "Down_Windup_Sword": {
+      "rows": [
+        "....a....",
+        "...ala...",
+        "...ala...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aaa...",
+        "aaaaaaaaa",
+        "abjclcpia",
+        ".aaaaaaa.",
+        "..aaaaa.."
+      ],
+      "anchor": [
+        4,
+        6
+      ]
+    },
+    "Down_Windup_Forearm": {
+      "rows": [
+        ".aaa.....",
+        "aaaaa....",
+        "aefja....",
+        "aefjaaa..",
+        "aaebjjaa.",
+        ".aaebbjaa",
+        "..aaeebaa",
+        "...aaaeaa",
+        ".....aaa."
+      ],
+      "anchor": [
+        6,
+        6
+      ]
+    },
+    "Down_Thrust_Body": {
+      "rows": [
+        "............aaafd............",
+        "..........aaaabbccc..........",
+        "........aaaaaabbbcccc........",
+        "......aaaaaaabbbbbccccc......",
+        "....aaaaaaaabbbbbbbcccccc....",
+        "..aaaaaaaaabbbbbbbbcccccccl..",
+        "aaaaaaaaaaabbbbbbbbbcccccclll",
+        "aaaaaaaaaabbbbbbbbbbcccccccll",
+        "aaaaaaaaaabbbbbbbbbbcccccccll",
+        "aaaaaaaaaabbbbbbbbbbcccccccll",
+        "aaaaaaaaabbbbbbbbbbbcccccccll",
+        ".aaaaaaaabbbbbbbbbbbcccccccl.",
+        ".aaaaaaaabbbbbbbbbbbcccccccl.",
+        ".aaaaaaaabbbbbbbbbbcccccccll.",
+        ".aaaaaaaabbbbbbbbbbcccccccll.",
+        ".aaaaaaaaabbbbbbbbbcccccccll.",
+        ".aaaaaaakabbbbbbbbcckcccccll.",
+        ".aaaaaaakabbbbbbbbcckcccclll.",
+        "..aaaaaakaabbbkbbccckccccll..",
+        "..aaaaaakaabbbkbbccckccccll..",
+        "..aaaaaakaaabbkbbccckccclll..",
+        "..aaaaaakaaabbkbcccckclllll..",
+        "....aaaakaaaabkbcccckllll....",
+        ".....ooakaaaabkccccckloo.....",
+        "....ddooooaaaakccccoooodd....",
+        "...bddddoooooakcoooooddddb...",
+        "..iibbddddoooooooooddddbbii..",
+        "..giiibbdccccppplllldbbiii...",
+        ".gggggiiccccpdddplllliigggg..",
+        ".dgggggccccppdddppllllgggem..",
+        "dmdggghgbbbbbpppjjjjjggeeemm.",
+        "ddmbgghggbbbbbpjjjjjgeeeeeem.",
+        "ddbmbbhhggbbbbbjjjjggeeeeeem.",
+        "mbbmmhhhgabbbbnjjjjageebemem.",
+        ".mmbhhhhddaabnnnjaaddbbebbm..",
+        "....hhhhadddannnadddadbbbm...",
+        "....hhhhhaaannnnnaaadhhhh....",
+        ".....hhhhggggggdamqgghhhh....",
+        ".......hheqqmeedamqqhhhh.....",
+        "........heqqmeemaqdd..h......",
+        ".........eaaaaeaqdd..........",
+        ".........aeqqma.............."
+      ],
+      "anchor": [
+        -9,
+        -6
+      ]
+    },
+    "Down_Thrust_Sword": {
+      "rows": [
+        "....a....",
+        "...ala...",
+        "...ala...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aaa...",
+        "aaaaaaaaa",
+        "abjclcpia",
+        ".aaaaaaa.",
+        "..abcia..",
+        "..abcia..",
+        "..ajcpa..",
+        "..ajlpa..",
+        "..ajlpa..",
+        "..ajlpa..",
+        "..ajlpa..",
+        "..ajlpa..",
+        "..ajlpa..",
+        "..ajlpa..",
+        "..ajlpa..",
+        "..ajlpa..",
+        "..ajlpa..",
+        "..ajlpa..",
+        "..ajcpa..",
+        "..ajcpa..",
+        "..ajcpa..",
+        "..ajipa..",
+        "..aaia...",
+        "...aia...",
+        "...ai....",
+        "....a....",
+        "....a...."
+      ],
+      "anchor": [
+        4,
+        6
+      ]
+    },
+    "Down_Thrust_Forearm": {
+      "rows": [
+        ".aaa......",
+        "aaaaa.....",
+        "aefjaaa...",
+        "aefjjjaaa.",
+        "aaebbbjjaa",
+        ".aaeeebbaa",
+        "..aaaaeeaa",
+        ".....aaaa."
+      ],
+      "anchor": [
+        7,
+        5
+      ]
+    },
+    "Down_Recover_Body": {
+      "rows": [
+        "............aaafd............",
+        "..........aaaabbccc..........",
+        "........aaaaaabbbcccc........",
+        "......aaaaaaabbbbbccccc......",
+        "....aaaaaaaabbbbbbbcccccc....",
+        "..aaaaaaaaabbbbbbbbcccccccl..",
+        "aaaaaaaaaaabbbbbbbbbcccccclll",
+        "aaaaaaaaaabbbbbbbbbbcccccccll",
+        "aaaaaaaaaabbbbbbbbbbcccccccll",
+        "aaaaaaaaaabbbbbbbbbbcccccccll",
+        "aaaaaaaaabbbbbbbbbbbcccccccll",
+        ".aaaaaaaabbbbbbbbbbbcccccccl.",
+        ".aaaaaaaabbbbbbbbbbbcccccccl.",
+        ".aaaaaaaabbbbbbbbbbcccccccll.",
+        ".aaaaaaaabbbbbbbbbbcccccccll.",
+        ".aaaaaaaaabbbbbbbbbcccccccll.",
+        ".aaaaaaakabbbbbbbbcckcccccll.",
+        ".aaaaaaakabbbbbbbbcckcccclll.",
+        "..aaaaaakaabbbkbbccckccccll..",
+        "..aaaaaakaabbbkbbccckccccll..",
+        "..aaaaaakaaabbkbbccckccclll..",
+        "..aaaaaakaaabbkbcccckclllll..",
+        "....aaaakaaaabkbcccckllll....",
+        ".....ooakaaaabkccccckloo.....",
+        "....ddooooaaaakccccoooodd....",
+        "...bddddoooooakcoooooddddb...",
+        "..iibbddddoooooooooddddbbii..",
+        "..giiibbdccccppplllldbbiii...",
+        ".kddngcccccljeejliiiccgngk...",
+        ".bmbdgdccclpfedjpliiigggaeea.",
+        "debbfdgebbbbcppcffffdggddeda.",
+        "debmmfagdbbbbccffffdgghdddea.",
+        "dejmmfaggebbbbbfffdggghheeea.",
+        ".dbjfdhgkebbbdefbfekghhheda..",
+        "..aadhhgaaaaknndeaddghhh.....",
+        ".....hhgnnnnnnnkaddaghh......",
+        "......hgkkkkknnnnnnngh.......",
+        "........adddaaejjfd..........",
+        "........addddafmmfe..........",
+        "........aaddaabbbbe..........",
+        ".........aaaaebbbed..........",
+        ".............adddd..........."
+      ],
+      "anchor": [
+        -9,
+        -6
+      ]
+    },
+    "Down_Recover_Sword": {
+      "rows": [
+        "....a....",
+        "...ala...",
+        "...ala...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aaa...",
+        "aaaaaaaaa",
+        "abjclcpia",
+        ".aaaaaaa.",
+        "..abcia..",
+        "..abcia..",
+        "..ajcpa..",
+        "..ajcpa..",
+        "..ajcpa..",
+        "..ajipa..",
+        "..aaia...",
+        "...aia...",
+        "...ai....",
+        "....a....",
+        "....a...."
+      ],
+      "anchor": [
+        4,
+        6
+      ]
+    },
+    "Down_Recover_Forearm": {
+      "rows": [
+        ".aaa...",
+        "aaaaa..",
+        "aejja..",
+        "aebjaa.",
+        "aaebjaa",
+        ".aaebaa",
+        "..aaeaa",
+        "...aaa."
+      ],
+      "anchor": [
+        4,
+        5
+      ]
+    },
+    "Left_Windup_Body": {
+      "rows": [
+        "...........aaade...........",
+        "........aaaaaabmmc.........",
+        "......aaaaaaaebfmcccc......",
+        ".....aaaaaaaebbbfmcccc.....",
+        "...aaaaaaadebbbbbfcccccc...",
+        ".aaaaaaaadbbbbbbbfmcccccc..",
+        "aaaaaaaadbbbbbbbbbfcccccci.",
+        "aaaaaaaaebbbbbbbbbfccccccci",
+        "aaaaaaaaebbbbbbbbbfccccccci",
+        "aaaaaaabbbbbbbbbbbfccccccci",
+        "aaaaaaabbbbbbbbbbbfccccccil",
+        ".aaaaaabbbbbbbbbbbfccccccl.",
+        ".aaaaaabbbbbbbbbbbjcccccil.",
+        ".aaaaaabbbbbbbbbbfccccccil.",
+        ".aaaaabbbbbbbbbbbfccccccil.",
+        ".aaaaabbbbbbbbbbbfccccccil.",
+        ".aaaaabbdbbbbbbbfcccccccil.",
+        ".aaaaabbkbbbbbbbfccccccii..",
+        ".aaaabbbkbbbbbbbfccccccii..",
+        "..aaabbbkbbbbbbfccccccccd..",
+        "..aaabbbkbbbbbbjcccccmma...",
+        "...aabbbkbbbbfmiiiiocda....",
+        "...aabbbdbbffjoopieedd.....",
+        "....abbfdbjoooopfdddd......",
+        "....abjooopppedddeeee......",
+        "....ilpopcddddeeefjff......",
+        "....cccmeddejjjjjcccj......",
+        "....ddddbfjjccccccje.......",
+        ".....ddfmccmgggnggae.......",
+        "......cccmkgggggggg........",
+        "......mfbeggdqddggg........",
+        "......ebegggdfjjbgg........",
+        "......ebkggkdbbbfbk........",
+        "......kaakkabjbbbegh.......",
+        "......nnnaaabmmjfdhh.......",
+        ".......nnnnnafmmeghh.......",
+        "........nnnnnaddkhhhh......",
+        "........aejjfdnnnghh.......",
+        "........aejmjeakkk.........",
+        ".........deeeeedda.........",
+        ".........aeeeebdda.........",
+        "........abmjbbbaaa.........",
+        "........adddddaaa.........."
+      ],
+      "anchor": [
+        -10,
+        -5
+      ]
+    },
+    "Left_Windup_Sword": {
+      "rows": [
+        "..aa.........",
+        ".aia.........",
+        "aapa.........",
+        "aacaaaaaaaaa.",
+        "aalaaggggglla",
+        "aacaaaaaaaaa.",
+        "aaja.........",
+        ".aba.........",
+        "..aa........."
+      ],
+      "anchor": [
+        6,
+        4
+      ]
+    },
+    "Left_Windup_Forearm": {
+      "rows": [
+        "....aaa.",
+        "...aajaa",
+        "..aajfaa",
+        ".aaebjaa",
+        ".aebjaa.",
+        "aaebja..",
+        "aebjaa..",
+        "aaaaa...",
+        ".aaa...."
+      ],
+      "anchor": [
+        2,
+        6
+      ]
+    },
+    "Left_Thrust_Body": {
+      "rows": [
+        "...........aaade...........",
+        "........aaaaaabmmc.........",
+        "......aaaaaaaebfmcccc......",
+        ".....aaaaaaaebbbfmcccc.....",
+        "...aaaaaaadebbbbbfcccccc...",
+        ".aaaaaaaadbbbbbbbfmcccccc..",
+        "aaaaaaaadbbbbbbbbbfcccccci.",
+        "aaaaaaaaebbbbbbbbbfccccccci",
+        "aaaaaaaaebbbbbbbbbfccccccci",
+        "aaaaaaabbbbbbbbbbbfccccccci",
+        "aaaaaaabbbbbbbbbbbfccccccil",
+        ".aaaaaabbbbbbbbbbbfccccccl.",
+        ".aaaaaabbbbbbbbbbbjcccccil.",
+        ".aaaaaabbbbbbbbbbfccccccil.",
+        ".aaaaabbbbbbbbbbbfccccccil.",
+        ".aaaaabbbbbbbbbbbfccccccil.",
+        ".aaaaabbdbbbbbbbfcccccccil.",
+        ".aaaaabbkbbbbbbbfccccccii..",
+        ".aaaabbbkbbbbbbbfccccccii..",
+        "..aaabbbkbbbbbbfccccccccd..",
+        "..aaabbbkbbbbbbjcccccmma...",
+        "...aabbbkbbbbfmiiiiocda....",
+        "...aabbbdbbffjoopieedd.....",
+        "....abbfdbjoooopfdddd......",
+        "....abjooopppedddeeee......",
+        "....ilpopcddddeeefjff......",
+        "....eeeedddejccccccjj......",
+        ".....ddebcccfeeeeebe.......",
+        ".....bfjccfedgggggk........",
+        ".....mcmfedbjeggggh........",
+        ".....aeeedebffegggh........",
+        ".....kddabmfbfbdggh........",
+        "......kkafmmfeeaghhh.......",
+        "......nnkemmfeanghhh.......",
+        "......nnnkeedknnnhhh.......",
+        "......kknnkkknnnnghhh......",
+        "......efennnnaaaakghh......",
+        ".....afjfdnnadeedda........",
+        ".....deeeea..addddda.......",
+        "...ajjfeea...aadddaa.......",
+        "...afmjea.....adddaa.......",
+        "....dadaa.....aaaaa........"
+      ],
+      "anchor": [
+        -10,
+        -6
+      ]
+    },
+    "Left_Thrust_Sword": {
+      "rows": [
+        "........................aa.........",
+        ".......................aia.........",
+        ".....aaaaaaaaaaaaaaaaaaapa.........",
+        "...aappppppppppppppppiiacaaaaaaaaa.",
+        "aaiiiiccclllllllllllcccalaaggggglla",
+        "..aaajjjjjjjjjjjjjjjjbbacaaaaaaaaa.",
+        "....aaaaaaaaaaaaaaaaaaaaja.........",
+        ".......................aba.........",
+        "........................aa........."
+      ],
+      "anchor": [
+        28,
+        4
+      ]
+    },
+    "Left_Thrust_Forearm": {
+      "rows": [
+        ".aaaaa........",
+        "aajjjaaaaaaaa.",
+        "aabbbjjjjjjjaa",
+        "aaeeebbbffffaa",
+        ".aaaaeeeeeeeaa",
+        "....aaaaaaaaa."
+      ],
+      "anchor": [
+        2,
+        2
+      ]
+    },
+    "Left_Recover_Body": {
+      "rows": [
+        "...........aaade...........",
+        "........aaaaaabmmc.........",
+        "......aaaaaaaebfmcccc......",
+        ".....aaaaaaaebbbfmcccc.....",
+        "...aaaaaaadebbbbbfcccccc...",
+        ".aaaaaaaadbbbbbbbfmcccccc..",
+        "aaaaaaaadbbbbbbbbbfcccccci.",
+        "aaaaaaaaebbbbbbbbbfccccccci",
+        "aaaaaaaaebbbbbbbbbfccccccci",
+        "aaaaaaabbbbbbbbbbbfccccccci",
+        "aaaaaaabbbbbbbbbbbfccccccil",
+        ".aaaaaabbbbbbbbbbbfccccccl.",
+        ".aaaaaabbbbbbbbbbbjcccccil.",
+        ".aaaaaabbbbbbbbbbfccccccil.",
+        ".aaaaabbbbbbbbbbbfccccccil.",
+        ".aaaaabbbbbbbbbbbfccccccil.",
+        ".aaaaabbdbbbbbbbfcccccccil.",
+        ".aaaaabbkbbbbbbbfccccccii..",
+        ".aaaabbbkbbbbbbbfccccccii..",
+        "..aaabbbkbbbbbbfccccccccd..",
+        "..aaabbbkbbbbbbjcccccmma...",
+        "...aabbbkbbbbfmiiiiocda....",
+        "...aabbbdbbffjoopieedd.....",
+        "....abbfdbjoooopfdddd......",
+        "....abjooopppedddeeee......",
+        "....ilpopcddddeeefjff......",
+        ".....ccjedddjjjjccjmfb.....",
+        ".....dddbfffmmmmmmggd......",
+        ".....debmcmjggngggng.......",
+        "......jcjjenejqeggnghh.....",
+        ".......feekdbfjjdgnghh.....",
+        ".......edgafbbbbegnngh.....",
+        ".......kakdmmjfedgnnghh....",
+        ".......nkkammmmbdknnghh....",
+        "........nnkemmjennnnghhh...",
+        "........knnneeaknnnngh.....",
+        ".......adeknnnnnkakn.......",
+        "......eeebdknnkdeeda.......",
+        ".....ejjbeeakkaddedda......",
+        ".....dbmjeda...adddda......",
+        "......abbda....adddaa......",
+        ".......aaa....aaaaaaa......"
+      ],
+      "anchor": [
+        -10,
+        -6
+      ]
+    },
+    "Left_Recover_Sword": {
+      "rows": [
+        "............aa.........",
+        "...........aia.........",
+        ".....aaaaaaapa.........",
+        "...aappppiiacaaaaaaaaa.",
+        "aaiiiicccccalaaggggglla",
+        "..aaajjjjbbacaaaaaaaaa.",
+        "....aaaaaaaaja.........",
+        "...........aba.........",
+        "............aa........."
+      ],
+      "anchor": [
+        16,
+        4
+      ]
+    },
+    "Left_Recover_Forearm": {
+      "rows": [
+        "......aaa.",
+        "...aaaajaa",
+        ".aaajjjfaa",
+        "aajjbbfeaa",
+        "aabbeeeaa.",
+        "aaeeaaaa..",
+        ".aaaa....."
+      ],
+      "anchor": [
+        2,
+        4
+      ]
+    },
+    "Right_Windup_Body": {
+      "rows": [
+        "..........aaaaddd...........",
+        "........aaaaadfmcccc........",
+        ".......aaaaaabbjcccccc......",
+        ".....aaaaaaaebbbjccccc......",
+        "....aaaaaaaebbbbfjcccccc....",
+        "..aaaaaaaaebbbbbbfcccccccci.",
+        "aaaaaaaaaebbbbbbbbfcccccccii",
+        "aaaaaaaaaebbbbbbbbbjccccccii",
+        "aaaaaaaaaebbbbbbbbbbjcccccii",
+        "aaaaaaaadbbbbbbbbbbbjcccccii",
+        ".aaaaaaaebbbbbbbbbbbjcccccii",
+        ".aaaaaaaebbbbbbbbbbbjccccci.",
+        ".aaaaaaaebbbbbbbbbbbjcccccl.",
+        ".aaaaaaadebbbbbbbbbbjccccil.",
+        ".aaaaaaaaebbbbbbbbbbjccccii.",
+        ".aaaaaaaaebbbbbbbbbbjccccii.",
+        ".aaaaaaaadbbbbbbbbbbfjcccii.",
+        ".aaaaaaaaadbbbbbbbbbefccill.",
+        "..aaaaaaaaaebbbbbbbbefccil..",
+        "..aaaaaaaaaaebbbbbbbefccii..",
+        "..aaaaaaaaaadbbbbbbbefciil..",
+        "...aafmaaaaaadbbbbbbefcii...",
+        "....aboiicaaaaadbbbbefcii...",
+        ".....dejpppppplilcbbefci....",
+        ".......ddeccccooopccccli....",
+        ".......eedddddmmcclooop.....",
+        "......fmjjjjjedeedbffff.....",
+        "......bbcccccmjjjjfbdde.....",
+        ".......bdgggggiccccmed......",
+        "........gnngnkeebmccmj......",
+        "........ngdeqqknkefjcm......",
+        "........kefffbkggkbbb.......",
+        "........aebbbfdggndbe.......",
+        ".......hdebjjmekkaddk.......",
+        "......hhgejmmmekkkknn.......",
+        "......hhhdfmmbknnnnn........",
+        "......hhhhaeeknnnnn.........",
+        ".........gnnnkqjfea.........",
+        ".........aaaaejmje..........",
+        ".........adadeeeed..........",
+        ".........adadeebbea.........",
+        ".........aaadejjjbd.........",
+        "...........aaadddaa........."
+      ],
+      "anchor": [
+        -9,
+        -5
+      ]
+    },
+    "Right_Windup_Sword": {
+      "rows": [
+        ".........aa..",
+        ".........aia.",
+        ".........apaa",
+        ".aaaaaaaaacaa",
+        "allgggggaalaa",
+        ".aaaaaaaaacaa",
+        ".........ajaa",
+        ".........aba.",
+        ".........aa.."
+      ],
+      "anchor": [
+        6,
+        4
+      ]
+    },
+    "Right_Windup_Forearm": {
+      "rows": [
+        ".aaaa.....",
+        "aajjaa....",
+        "aaffjaa...",
+        "aaeebjaa..",
+        ".aaaebjaa.",
+        "...aaebjaa",
+        "....aaebaa",
+        ".....aaeaa",
+        "......aaa."
+      ],
+      "anchor": [
+        7,
+        6
+      ]
+    },
+    "Right_Thrust_Body": {
+      "rows": [
+        "..........aaaaddd...........",
+        "........aaaaadfmcccc........",
+        ".......aaaaaabbjcccccc......",
+        ".....aaaaaaaebbbjccccc......",
+        "....aaaaaaaebbbbfjcccccc....",
+        "..aaaaaaaaebbbbbbfcccccccci.",
+        "aaaaaaaaaebbbbbbbbfcccccccii",
+        "aaaaaaaaaebbbbbbbbbjccccccii",
+        "aaaaaaaaaebbbbbbbbbbjcccccii",
+        "aaaaaaaadbbbbbbbbbbbjcccccii",
+        ".aaaaaaaebbbbbbbbbbbjcccccii",
+        ".aaaaaaaebbbbbbbbbbbjccccci.",
+        ".aaaaaaaebbbbbbbbbbbjcccccl.",
+        ".aaaaaaadebbbbbbbbbbjccccil.",
+        ".aaaaaaaaebbbbbbbbbbjccccii.",
+        ".aaaaaaaaebbbbbbbbbbjccccii.",
+        ".aaaaaaaadbbbbbbbbbbfjcccii.",
+        ".aaaaaaaaadbbbbbbbbbefccill.",
+        "..aaaaaaaaaebbbbbbbbefccil..",
+        "..aaaaaaaaaaebbbbbbbefccii..",
+        "..aaaaaaaaaadbbbbbbbefciil..",
+        "...aafmaaaaaadbbbbbbefcii...",
+        "....aboiicaaaaadbbbbefcii...",
+        ".....dejpppppplilcbbefci....",
+        ".......ddeccccooopccccli....",
+        ".......eedddddmmcclooop.....",
+        ".......bccccccjeddedddd.....",
+        ".......deeeeedmccccjddd.....",
+        ".........ngggkedficcbd......",
+        "........hggdbjfagebfm.......",
+        "........hggbfbbeakebe.......",
+        ".......hhgabbbfjbakda.......",
+        ".......hhhadbjmmfakkn.......",
+        ".......hhhgkejmmbknn........",
+        "......hhhhgnkebbknnn........",
+        ".....hhhhgnnnnkknnnk........",
+        ".........kaaaknnndbja.......",
+        "........addddakkdbjje.......",
+        ".......addddda..deeeee......",
+        ".......adddda...aaebjmjd....",
+        ".......addda.....adbjmbd....",
+        ".......aaaaaa.....aaaaa....."
+      ],
+      "anchor": [
+        -9,
+        -6
+      ]
+    },
+    "Right_Thrust_Sword": {
+      "rows": [
+        ".........aa........................",
+        ".........aia.......................",
+        ".........apaaaaaaaaaaaaaaaaaaa.....",
+        ".aaaaaaaaacaiippppppppppppppppaa...",
+        "allgggggaalaccclllllllllllccciiiiaa",
+        ".aaaaaaaaacabbjjjjjjjjjjjjjjjjaaa..",
+        ".........ajaaaaaaaaaaaaaaaaaaaa....",
+        ".........aba.......................",
+        ".........aa........................"
+      ],
+      "anchor": [
+        6,
+        4
+      ]
+    },
+    "Right_Thrust_Forearm": {
+      "rows": [
+        "........aaaaa.",
+        ".aaaaaaaajjjaa",
+        "aajjjjjjjbbbaa",
+        "aaffffbbbeeeaa",
+        "aaeeeeeeeaaaa.",
+        ".aaaaaaaaa...."
+      ],
+      "anchor": [
+        11,
+        2
+      ]
+    },
+    "Right_Recover_Body": {
+      "rows": [
+        "..........aaaaddd...........",
+        "........aaaaadfmcccc........",
+        ".......aaaaaabbjcccccc......",
+        ".....aaaaaaaebbbjccccc......",
+        "....aaaaaaaebbbbfjcccccc....",
+        "..aaaaaaaaebbbbbbfcccccccci.",
+        "aaaaaaaaaebbbbbbbbfcccccccii",
+        "aaaaaaaaaebbbbbbbbbjccccccii",
+        "aaaaaaaaaebbbbbbbbbbjcccccii",
+        "aaaaaaaadbbbbbbbbbbbjcccccii",
+        ".aaaaaaaebbbbbbbbbbbjcccccii",
+        ".aaaaaaaebbbbbbbbbbbjccccci.",
+        ".aaaaaaaebbbbbbbbbbbjcccccl.",
+        ".aaaaaaadebbbbbbbbbbjccccil.",
+        ".aaaaaaaaebbbbbbbbbbjccccii.",
+        ".aaaaaaaaebbbbbbbbbbjccccii.",
+        ".aaaaaaaadbbbbbbbbbbfjcccii.",
+        ".aaaaaaaaadbbbbbbbbbefccill.",
+        "..aaaaaaaaaebbbbbbbbefccil..",
+        "..aaaaaaaaaaebbbbbbbefccii..",
+        "..aaaaaaaaaadbbbbbbbefciil..",
+        "...aafmaaaaaadbbbbbbefcii...",
+        "....aboiicaaaaadbbbbefcii...",
+        ".....dejpppppplilcbbefci....",
+        ".......ddeccccooopccccli....",
+        ".......eedddddmmcclooop.....",
+        ".......jccccccfedddebbe.....",
+        ".......eeeeeeemmmmmbdd......",
+        ".......ggggggejmmccmde......",
+        "......hhggggbjjedfjcc.......",
+        ".....hhhnggeffbfekej........",
+        ".....hhgnnkbbbjmmdde........",
+        "....hhhgnnaeejmmjdkk........",
+        "....hhhgnnnkdfmmeknn........",
+        "...hhhhnnnnnkdeeknnn........",
+        "....hhhhnnnnnnnnnkk.........",
+        ".......akaaannnndbda........",
+        "......aaddddannkbjbee.......",
+        "......addddaa.kdbbbjje......",
+        "......adddda...aebmmjd......",
+        ".....aadddaa....aejjd.......",
+        "......aaaaaa.....aaa........"
+      ],
+      "anchor": [
+        -9,
+        -6
+      ]
+    },
+    "Right_Recover_Sword": {
+      "rows": [
+        ".........aa............",
+        ".........aia...........",
+        ".........apaaaaaaa.....",
+        ".aaaaaaaaacaiippppaa...",
+        "allgggggaalaccccciiiiaa",
+        ".aaaaaaaaacabbjjjjaaa..",
+        ".........ajaaaaaaaa....",
+        ".........aba...........",
+        ".........aa............"
+      ],
+      "anchor": [
+        6,
+        4
+      ]
+    },
+    "Right_Recover_Forearm": {
+      "rows": [
+        ".aaa......",
+        "aajaaaa...",
+        "aafjjjaaa.",
+        "aaefbbjjaa",
+        ".aaeeebbaa",
+        "..aaaaeeaa",
+        ".....aaaa."
+      ],
+      "anchor": [
+        7,
+        4
+      ]
+    },
+    "Up_Windup_Body": {
+      "rows": [
+        "..........aaaadeb...........",
+        "........aaaaadbcccc.........",
+        "......aaaaaadbbccccccc......",
+        ".....aaaaaaabbbjcccccccc....",
+        "....aaaaaaaebbbfcccccccc....",
+        "...aaaaaaaebbbbfccccccccc...",
+        "..aaaaaaaabbbbbfccccccccci..",
+        "aaaaaaaaaabbbbbfccccccccciii",
+        "aaaaaaaaaabbbbbfccccccccciii",
+        "aaaaaaaaaebbbbbfccccccccciii",
+        "aaaaaaaaabbbbbbbjcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfccccccccii.",
+        "aaaaaaaaabbbbbbbfccccccccii.",
+        ".aaaaaaaaebbbbbbfccccccciii.",
+        "..aaaaaaaabbbbbbfcccccccii..",
+        "..aaaaaaaabbbbbbfcccccccii..",
+        "...aaaaaaabbbbbbfccccccii...",
+        "....aaaaaadbbbbbfcccccci....",
+        ".....cmaaaaebbbbfccclp......",
+        ".....blppfdabbfjjipppbe.....",
+        "....bdebmooocfmoooofedbf....",
+        "...mcbbeddfpppppceeeebmc....",
+        "...gjmcbeeeeeeeeeeebfmjfg...",
+        "..ggggfcccmbeeeeemcccegggg..",
+        "..dggggbcccmjfffjcccfgggkb..",
+        ".efdgggheeecccccceeehggkbje.",
+        "aebjeghhgggeeeeeeggghgdfjbea",
+        "aeeffehhhgggggggggghhhqjbeea",
+        "aebfmqhhhhhgggggghhhhhejfbea",
+        "aebjfghhhhhhhhhhhhhhhhgbfbea",
+        ".dde.hhhgghhhhhhhhhhhh.adea.",
+        "..aa..h.nnnghhhhgggghh..aa..",
+        "........nkkkggggkkkk........",
+        "........aebbdaadbbed........",
+        "........dfmje.aejjbd........",
+        "........dbffe.aebfba........",
+        "........aebfd.adeeea........",
+        ".........aaaa.aaaaa........."
+      ],
+      "anchor": [
+        -9,
+        -5
+      ]
+    },
+    "Up_Windup_Sword": {
+      "rows": [
+        "..aaaaa..",
+        ".aaaaaaa.",
+        "aipclcjba",
+        "aaaaaaaaa",
+        "...aaa...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...ala...",
+        "...ala...",
+        "....a...."
+      ],
+      "anchor": [
+        4,
+        6
+      ]
+    },
+    "Up_Windup_Forearm": {
+      "rows": [
+        ".....aaa.",
+        ".aaaaajaa",
+        "aajjjjbaa",
+        "aafffbeaa",
+        "aaeeeeaa.",
+        ".aaaaaa.."
+      ],
+      "anchor": [
+        6,
+        2
+      ]
+    },
+    "Up_Thrust_Body": {
+      "rows": [
+        "..........aaaadeb...........",
+        "........aaaaadbcccc.........",
+        "......aaaaaadbbccccccc......",
+        ".....aaaaaaabbbjcccccccc....",
+        "....aaaaaaaebbbfcccccccc....",
+        "...aaaaaaaebbbbfccccccccc...",
+        "..aaaaaaaabbbbbfccccccccci..",
+        "aaaaaaaaaabbbbbfccccccccciii",
+        "aaaaaaaaaabbbbbfccccccccciii",
+        "aaaaaaaaaebbbbbfccccccccciii",
+        "aaaaaaaaabbbbbbbjcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        ".aaaaaaaabbbbbbbfccccccccii.",
+        ".aaaaaaaabbbbbbbfccccccccii.",
+        ".aaaaaaaaebbbbbbfccccccciii.",
+        "..aaaaaaaabbbbbbfcccccccii..",
+        "..aaaaaaaabbbbbbfcccccccii..",
+        "...aaaaaaabbbbbbfccccccii...",
+        "....aaaaaadbbbbbfcccccci....",
+        ".....cmaaaaebbbbfccclp......",
+        ".....blppfdabbfjjipppbe.....",
+        "....bdebmooocfmoooofedbf....",
+        "...mcbbeddfpppppceeeebmc....",
+        "...nejjjfbfeeeeeeeefffmjbg..",
+        "...kgggmmccjeeeeeejccmfgnd..",
+        "..bekgggfmmmmmmmmmmmmgggaqe.",
+        "..addghhgggdccccccggghgkded.",
+        "..ddedhhhhgggggggggghhgeeed.",
+        "..eeeehhhhhhgggggghhhhdbebe.",
+        "..deehhhhhhhhhhhhhhhhhaebed.",
+        "...aghhhhhhhhhhhhhhhhhhaaa..",
+        "......hh.nnghhhhhhhhhhh.....",
+        ".........keeehhhgkkn.hh.....",
+        ".........ejmmekaddda........",
+        ".........efffbaaddda........",
+        ".........ebbbfdadda.........",
+        ".........debjjdaaa..........",
+        ".........aaadaa............."
+      ],
+      "anchor": [
+        -9,
+        -6
+      ]
+    },
+    "Up_Thrust_Sword": {
+      "rows": [
+        "....a....",
+        "....a....",
+        "....ia...",
+        "...aia...",
+        "...aiaa..",
+        "..apija..",
+        "..apcja..",
+        "..apcja..",
+        "..apcja..",
+        "..aplja..",
+        "..aplja..",
+        "..aplja..",
+        "..aplja..",
+        "..aplja..",
+        "..aplja..",
+        "..aplja..",
+        "..aplja..",
+        "..aplja..",
+        "..aplja..",
+        "..aplja..",
+        "..apcja..",
+        "..aicba..",
+        "..aicba..",
+        ".aaaaaaa.",
+        "aipclcjba",
+        "aaaaaaaaa",
+        "...aaa...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...ala...",
+        "...ala...",
+        "....a...."
+      ],
+      "anchor": [
+        4,
+        28
+      ]
+    },
+    "Up_Thrust_Forearm": {
+      "rows": [
+        "......aaa.",
+        ".....aaaaa",
+        ".....aebja",
+        ".....aebja",
+        ".....aebja",
+        ".....aebja",
+        ".....aebja",
+        ".....aebja",
+        ".....aebja",
+        ".....aebja",
+        "...aaaebja",
+        "..aajjfeaa",
+        ".aajffeaa.",
+        "aajfeeaa..",
+        "aafeaaa...",
+        "aaeaa.....",
+        ".aaa......"
+      ],
+      "anchor": [
+        7,
+        2
+      ]
+    },
+    "Up_Recover_Body": {
+      "rows": [
+        "..........aaaadeb...........",
+        "........aaaaadbcccc.........",
+        "......aaaaaadbbccccccc......",
+        ".....aaaaaaabbbjcccccccc....",
+        "....aaaaaaaebbbfcccccccc....",
+        "...aaaaaaaebbbbfccccccccc...",
+        "..aaaaaaaabbbbbfccccccccci..",
+        "aaaaaaaaaabbbbbfccccccccciii",
+        "aaaaaaaaaabbbbbfccccccccciii",
+        "aaaaaaaaaebbbbbfccccccccciii",
+        "aaaaaaaaabbbbbbbjcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfcccccccciii",
+        "aaaaaaaaabbbbbbbfccccccccii.",
+        ".aaaaaaaaebbbbbbfccccccciii.",
+        "..aaaaaaaabbbbbbfcccccccii..",
+        "..aaaaaaaabbbbbbfcccccccii..",
+        "...aaaaaaabbbbbbfccccccii...",
+        "....aaaaaadbbbbbfcccccci....",
+        ".....cmaaaaebbbbfccclp......",
+        ".....blppfdabbfjjipppbe.....",
+        "....bdebmooocfmoooofedbf....",
+        "...mcbbeddfpppppceeeebmc....",
+        "...ggffjfffeeeeeeefffmffg...",
+        "..eegggjcccjbeeeejcccmgnb...",
+        ".effegggfmmmmmmmmcmmmggdba..",
+        "aeebfekhggggmmmmcfggghkdda..",
+        "aebfjfahhhgggggggggghhddda..",
+        "aebjjbkhhhhhggggghhhhhgeda..",
+        "..deeahhhhhhhhhhhhhhhhhaa...",
+        "...a..hhhhhhhhhhhhhhhhhh....",
+        "......hhgggghhhgggghhh......",
+        "........nkkkgggkkkkg........",
+        "........adddakdmmjea........",
+        "........adddaaejjjea........",
+        ".........aadaabffbea........",
+        "..........aaadmmjbda........",
+        ".............adddaaa........"
+      ],
+      "anchor": [
+        -9,
+        -6
+      ]
+    },
+    "Up_Recover_Sword": {
+      "rows": [
+        "....a....",
+        "....a....",
+        "....ia...",
+        "...aia...",
+        "...aiaa..",
+        "..apija..",
+        "..apcja..",
+        "..apcja..",
+        "..apcja..",
+        "..aicba..",
+        "..aicba..",
+        ".aaaaaaa.",
+        "aipclcjba",
+        "aaaaaaaaa",
+        "...aaa...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...aga...",
+        "...ala...",
+        "...ala...",
+        "....a...."
+      ],
+      "anchor": [
+        4,
+        16
+      ]
+    },
+    "Up_Recover_Forearm": {
+      "rows": [
+        ".....aaa.",
+        "....aaaaa",
+        "....aebja",
+        "....aebja",
+        "...aaebja",
+        ".aaaebjaa",
+        "aajjebja.",
+        "aaffeeaa.",
+        "aaeeaaa..",
+        ".aaaa...."
+      ],
+      "anchor": [
+        6,
+        2
+      ]
+    }
+  },
+  "poses": [
+    {
+      "name": "Down_Windup",
+      "duration": 130,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Down_Windup_Body",
+          "part": "Down_Windup_Body",
+          "at": [
+            20,
+            20
+          ]
+        },
+        {
+          "name": "Down_Windup_Forearm",
+          "part": "Down_Windup_Forearm",
+          "at": [
+            38,
+            59
+          ]
+        },
+        {
+          "name": "Down_Windup_Sword",
+          "part": "Down_Windup_Sword",
+          "at": [
+            38,
+            59
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            38,
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Down_Thrust",
+      "duration": 90,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Down_Thrust_Body",
+          "part": "Down_Thrust_Body",
+          "at": [
+            20,
+            20
+          ]
+        },
+        {
+          "name": "Down_Thrust_Forearm",
+          "part": "Down_Thrust_Forearm",
+          "at": [
+            39,
+            57
+          ]
+        },
+        {
+          "name": "Down_Thrust_Sword",
+          "part": "Down_Thrust_Sword",
+          "at": [
+            39,
+            57
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            39,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Down_Recover",
+      "duration": 160,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Down_Recover_Body",
+          "part": "Down_Recover_Body",
+          "at": [
+            20,
+            20
+          ]
+        },
+        {
+          "name": "Down_Recover_Forearm",
+          "part": "Down_Recover_Forearm",
+          "at": [
+            36,
+            58
+          ]
+        },
+        {
+          "name": "Down_Recover_Sword",
+          "part": "Down_Recover_Sword",
+          "at": [
+            36,
+            58
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            36,
+            58
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Left_Windup",
+      "duration": 130,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Left_Windup_Body",
+          "part": "Left_Windup_Body",
+          "at": [
+            21,
+            20
+          ]
+        },
+        {
+          "name": "Left_Windup_Forearm",
+          "part": "Left_Windup_Forearm",
+          "at": [
+            40,
+            60
+          ]
+        },
+        {
+          "name": "Left_Windup_Sword",
+          "part": "Left_Windup_Sword",
+          "at": [
+            40,
+            60
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            40,
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Left_Thrust",
+      "duration": 90,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Left_Thrust_Body",
+          "part": "Left_Thrust_Body",
+          "at": [
+            17,
+            20
+          ]
+        },
+        {
+          "name": "Left_Thrust_Forearm",
+          "part": "Left_Thrust_Forearm",
+          "at": [
+            30,
+            53
+          ]
+        },
+        {
+          "name": "Left_Thrust_Sword",
+          "part": "Left_Thrust_Sword",
+          "at": [
+            30,
+            53
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            30,
+            53
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Left_Recover",
+      "duration": 160,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Left_Recover_Body",
+          "part": "Left_Recover_Body",
+          "at": [
+            19,
+            20
+          ]
+        },
+        {
+          "name": "Left_Recover_Forearm",
+          "part": "Left_Recover_Forearm",
+          "at": [
+            35,
+            57
+          ]
+        },
+        {
+          "name": "Left_Recover_Sword",
+          "part": "Left_Recover_Sword",
+          "at": [
+            35,
+            57
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            35,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Right_Windup",
+      "duration": 130,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Right_Windup_Body",
+          "part": "Right_Windup_Body",
+          "at": [
+            19,
+            20
+          ]
+        },
+        {
+          "name": "Right_Windup_Forearm",
+          "part": "Right_Windup_Forearm",
+          "at": [
+            48,
+            60
+          ]
+        },
+        {
+          "name": "Right_Windup_Sword",
+          "part": "Right_Windup_Sword",
+          "at": [
+            48,
+            60
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            48,
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Right_Thrust",
+      "duration": 90,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Right_Thrust_Body",
+          "part": "Right_Thrust_Body",
+          "at": [
+            23,
+            20
+          ]
+        },
+        {
+          "name": "Right_Thrust_Forearm",
+          "part": "Right_Thrust_Forearm",
+          "at": [
+            57,
+            53
+          ]
+        },
+        {
+          "name": "Right_Thrust_Sword",
+          "part": "Right_Thrust_Sword",
+          "at": [
+            57,
+            53
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            57,
+            53
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Right_Recover",
+      "duration": 160,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Right_Recover_Body",
+          "part": "Right_Recover_Body",
+          "at": [
+            21,
+            20
+          ]
+        },
+        {
+          "name": "Right_Recover_Forearm",
+          "part": "Right_Recover_Forearm",
+          "at": [
+            54,
+            57
+          ]
+        },
+        {
+          "name": "Right_Recover_Sword",
+          "part": "Right_Recover_Sword",
+          "at": [
+            54,
+            57
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            54,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Up_Windup",
+      "duration": 130,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Up_Windup_Sword",
+          "part": "Up_Windup_Sword",
+          "at": [
+            56,
+            54
+          ]
+        },
+        {
+          "name": "Up_Windup_Forearm",
+          "part": "Up_Windup_Forearm",
+          "at": [
+            56,
+            54
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            56,
+            54
+          ]
+        },
+        {
+          "name": "Up_Windup_Body",
+          "part": "Up_Windup_Body",
+          "at": [
+            20,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Up_Thrust",
+      "duration": 90,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Up_Thrust_Sword",
+          "part": "Up_Thrust_Sword",
+          "at": [
+            57,
+            43
+          ]
+        },
+        {
+          "name": "Up_Thrust_Forearm",
+          "part": "Up_Thrust_Forearm",
+          "at": [
+            57,
+            43
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            57,
+            43
+          ]
+        },
+        {
+          "name": "Up_Thrust_Body",
+          "part": "Up_Thrust_Body",
+          "at": [
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Up_Recover",
+      "duration": 160,
+      "origin": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "name": "Up_Recover_Sword",
+          "part": "Up_Recover_Sword",
+          "at": [
+            59,
+            48
+          ]
+        },
+        {
+          "name": "Up_Recover_Forearm",
+          "part": "Up_Recover_Forearm",
+          "at": [
+            59,
+            48
+          ]
+        },
+        {
+          "name": "Gauntlet",
+          "part": "Gauntlet",
+          "at": [
+            59,
+            48
+          ]
+        },
+        {
+          "name": "Up_Recover_Body",
+          "part": "Up_Recover_Body",
+          "at": [
+            20,
+            20
+          ]
+        }
+      ]
+    }
+  ],
+  "animations": {
+    "Attack_Down": {
+      "frames": [
+        "Down_Windup",
+        "Down_Thrust",
+        "Down_Recover"
+      ],
+      "loop": false
+    },
+    "Attack_Left": {
+      "frames": [
+        "Left_Windup",
+        "Left_Thrust",
+        "Left_Recover"
+      ],
+      "loop": false
+    },
+    "Attack_Right": {
+      "frames": [
+        "Right_Windup",
+        "Right_Thrust",
+        "Right_Recover"
+      ],
+      "loop": false
+    },
+    "Attack_Up": {
+      "frames": [
+        "Up_Windup",
+        "Up_Thrust",
+        "Up_Recover"
+      ],
+      "loop": false
+    }
+  },
+  "sheet": {
+    "columns": 3
+  }
+}

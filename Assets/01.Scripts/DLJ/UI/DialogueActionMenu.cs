@@ -24,6 +24,7 @@ public sealed class DialogueActionMenu : MonoBehaviour
     private int openedFrame;
 
     public bool IsOpen => selectedChoice >= 0;
+    internal bool ChoiceInputEnabled { get; set; } = true;
 
     public void Open()
     {
@@ -37,16 +38,19 @@ public sealed class DialogueActionMenu : MonoBehaviour
         EventSystem.current?.SetSelectedGameObject(gameObject);
     }
 
+    internal void BeginEntrance()
+    {
+        ChoiceInputEnabled = false;
+        dialogue.Text = previousText;
+    }
+
     public void Close(bool restoreFocus = true)
     {
         if (!IsOpen) return;
 
         selectedChoice = -1;
-        if (dialogue != null)
-        {
-            dialogue.Text = previousText;
-            dialogue.ResumeMessages();
-        }
+        ChoiceInputEnabled = true;
+        if (dialogue != null) dialogue.Text = previousText;
         if (restoreFocus && returnFocus != null && returnFocus.activeInHierarchy)
             EventSystem.current?.SetSelectedGameObject(returnFocus);
     }
@@ -65,6 +69,8 @@ public sealed class DialogueActionMenu : MonoBehaviour
             Close();
             return;
         }
+
+        if (!ChoiceInputEnabled) return;
 
         if (input.submit?.action?.WasPerformedThisFrame() == true)
         {
@@ -96,8 +102,10 @@ public sealed class DialogueActionMenu : MonoBehaviour
         TurnManager.Instance.EndTurn();
     }
 
-    private void ShowChoices()
+    internal void ShowChoices()
     {
+        if (!IsOpen || dialogue == null) return;
+
         string text = prompt ?? string.Empty;
         string effect = choices[selectedChoice].effect;
         int firstRowEnd = Mathf.Min(1, choices.Length - 1);

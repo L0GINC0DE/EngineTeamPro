@@ -22,13 +22,20 @@ foreach ($source in $sources) {
 Copy-Item -LiteralPath (Join-Path $repoPath 'Assets/Plugins/Demigiant/DOTween/DOTween.dll') -Destination (Join-Path $ValidationPath 'Assets/Plugins') -Force
 Copy-Item -Path (Join-Path $repoPath 'Assets/Plugins/Demigiant/DOTween/Modules/*.cs') -Destination (Join-Path $ValidationPath 'Assets/Runtime') -Force
 Copy-Item -LiteralPath (Join-Path $repoPath 'ProjectSettings/ProjectVersion.txt') -Destination (Join-Path $ValidationPath 'ProjectSettings') -Force
-foreach ($asset in @('DestructionCracks_DLJ.png','DestructionCracks_DLJ.png.meta')) {
+Copy-Item -LiteralPath (Join-Path $repoPath 'ProjectSettings/ProjectSettings.asset') -Destination (Join-Path $ValidationPath 'ProjectSettings') -Force
+foreach ($asset in @('DestructionCracks_DLJ.png','DestructionCracks_DLJ.png.meta',
+    'PlayerBodySpin_DLJ.png','PlayerBodySpin_DLJ.png.meta',
+    'ParrySuccessOrb_DLJ.png','ParrySuccessOrb_DLJ.png.meta')) {
     Copy-Item -LiteralPath (Join-Path $repoPath "Assets/Resources/$asset") -Destination (Join-Path $ValidationPath 'Assets/Resources') -Force
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EquippedUITests.cs') -Destination (Join-Path $ValidationPath 'Assets/Tests') -Force
+foreach ($asset in @('UIFocusOutlineCanvas_DLJ.shadergraph', 'UIFocusOutlineCanvas_DLJ.shadergraph.meta',
+    'OutlineSample.shadersubgraph', 'OutlineSample.shadersubgraph.meta')) {
+    Copy-Item -LiteralPath (Join-Path $repoPath "Assets/05.Shaders/$asset") -Destination (Join-Path $ValidationPath 'Assets') -Force
+}
 '{"name":"DLJEquipped.Runtime","references":["Unity.2D.Animation.Runtime","Unity.ugui","Unity.TextMeshPro","Unity.Cinemachine","Unity.InputSystem"]}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Assets/Runtime/DLJEquipped.Runtime.asmdef') -Encoding ascii
-'{"name":"DLJEquipped.Tests","references":["DLJEquipped.Runtime","Unity.ugui","Unity.2D.Animation.Runtime","Unity.TextMeshPro"],"optionalUnityReferences":["TestAssemblies"]}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Assets/Tests/DLJEquipped.Tests.asmdef') -Encoding ascii
-'{"dependencies":{"com.unity.2d.animation":"13.0.5","com.unity.cinemachine":"3.1.7","com.unity.inputsystem":"1.19.0","com.unity.ugui":"2.0.0","com.unity.test-framework":"1.6.0","com.unity.modules.physics2d":"1.0.0","com.unity.modules.audio":"1.0.0"}}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Packages/manifest.json') -Encoding ascii
+'{"name":"DLJEquipped.Tests","references":["DLJEquipped.Runtime","Unity.ugui","Unity.2D.Animation.Runtime","Unity.TextMeshPro","Unity.InputSystem"],"optionalUnityReferences":["TestAssemblies"]}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Assets/Tests/DLJEquipped.Tests.asmdef') -Encoding ascii
+'{"dependencies":{"com.unity.2d.animation":"13.0.5","com.unity.cinemachine":"3.1.7","com.unity.inputsystem":"1.19.0","com.unity.render-pipelines.universal":"17.3.0","com.unity.ugui":"2.0.0","com.unity.test-framework":"1.6.0","com.unity.modules.physics2d":"1.0.0","com.unity.modules.audio":"1.0.0","com.unity.modules.particlesystem":"1.0.0"}}' | Set-Content -LiteralPath (Join-Path $ValidationPath 'Packages/manifest.json') -Encoding ascii
 $resultPath = Join-Path $ValidationPath 'results.xml'
 $logPath = Join-Path $ValidationPath 'editor.log'
 if (Test-Path -LiteralPath $resultPath) { Remove-Item -LiteralPath $resultPath }

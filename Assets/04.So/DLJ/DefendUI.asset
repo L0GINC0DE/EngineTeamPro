@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayableUISO
   uiType: 1
   displayName: "방어"
+  selectionArrowColor: {r: 0.7137255, g: 0.7058824, b: 0.9921569, a: 1}
   originalFunction: "방어 행동 선택. 그 턴의 플레이어 피격 계수 -50%. 방어 타이밍 입력과 별개."
   platformData: {fileID: 11400000, guid: 0af5a69d8dac475d85bf6c6200d63786, type: 2}
   damage: 1

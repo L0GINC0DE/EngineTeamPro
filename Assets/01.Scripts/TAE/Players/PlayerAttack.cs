@@ -13,13 +13,14 @@ namespace _01.Scripts.TAE.Players
 
         public bool TryAttack() => TryAttack(null);
 
-        public bool TryAttack(Func<BattleUnit, Func<bool>, IEnumerator> playAnimation)
+        public bool TryAttack(Func<BattleUnit, Func<bool>, IEnumerator> playAnimation,
+            Func<BattleUnit, bool> executeAttack = null, Action<BattleUnit, ParticleSystem> onDamage = null)
         {
             TurnManager manager = TurnManager.Instance;
             if (manager == null) return false;
 
             BattleUnit attackTarget = target != null ? target : manager.GetFirstLivingEnemy();
-            return manager.PlayerAttack(attackTarget, playAnimation);
+            return manager.PlayerAttack(attackTarget, playAnimation, executeAttack, onDamage);
         }
     }
 }

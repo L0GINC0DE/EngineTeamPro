@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayableUISO
   uiType: 0
   displayName: "공격"
+  selectionArrowColor: {r: 1, g: 0.6862745, b: 0.6901961, a: 1}
   originalFunction: "공격 행동 선택. 다른 UI를 무기로 들어도 공격 가능."
   platformData: {fileID: 11400000, guid: 0bc9b38bee9040c0ab5d7bb93780afba, type: 2}
   damage: 5

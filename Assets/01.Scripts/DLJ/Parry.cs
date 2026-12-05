@@ -38,18 +38,25 @@ public class Parry : MonoBehaviour
 
     public bool IsHolding => parryKey != KeyCode.None && Input.GetKey(parryKey);
 
-    protected virtual void OnEnable() => OnParryEvent.AddListener(ShakeOnSuccess);
+    protected virtual void OnEnable() => OnParryEvent.AddListener(PlaySuccessFeedback);
 
-    private void ShakeOnSuccess()
+    private void PlaySuccessFeedback()
     {
         if (parryShakeStrength > 0f)
             ParryShake.CreateEvent(transform.position, Vector3.right * parryShakeStrength);
+
+        if (!TryGetComponent(out Player player)) return;
+        player.PlayParryHitFeedback();
+        var appearance = player.GetComponentInChildren<PlayerAppearance>();
+        if (appearance != null && appearance.Weapon != null &&
+            appearance.Weapon.TryGetComponent(out SpriteRenderer weapon))
+            ParrySuccessOrb_DLJ.Spawn(weapon);
     }
 
     protected virtual void Update()
     {
         if (parryKey != KeyCode.None && Input.GetKeyDown(parryKey)
-            && (parryKey != KeyCode.J || !TryGetComponent(out Player player) || !player.CanAct))
+            && (parryKey != KeyCode.J || !TryGetComponent(out Player player) || !player.IsOwnTurn))
             Press();
 
         ExpireContacts(Time.time);
@@ -58,7 +65,7 @@ public class Parry : MonoBehaviour
 
     protected virtual void OnDisable()
     {
-        OnParryEvent.RemoveListener(ShakeOnSuccess);
+        OnParryEvent.RemoveListener(PlaySuccessFeedback);
         storedPress = NoPress;
         lockedUntil = 0;
         bufferWindow = 0;
@@ -77,6 +84,10 @@ public class Parry : MonoBehaviour
         if (!isActiveAndEnabled || now < lockedUntil) return;
 
         bool mashing = mashDepth > 0;
+        if (TryGetComponent(out Player player) && player.isActiveAndEnabled && !player.IsOwnTurn
+            && player.BattleUnit != null && player.BattleUnit.IsAlive)
+            player.GetComponentInChildren<PlayerAppearance>()?.PlayCape();
+
         OnPressed?.Invoke();
         if (mashing || !isActiveAndEnabled) return;
 

@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -103,10 +103,10 @@ TextureImporter:
       name: GreenWizardIdle_SubtleTurn_0
       rect:
         serializedVersion: 2
-        x: 129
-        y: 19
-        width: 442
-        height: 542
+        x: 114
+        y: 4
+        width: 472
+        height: 572
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

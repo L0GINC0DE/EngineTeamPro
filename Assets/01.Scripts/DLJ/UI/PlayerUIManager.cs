@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using _01.Scripts.TAE.Managers;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
@@ -15,17 +16,20 @@ public enum SelectionStep
 
 public class PlayerUIManager : MonoBehaviour
 {
+    private const float SelectionOpacity = .5f;
+    private const float UISelectionOpacity = .3f;
+    private static readonly int OutlineColor = Shader.PropertyToID("_OutlineColor");
+
     [SerializeField] private Player player;
     [SerializeField] private CanvasGroup buttonGroup;
     [SerializeField] private Selectable firstSelectedButton;
-
-    [Header("Equipped UI (DLJ)")]
-    [SerializeField] private EquippedUIView bodyUIView;
-    [SerializeField] private EquippedUIView weaponUIView;
+    [SerializeField] private Material focusOutlineMaterial;
+    [SerializeField] private Shader focusUIShader;
 
     [Header("전투 대사")]
     [SerializeField] private TextBarUI dialogue;
     [SerializeField] private DialogueActionMenu actionMenu;
+    [SerializeField] private PlayerTurnPresentation turnPresentation;
 
     public static PlayerUIManager Instance { get; private set; }
 
@@ -33,15 +37,22 @@ public class PlayerUIManager : MonoBehaviour
 
     private PlayableUI selectedPlayer;
     private PlayableUI selectedWeapon;
+    private PlayableUI focusedUI;
     private PlayableUI[] playableUI;
     private Button[] navigationButtons;
     private bool inputEnabled;
+    private Material focusUIMaterial;
 
     private PlayerAppearance playerAppearance;
+    private PlayerSelectionArrow_DLJ focusArrow;
+    private PlayerSelectionArrow_DLJ selectionArrow;
 
     // 현재 턴을 가진 플레이어만 UI를 선택할 수 있음
-    private bool CanSelect => isActiveAndEnabled && player != null && player.CanAct;
+    private bool CanSelect => isActiveAndEnabled && player != null && player.CanAct
+        && (turnPresentation == null || !turnPresentation.IsOpening);
     private bool IsActionMenuOpen => actionMenu != null && actionMenu.IsOpen;
+    private bool CanUseTurnButtons => !IsActionMenuOpen
+        && (turnPresentation == null || !turnPresentation.BlocksTurnButtons);
 
     private void Awake()
     {
@@ -52,10 +63,10 @@ public class PlayerUIManager : MonoBehaviour
         }
         Instance = this;
 
+        if (focusUIShader != null) focusUIMaterial = new Material(focusUIShader);
         if (player != null)
             playerAppearance = player.GetComponentInChildren<PlayerAppearance>(true);
 
-        // 장착 슬롯으로 옮긴 버튼도 원래 UI 순서에서 탐색함
         if (buttonGroup != null)
         {
             playableUI = buttonGroup.GetComponentsInChildren<PlayableUI>(true);
@@ -67,13 +78,13 @@ public class PlayerUIManager : MonoBehaviour
 
     private void OnDisable()
     {
-        RestoreViews();
         ResetSelection();
         SetInputEnabled(false);
     }
 
     private void OnDestroy()
     {
+        if (focusUIMaterial != null) Destroy(focusUIMaterial);
         if (Instance == this) Instance = null;
     }
 
@@ -82,72 +93,166 @@ public class PlayerUIManager : MonoBehaviour
         bool canSelect = CanSelect;
         if (canSelect && !inputEnabled)
         {
-            RestoreViews();
             ResetSelection();
-            if (player.BodyUI != null) player.BodyUI.gameObject.SetActive(true);
-            if (player.WeaponUI != null) player.WeaponUI.gameObject.SetActive(true);
             if (playerAppearance != null) playerAppearance.HideSelection();
         }
         else if (!canSelect) ResetSelection();
+
+        if (canSelect && CanUseTurnButtons && Keyboard.current?.kKey.wasPressedThisFrame == true)
+            CancelSelection();
         SetInputEnabled(canSelect);
     }
 
     private void LateUpdate()
     {
+        RefreshFocusOutline();
         if (!CanSelect || IsActionMenuOpen || dialogue == null) return;
 
-        GameObject selected = EventSystem.current?.currentSelectedGameObject;
-        PlayableUI focused = selected != null ? selected.GetComponent<PlayableUI>() : null;
-        dialogue.Refresh(TurnManager.Instance.GetFirstLivingEnemy(), focused);
+        dialogue.Refresh(TurnManager.Instance.GetFirstLivingEnemy());
     }
 
-    private void RestoreViews()
+    private void RefreshFocusOutline()
     {
-        // 선택한 순서의 역순으로 돌려놔야 원래 버튼 순서가 유지됨
-        if (weaponUIView != null) weaponUIView.Restore();
-        if (bodyUIView != null) bodyUIView.Restore();
+        PlayableUI ui = null;
+        var events = EventSystem.current;
+        GameObject focused = events?.currentSelectedGameObject;
+        if (CanSelect && CanUseTurnButtons && buttonGroup != null && focused != null &&
+            focused.transform.IsChildOf(buttonGroup.transform) &&
+            focused.TryGetComponent(out PlayableUI playable) && playable.isActiveAndEnabled &&
+            focused.TryGetComponent(out Selectable selectable) && selectable.IsInteractable())
+        {
+            if (CurrentStep == SelectionStep.Weapon && playable == selectedPlayer)
+                events.SetSelectedGameObject(FindNextFocus(selectable)?.gameObject);
+            else ui = playable;
+        }
+
+        SetFocusedUI(ui);
+    }
+
+    private void SetFocusedUI(PlayableUI ui)
+    {
+        if (focusedUI != ui)
+        {
+            RemoveArrow(ref focusArrow);
+            if (focusedUI != null) focusedUI.SetFocusOutline(null);
+            focusedUI = ui;
+            if (focusedUI != null)
+            {
+                Color color = focusOutlineMaterial != null && focusOutlineMaterial.HasProperty(OutlineColor)
+                    ? focusOutlineMaterial.GetColor(OutlineColor) : Color.white;
+                focusedUI.SetFocusOutline(color, focusUIMaterial);
+            }
+        }
+
+        SpriteRenderer preview = null;
+        if (playerAppearance != null)
+        {
+            UIType? type = ui != null && ui.CanEquip ? ui.UISo?.uiType : null;
+            playerAppearance.ShowFocusedBody(CurrentStep == SelectionStep.Player ? type : null, focusOutlineMaterial);
+            playerAppearance.ShowFocusedWeapon(CurrentStep == SelectionStep.Weapon ? type : null, focusOutlineMaterial);
+            preview = playerAppearance.FocusedBodyRenderer ?? playerAppearance.FocusedWeaponRenderer;
+        }
+        if (preview == null) RemoveArrow(ref focusArrow);
+        else if (focusArrow == null && ui != null) focusArrow = PlayerSelectionArrow_DLJ.Create(ui, preview);
     }
 
     private void ResetSelection()
     {
+        SetEquipmentSelection(selectedPlayer, false);
         CurrentStep = SelectionStep.Player;
         selectedPlayer = null;
         selectedWeapon = null;
+        RemoveArrow(ref selectionArrow);
+        UpdateSelectionAppearance();
+    }
+
+    private static void RemoveArrow(ref PlayerSelectionArrow_DLJ arrow)
+    {
+        if (arrow == null) return;
+        arrow.gameObject.SetActive(false);
+        Destroy(arrow.gameObject);
+        arrow = null;
+    }
+
+    private void UpdateSelectionAppearance()
+    {
+        bool selectingWeapon = CurrentStep == SelectionStep.Weapon;
+        SetEquipmentSelection(selectedPlayer, selectingWeapon);
+        if (selectionArrow != null) selectionArrow.gameObject.SetActive(selectingWeapon);
+        if (playerAppearance != null)
+            playerAppearance.SetSelectionOpacity(selectingWeapon ? SelectionOpacity : 1f);
+    }
+
+    private static void SetEquipmentSelection(PlayableUI ui, bool selected)
+    {
+        if (ui == null) return;
+        ui.SetSelectionOpacity(selected ? UISelectionOpacity : 1f);
+        ui.SetNavigationLocked(selected);
+    }
+
+    private void CancelSelection()
+    {
+        if (CurrentStep == SelectionStep.Player) return;
+
+        bool cancelBody = CurrentStep == SelectionStep.Weapon;
+        PlayableUI cancelled;
+        if (!cancelBody)
+        {
+            cancelled = selectedWeapon;
+            selectedWeapon = null;
+            CurrentStep = SelectionStep.Weapon;
+            if (playerAppearance != null && playerAppearance.Weapon != null)
+                playerAppearance.Weapon.HideSelection();
+            UpdateSelectionAppearance();
+        }
+        else
+        {
+            cancelled = selectedPlayer;
+            ResetSelection();
+        }
+
+        if (cancelBody && playerAppearance != null) playerAppearance.HideSelection();
+
+        if (cancelled != null && cancelled.TryGetComponent(out Selectable selectable) &&
+            selectable.IsActive() && selectable.IsInteractable())
+            EventSystem.current?.SetSelectedGameObject(cancelled.gameObject);
     }
 
     public void SelectPlayableUI(PlayableUI ui)
     {
-        if (!CanSelect || IsActionMenuOpen || ui == null || !ui.CanEquip || CurrentStep == SelectionStep.Action
+        if (!CanSelect || !CanUseTurnButtons || ui == null || !ui.CanEquip || CurrentStep == SelectionStep.Action
             || ui == selectedPlayer || ui == selectedWeapon) return;
 
-        Selectable selectable = ui.GetComponent<Selectable>();
-        Selectable next = selectable != null
-            ? selectable.FindSelectableOnRight() ?? selectable.FindSelectableOnLeft()
-            : null;
-        bool attached;
         if (CurrentStep == SelectionStep.Player)
         {
+            RemoveArrow(ref focusArrow);
             selectedPlayer = ui;
-            if (ui.UISo != null && playerAppearance != null) playerAppearance.ShowBody(ui.UISo.uiType);
-            attached = bodyUIView != null && bodyUIView.Attach(ui);
+            if (ui.UISo != null && playerAppearance != null)
+            {
+                playerAppearance.ShowBody(ui.UISo.uiType);
+                selectionArrow = PlayerSelectionArrow_DLJ.Create(ui, playerAppearance.BodyRenderer);
+            }
             CurrentStep = SelectionStep.Weapon;
         }
         else
         {
             selectedWeapon = ui;
-            if (ui.UISo != null && playerAppearance != null) playerAppearance.ShowWeapon(ui.UISo.uiType);
-            attached = weaponUIView != null && weaponUIView.Attach(ui);
+            if (playerAppearance != null)
+            {
+                playerAppearance.ShowFocusedWeapon(null);
+                if (ui.UISo != null) playerAppearance.ShowWeapon(ui.UISo.uiType);
+            }
             CurrentStep = SelectionStep.Action;
         }
 
-        if (!attached) ui.gameObject.SetActive(false);
+        UpdateSelectionAppearance();
         SetInputEnabled(CanSelect);
-        EventSystem.current?.SetSelectedGameObject(next != null ? next.gameObject : attached ? ui.gameObject : null);
+        EventSystem.current?.SetSelectedGameObject(FindNextFocus(ui.GetComponent<Selectable>())?.gameObject);
     }
 
     public void SelectAction(IPlayerAction action)
     {
-        if (!CanSelect || IsActionMenuOpen || CurrentStep != SelectionStep.Action || action == null) return;
+        if (!CanSelect || !CanUseTurnButtons || CurrentStep != SelectionStep.Action || action == null) return;
 
         if (selectedPlayer == null || !selectedPlayer.CanEquip || selectedWeapon == null || !selectedWeapon.CanEquip)
         {
@@ -191,7 +296,8 @@ public class PlayerUIManager : MonoBehaviour
             if (dialogue != null) dialogue.EndTurn();
         }
 
-        bool mainButtonsEnabled = enabled && !IsActionMenuOpen;
+        bool mainButtonsEnabled = enabled && CanUseTurnButtons;
+        if (!mainButtonsEnabled) SetFocusedUI(null);
         if (buttonGroup != null) buttonGroup.interactable = buttonGroup.blocksRaycasts = mainButtonsEnabled;
         if (mainButtonsEnabled) RefreshNavigation();
 
@@ -225,6 +331,17 @@ public class PlayerUIManager : MonoBehaviour
                 selectOnRight = FindNavigationButton(i, 1)
             };
         }
+    }
+
+    private Selectable FindNextFocus(Selectable current)
+    {
+        if (navigationButtons != null && current is Button button)
+        {
+            int index = Array.IndexOf(navigationButtons, button);
+            if (index >= 0) return FindNavigationButton(index, 1);
+        }
+
+        return current?.FindSelectableOnRight() ?? current?.FindSelectableOnLeft();
     }
 
     private Button FindNavigationButton(int start, int direction)

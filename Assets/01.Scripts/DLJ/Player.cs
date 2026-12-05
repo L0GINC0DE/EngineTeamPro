@@ -1,4 +1,5 @@
 using _01.Scripts.TAE;
+using _01.Scripts.TAE.Agents;
 using _01.Scripts.TAE.Managers;
 using _01.Scripts.TAE.Players;
 using UnityEngine;
@@ -6,6 +7,8 @@ using UnityEngine;
 [RequireComponent(typeof(BattleUnit), typeof(KTH_DefenseStats))]
 public class Player : MonoBehaviour
 {
+    private const float ParryRingScale = 0.7f;
+
     public BattleUnit BattleUnit { get; private set; }
     public PlayerAttack AttackCompo { get; private set; }
     public KTH_DefenseStats DefenseStats { get; private set; }
@@ -13,6 +16,10 @@ public class Player : MonoBehaviour
     public PlayableUI WeaponUI { get; private set; }
     public int BodyUtility => BodyUI != null ? BodyUI.Utility : 0;
     private TurnManager turnManager;
+    private HealthModule health;
+    private BossHitShake_DLJ hitShake;
+    private bool IsDamagingParry => TryGetComponent(out KTH_ParryModule parry) && parry.IsResolvingDamagingParry;
+    internal bool IsOwnTurn => turnManager != null && turnManager.IsPlayerTurn && turnManager.CurrentUnit == BattleUnit;
     public bool CanAct => isActiveAndEnabled && BattleUnit != null && BattleUnit.IsAlive
         && turnManager != null && turnManager.isActiveAndEnabled && !turnManager.BattleEnded
         && turnManager.CanPlayerAct && turnManager.CurrentUnit == BattleUnit;
@@ -24,7 +31,11 @@ public class Player : MonoBehaviour
         DefenseStats = GetComponent<KTH_DefenseStats>();
         if (DefenseStats == null) DefenseStats = gameObject.AddComponent<KTH_DefenseStats>();
         turnManager = TurnManager.Instance;
+        health = GetComponent<HealthModule>();
+        if (!TryGetComponent(out hitShake)) hitShake = gameObject.AddComponent<BossHitShake_DLJ>();
     }
+
+    private void OnEnable() => health.OnHitEvent.AddListener(PlayDamageRing);
 
     private void Update()
     {
@@ -33,7 +44,30 @@ public class Player : MonoBehaviour
 
     private void OnDisable()
     {
+        if (health != null) health.OnHitEvent.RemoveListener(PlayDamageRing);
         if (DefenseStats != null) DefenseStats.isDefending = false;
+    }
+
+    private void PlayDamageRing() => SpawnHitRing(IsDamagingParry);
+
+    internal void PlayParryHitFeedback()
+    {
+        if (!isActiveAndEnabled || IsDamagingParry) return;
+
+        hitShake.StrengthenHit(1f);
+        SpawnHitRing(parried: true);
+    }
+
+    private void SpawnHitRing(bool parried)
+    {
+        if (turnManager == null) return;
+        var particles = turnManager.SpawnHitParticles(transform.position);
+        if (!parried || particles == null) return;
+
+        var ring = particles.GetComponentInChildren<SpriteRenderer>();
+        if (ring == null) return;
+        ring.color = new Color(1f, 1f, 0f, ring.color.a);
+        ring.transform.localScale *= ParryRingScale;
     }
 
     public void Equip(PlayableUI body, PlayableUI weapon)
