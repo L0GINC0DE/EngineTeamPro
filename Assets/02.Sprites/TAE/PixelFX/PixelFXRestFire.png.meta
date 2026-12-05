@@ -1,0 +1,228 @@
+fileFormatVersion: 2
+guid: 3c9df374ef4e49a9b7c2f97772aebda9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: PixelFXRestFire_0
+  - first:
+      213: 21300002
+    second: PixelFXRestFire_1
+  - first:
+      213: 21300004
+    second: PixelFXRestFire_2
+  - first:
+      213: 21300006
+    second: PixelFXRestFire_3
+  - first:
+      213: 21300008
+    second: PixelFXRestFire_4
+  - first:
+      213: 21300010
+    second: PixelFXRestFire_5
+  - first:
+      213: 21300012
+    second: PixelFXRestFire_6
+  - first:
+      213: 21300014
+    second: PixelFXRestFire_7
+  - first:
+      213: 21300016
+    second: PixelFXRestFire_8
+  - first:
+      213: 21300018
+    second: PixelFXRestFire_9
+  - first:
+      213: 21300020
+    second: PixelFXRestFire_10
+  - first:
+      213: 21300022
+    second: PixelFXRestFire_11
+  - first:
+      213: 21300024
+    second: PixelFXRestFire_12
+  - first:
+      213: 21300026
+    second: PixelFXRestFire_13
+  - first:
+      213: 21300028
+    second: PixelFXRestFire_14
+  - first:
+      213: 21300030
+    second: PixelFXRestFire_15
+  - first:
+      213: 21300032
+    second: PixelFXRestFire_16
+  - first:
+      213: 21300034
+    second: PixelFXRestFire_17
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 18
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PixelFXRestFire_0
+      rect: {serializedVersion: 2, x: 0, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 4f0c489fad5643bab61cb72dcc1d6e09
+      internalID: 21300000
+    - serializedVersion: 2
+      name: PixelFXRestFire_1
+      rect: {serializedVersion: 2, x: 56, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 62423877ae304530935f5f711a0d66cc
+      internalID: 21300002
+    - serializedVersion: 2
+      name: PixelFXRestFire_2
+      rect: {serializedVersion: 2, x: 112, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: cdadb7becbf84d73ac5a233fafa01c65
+      internalID: 21300004
+    - serializedVersion: 2
+      name: PixelFXRestFire_3
+      rect: {serializedVersion: 2, x: 168, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: c5cfae3ea30f41e8bc1adfa5f908496a
+      internalID: 21300006
+    - serializedVersion: 2
+      name: PixelFXRestFire_4
+      rect: {serializedVersion: 2, x: 224, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: e79e770dd1d94e43a826cbd825a7386d
+      internalID: 21300008
+    - serializedVersion: 2
+      name: PixelFXRestFire_5
+      rect: {serializedVersion: 2, x: 280, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: e67431d60abf44bdac5a1b20989995c7
+      internalID: 21300010
+    - serializedVersion: 2
+      name: PixelFXRestFire_6
+      rect: {serializedVersion: 2, x: 0, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: ca94093bd7bf40a68cad824a84a80c2f
+      internalID: 21300012
+    - serializedVersion: 2
+      name: PixelFXRestFire_7
+      rect: {serializedVersion: 2, x: 56, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: a178e9e47e384d0294b457f5b75f8af9
+      internalID: 21300014
+    - serializedVersion: 2
+      name: PixelFXRestFire_8
+      rect: {serializedVersion: 2, x: 112, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 64f998e982e24e7693f78e6ac9a1af5c
+      internalID: 21300016
+    - serializedVersion: 2
+      name: PixelFXRestFire_9
+      rect: {serializedVersion: 2, x: 168, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: c2e0e1f1741f44f3a25a2417c9f5b7cf
+      internalID: 21300018
+    - serializedVersion: 2
+      name: PixelFXRestFire_10
+      rect: {serializedVersion: 2, x: 224, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 1b2a1180c72f47d9aadda3fda8a30223
+      internalID: 21300020
+    - serializedVersion: 2
+      name: PixelFXRestFire_11
+      rect: {serializedVersion: 2, x: 280, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 86c0af1536e247c6b19f8a64b66a7f66
+      internalID: 21300022
+    - serializedVersion: 2
+      name: PixelFXRestFire_12
+      rect: {serializedVersion: 2, x: 0, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 5de94ea837bb4fe4a41779f9a2cbe39b
+      internalID: 21300024
+    - serializedVersion: 2
+      name: PixelFXRestFire_13
+      rect: {serializedVersion: 2, x: 56, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: a8c8f3aa9423412e88ee80b741a48987
+      internalID: 21300026
+    - serializedVersion: 2
+      name: PixelFXRestFire_14
+      rect: {serializedVersion: 2, x: 112, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 8b53185039104991b932a2b1b064128e
+      internalID: 21300028
+    - serializedVersion: 2
+      name: PixelFXRestFire_15
+      rect: {serializedVersion: 2, x: 168, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: b6af8e8eaeac449291350084ef6ef411
+      internalID: 21300030
+    - serializedVersion: 2
+      name: PixelFXRestFire_16
+      rect: {serializedVersion: 2, x: 224, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 15945ac796294eaba5dc1b781b0f99f2
+      internalID: 21300032
+    - serializedVersion: 2
+      name: PixelFXRestFire_17
+      rect: {serializedVersion: 2, x: 280, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 9d0bdef62ce4482eababb710febf4ffa
+      internalID: 21300034
+    nameFileIdTable:
+      PixelFXRestFire_0: 21300000
+      PixelFXRestFire_1: 21300002
+      PixelFXRestFire_2: 21300004
+      PixelFXRestFire_3: 21300006
+      PixelFXRestFire_4: 21300008
+      PixelFXRestFire_5: 21300010
+      PixelFXRestFire_6: 21300012
+      PixelFXRestFire_7: 21300014
+      PixelFXRestFire_8: 21300016
+      PixelFXRestFire_9: 21300018
+      PixelFXRestFire_10: 21300020
+      PixelFXRestFire_11: 21300022
+      PixelFXRestFire_12: 21300024
+      PixelFXRestFire_13: 21300026
+      PixelFXRestFire_14: 21300028
+      PixelFXRestFire_15: 21300030
+      PixelFXRestFire_16: 21300032
+      PixelFXRestFire_17: 21300034

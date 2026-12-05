@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2525eaeca3a542a1aeb359846662a4ad, type: 3}
+  m_Name: SweepingSoundWavePattern
+  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Combat.Patterns.SweepingSoundWavePattern
+  bulletItem: {fileID: 11400000, guid: 40458070c0c44de3bd5c58923e5b0b55, type: 2}
+  thrownSpeaker: {fileID: 11400000, guid: 58352717c2c145f29d7965a111523ee6, type: 2}
+  spawnY: 0
+  roundTripSeconds: 4
+  shotInterval: 0.16
+  halfAngle: 30

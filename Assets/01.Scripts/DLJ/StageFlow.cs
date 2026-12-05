@@ -75,10 +75,10 @@ public sealed class StageFlow : MonoBehaviour
             yield return SceneManager.LoadSceneAsync(CurrentStage.travelScene);
             if (FindFirstObjectByType<RunPlayer>() is RunPlayer runner)
             {
-                PatternRunner patterns = FindFirstObjectByType<PatternRunner>();
+                PatternManager patterns = FindFirstObjectByType<PatternManager>();
                 if (patterns == null)
                 {
-                    Debug.LogError($"Travel scene '{CurrentStage.travelScene}' is missing a PatternRunner.", this);
+                    Debug.LogError($"Travel scene '{CurrentStage.travelScene}' is missing a PatternManager.", this);
                     yield break;
                 }
 

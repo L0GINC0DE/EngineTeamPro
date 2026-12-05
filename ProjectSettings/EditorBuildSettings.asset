@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/00.Scenes/TAE/TestRunningScene.unity
     guid: ba9d9d38ac8b508419cf94d842fff7ae
+  - enabled: 1
+    path: Assets/00.Scenes/TAE/RunningActionDialogue.unity
+    guid: a9eed2f14aff4b079927ec811cdc6460
+  - enabled: 1
+    path: Assets/00.Scenes/TAE/RunningRest.unity
+    guid: 57a547f553ef4c3d913de84a8ae7df69
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e570fa696ab644958d6d005192247141, type: 3}
+  m_Name: RestFastFireball
+  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Combat.Patterns.RestFirePattern
+  attack: 3
+  fire: {fileID: 11400000, guid: 4a1e28c6da1b45aaa79a4a096ff69fc8, type: 2}
+  parryFire: {fileID: 11400000, guid: 5dd3c6f11c1447fc8a3d2b4209ded36c, type: 2}
+  explosion: {fileID: 11400000, guid: 721cc9c6f78a43fa847c4cc712c5bdc6, type: 2}
+  fallingBranch: {fileID: 11400000, guid: 44e2f9dd0bdf4cc886cfeb8504a23258, type: 2}
+  shots: 3
+  interval: 0.55
+  enhancedExplosion: 1
