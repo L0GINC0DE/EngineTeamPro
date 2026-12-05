@@ -676,6 +676,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Managers.TurnManager
   player: {fileID: 1183141846}
   turnDelay: 0.8
+  enemyHitParticles: {fileID: 0}
 --- !u!4 &1204945009
 Transform:
   m_ObjectHideFlags: 0
@@ -709,7 +710,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2943675990633634669, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541428142897615676, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.186
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541428142897615676, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.768
       objectReference: {fileID: 0}
     - target: {fileID: 4936837781155003418, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
       propertyPath: m_LocalPosition.x
@@ -751,6 +760,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5410965498571914575, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 287005816931530472, guid: a4341a3b1baf430aaaead35fcc66d49b, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1928,7 +1941,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1551209110663627426, guid: 313977a48ab108b4792f8572c2865128, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3663983259573380044, guid: 313977a48ab108b4792f8572c2865128, type: 3}
       propertyPath: p6d.beamWidth

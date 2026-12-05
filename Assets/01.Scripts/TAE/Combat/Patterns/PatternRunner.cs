@@ -13,8 +13,20 @@ namespace _01.Scripts.TAE.Combat.Patterns
         {
             [Min(0f)] public float delayAfterPrevious;
             public PatternBase pattern;
+            [Tooltip("Start the next slot's delay when this pattern starts instead of waiting for it to finish.")]
+            public bool overlapNext;
         }
 
+        [Serializable]
+        private struct CycleOption
+        {
+            public PatternBase pattern;
+            [Min(0.01f)] public float cycleSeconds;
+        }
+
+        [SerializeField] private bool useFixedSequence;
+        [SerializeField] private CycleOption[] candidates = Array.Empty<CycleOption>();
+        [SerializeField, Min(0f)] private float firstAttackDelay;
         [SerializeField, Min(0.1f)] private float duration = 15f;
         [SerializeField, Min(0f)] private float spawnCutoffTime = 13.95f;
         [SerializeField] private PatternSlot[] slots = Array.Empty<PatternSlot>();
@@ -24,9 +36,12 @@ namespace _01.Scripts.TAE.Combat.Patterns
         private readonly List<Bullet> activeBullets = new();
         private float elapsed;
         private bool isRunning;
+        private bool managed;
+        private Coroutine cycle;
+        private Sprite markerSprite;
 
         public bool IsComplete => !isRunning && elapsed >= duration;
-        public bool CanSpawn => isRunning && elapsed < spawnCutoffTime;
+        public bool CanSpawn => managed || (isRunning && elapsed < spawnCutoffTime);
 
         private void Start()
         {
@@ -37,12 +52,59 @@ namespace _01.Scripts.TAE.Combat.Patterns
                 StartPhase();
         }
 
+        public void StartCycle(float startWindow)
+        {
+            StopCycle();
+            managed = true;
+            if (targetCamera == null) targetCamera = Camera.main;
+            StartSchedule(startWindow);
+        }
+
+        private void StartSchedule(float startWindow)
+        {
+            float stopStartingAt = Time.time + startWindow;
+            cycle = StartCoroutine(useFixedSequence
+                ? RunSlotsRoutine(stopStartingAt)
+                : RunCycle(stopStartingAt));
+        }
+
+        public void StopSpawning()
+        {
+            StopCycle();
+            managed = false;
+        }
+
+        public void StopCycle()
+        {
+            if (cycle != null) StopCoroutine(cycle);
+            cycle = null;
+        }
+
+        private IEnumerator RunCycle(float stopStartingAt)
+        {
+            float nextAttack = Time.time + firstAttackDelay;
+            while (candidates.Length > 0 && nextAttack < stopStartingAt)
+            {
+                while (Time.time < nextAttack)
+                    yield return null;
+
+                if (Time.time >= stopStartingAt) yield break;
+
+                CycleOption option = candidates[UnityEngine.Random.Range(0, candidates.Length)];
+                if (option.pattern != null)
+                    StartCoroutine(option.pattern.Execute(this));
+
+                nextAttack = Time.time + Mathf.Max(0.01f, option.cycleSeconds);
+            }
+        }
+
         public void StartPhase()
         {
             EndPhase();
+            managed = false;
             elapsed = 0f;
             isRunning = true;
-            StartCoroutine(RunSlotsRoutine());
+            StartSchedule(spawnCutoffTime);
         }
 
         private void Update()
@@ -54,24 +116,29 @@ namespace _01.Scripts.TAE.Combat.Patterns
                 EndPhase();
         }
 
-        private IEnumerator RunSlotsRoutine()
+        private IEnumerator RunSlotsRoutine(float stopStartingAt)
         {
+            if (firstAttackDelay > 0f)
+                yield return new WaitForSeconds(firstAttackDelay);
+
             for (int i = 0; i < slots.Length; i++)
             {
-                if (slots[i].delayAfterPrevious > 0f)
-                    yield return new WaitForSeconds(slots[i].delayAfterPrevious);
+                PatternSlot slot = slots[i];
+                if (slot.delayAfterPrevious > 0f)
+                    yield return new WaitForSeconds(slot.delayAfterPrevious);
 
-                if (!CanSpawn) yield break;
+                if (!CanSpawn || Time.time >= stopStartingAt) yield break;
 
-                PatternBase pattern = slots[i].pattern;
-                if (pattern == null) continue;
+                if (slot.pattern == null) continue;
 
                 Debug.Log($"[PatternRunner] 슬롯 {i} 시작 ({elapsed:F2}s)");
-                yield return StartCoroutine(pattern.Execute(this));
+                Coroutine attack = StartCoroutine(slot.pattern.Execute(this));
+                if (!slot.overlapNext)
+                    yield return attack;
             }
         }
 
-        public Bullet SpawnBullet(PoolItemSO item, Vector3 position)
+        public Bullet SpawnBullet(PoolItemSO item, Vector3 position, Vector2? direction = null)
         {
             if (!CanSpawn || item == null)
             {
@@ -84,8 +151,35 @@ namespace _01.Scripts.TAE.Combat.Patterns
             if (bullet == null) return null;
 
             bullet.transform.SetPositionAndRotation(position, item.Prefab.transform.rotation);
-            activeBullets.Add(bullet);
+            if (direction.HasValue) bullet.SetDirection(direction.Value);
+            if (!managed) activeBullets.Add(bullet);
             return bullet;
+        }
+
+        public Vector2 ViewportPoint(float x, float y)
+        {
+            return targetCamera.ViewportToWorldPoint(new Vector3(x, y, 0f));
+        }
+
+        public SpriteRenderer CreateMarker(Vector2 position, Vector2 size, Color color)
+        {
+            if (markerSprite == null)
+                markerSprite = Resources.Load<Sprite>("RunningTelegraph");
+
+            var marker = new GameObject("Pattern marker").AddComponent<SpriteRenderer>();
+            marker.transform.SetParent(transform, false);
+            marker.transform.position = position;
+            marker.transform.localScale = size;
+            marker.sprite = markerSprite;
+            marker.color = color;
+            marker.sortingOrder = 1;
+            return marker;
+        }
+
+        public Vector3 GetTopSpawnPosition(float viewportX)
+        {
+            Vector3 top = targetCamera.ViewportToWorldPoint(new Vector3(viewportX, 1f, 0f));
+            return new Vector3(top.x, top.y + 0.2f, 0f);
         }
 
         public Vector3 GetRightSpawnPosition(float yOffset = 0f)

@@ -1,0 +1,228 @@
+fileFormatVersion: 2
+guid: 06d54ec6d7e048829f7e997f3c971a38
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: PixelFXRestParryFire_0
+  - first:
+      213: 21300002
+    second: PixelFXRestParryFire_1
+  - first:
+      213: 21300004
+    second: PixelFXRestParryFire_2
+  - first:
+      213: 21300006
+    second: PixelFXRestParryFire_3
+  - first:
+      213: 21300008
+    second: PixelFXRestParryFire_4
+  - first:
+      213: 21300010
+    second: PixelFXRestParryFire_5
+  - first:
+      213: 21300012
+    second: PixelFXRestParryFire_6
+  - first:
+      213: 21300014
+    second: PixelFXRestParryFire_7
+  - first:
+      213: 21300016
+    second: PixelFXRestParryFire_8
+  - first:
+      213: 21300018
+    second: PixelFXRestParryFire_9
+  - first:
+      213: 21300020
+    second: PixelFXRestParryFire_10
+  - first:
+      213: 21300022
+    second: PixelFXRestParryFire_11
+  - first:
+      213: 21300024
+    second: PixelFXRestParryFire_12
+  - first:
+      213: 21300026
+    second: PixelFXRestParryFire_13
+  - first:
+      213: 21300028
+    second: PixelFXRestParryFire_14
+  - first:
+      213: 21300030
+    second: PixelFXRestParryFire_15
+  - first:
+      213: 21300032
+    second: PixelFXRestParryFire_16
+  - first:
+      213: 21300034
+    second: PixelFXRestParryFire_17
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteMeshType: 0
+  spritePixelsToUnits: 18
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_0
+      rect: {serializedVersion: 2, x: 0, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 759775434a83415c87b460218fa353c9
+      internalID: 21300000
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_1
+      rect: {serializedVersion: 2, x: 56, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 1825dffa0a6b44abaff46c2947e4465c
+      internalID: 21300002
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_2
+      rect: {serializedVersion: 2, x: 112, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 2b80c4855ec545bfb3e642b0bdce1a58
+      internalID: 21300004
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_3
+      rect: {serializedVersion: 2, x: 168, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: cc29bd7716854301a494ae6f5edb447b
+      internalID: 21300006
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_4
+      rect: {serializedVersion: 2, x: 224, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 0cedb5ff714c44bf858df9063ee56546
+      internalID: 21300008
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_5
+      rect: {serializedVersion: 2, x: 280, y: 72, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 8523c7b585794f5e818f9ab52e737dc4
+      internalID: 21300010
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_6
+      rect: {serializedVersion: 2, x: 0, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: f139444a5418487292c752ed4b308594
+      internalID: 21300012
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_7
+      rect: {serializedVersion: 2, x: 56, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 680303e7c28c4fb183381ac31dcb3f6b
+      internalID: 21300014
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_8
+      rect: {serializedVersion: 2, x: 112, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: c58ee2099a854e57abe28f512d5dbf69
+      internalID: 21300016
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_9
+      rect: {serializedVersion: 2, x: 168, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: c1a1634e1b9148c897e06164d37b321a
+      internalID: 21300018
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_10
+      rect: {serializedVersion: 2, x: 224, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: c74293668d3f4f0aa6cb7370113f4cad
+      internalID: 21300020
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_11
+      rect: {serializedVersion: 2, x: 280, y: 36, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 48e424a2a6d441248c3acda0678b67a4
+      internalID: 21300022
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_12
+      rect: {serializedVersion: 2, x: 0, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: e315ebc44c3e43428116706ba759da67
+      internalID: 21300024
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_13
+      rect: {serializedVersion: 2, x: 56, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 3e7139f023ba40cbbbc78c0f885fcbd2
+      internalID: 21300026
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_14
+      rect: {serializedVersion: 2, x: 112, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: c68fc28a9b674113b180c7f8c95b1f50
+      internalID: 21300028
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_15
+      rect: {serializedVersion: 2, x: 168, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: b0d5cde6f0ca44d391fe7ee82151bd28
+      internalID: 21300030
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_16
+      rect: {serializedVersion: 2, x: 224, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 6b2f735bed9f45e5bbfb5bceb61d3925
+      internalID: 21300032
+    - serializedVersion: 2
+      name: PixelFXRestParryFire_17
+      rect: {serializedVersion: 2, x: 280, y: 0, width: 56, height: 36}
+      alignment: 9
+      pivot: {x: 0.7857143, y: 0.5}
+      spriteID: 45f0f1e434c74c9db2631d5c80096d43
+      internalID: 21300034
+    nameFileIdTable:
+      PixelFXRestParryFire_0: 21300000
+      PixelFXRestParryFire_1: 21300002
+      PixelFXRestParryFire_2: 21300004
+      PixelFXRestParryFire_3: 21300006
+      PixelFXRestParryFire_4: 21300008
+      PixelFXRestParryFire_5: 21300010
+      PixelFXRestParryFire_6: 21300012
+      PixelFXRestParryFire_7: 21300014
+      PixelFXRestParryFire_8: 21300016
+      PixelFXRestParryFire_9: 21300018
+      PixelFXRestParryFire_10: 21300020
+      PixelFXRestParryFire_11: 21300022
+      PixelFXRestParryFire_12: 21300024
+      PixelFXRestParryFire_13: 21300026
+      PixelFXRestParryFire_14: 21300028
+      PixelFXRestParryFire_15: 21300030
+      PixelFXRestParryFire_16: 21300032
+      PixelFXRestParryFire_17: 21300034
