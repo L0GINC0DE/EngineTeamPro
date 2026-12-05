@@ -34,7 +34,14 @@ namespace _01.Scripts.TAE.Combat
             }
         }
 
-        private void Start() => SelectNextUnlocked(1);
+        private void Start()
+        {
+            if (stageFlow != null &&
+                TryChangeWeapon(weaponDataList?.uiDataList?.Find(data => data != null && data.uiType == stageFlow.EquippedUI)))
+                return;
+
+            SelectNextUnlocked(1);
+        }
 
         public bool IsUnlocked(UIType type) =>
             stageFlow != null ? stageFlow.IsUIUnlocked(type) : type == UIType.HealthBar;
@@ -67,6 +74,8 @@ namespace _01.Scripts.TAE.Combat
 
                 weapon.SetSpriteOverride();
                 CurrentWeapon.Value = weapon;
+                if (stageFlow != null && stageFlow.EquippedUI != data.uiType)
+                    stageFlow.SelectUI(data.uiType);
                 return true;
             }
 

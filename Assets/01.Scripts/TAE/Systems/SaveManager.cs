@@ -12,6 +12,7 @@ namespace _01.Scripts.TAE.Systems
         private readonly List<ISaveable> saves = new();
 
         public SaveData CurrentData { get; private set; } = new();
+        public void ResetData() => CurrentData = new SaveData();
 
         protected override void Awake()
         {

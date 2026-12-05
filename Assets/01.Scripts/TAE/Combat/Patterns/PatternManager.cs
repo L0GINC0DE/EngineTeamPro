@@ -95,11 +95,11 @@ namespace _01.Scripts.TAE.Combat.Patterns
 
             Page page = pages[pageIndex];
             foreach (PatternRunner runner in page.runners)
-                runner.StopCycle();
+                if (runner != null) runner.StopCycle();
 
             if (!finaleStarted) return;
             foreach (PatternRunner runner in page.finaleRunners)
-                runner.StopCycle();
+                if (runner != null) runner.StopCycle();
         }
     }
 }
