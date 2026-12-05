@@ -13,6 +13,7 @@ namespace _01.Scripts.TAE.Players
     {
         [SerializeField] private PlayerAnimator playerAnimator;
         [SerializeField] private SpriteRenderer hurtboxMarker;
+        [SerializeField] private SpriteRenderer bottom;
         [SerializeField, Min(0f)] private float boostedMoveSpeed = 11.217361f;
 
         public PlayerInputReader InputCompo { get; private set; }
@@ -51,6 +52,13 @@ namespace _01.Scripts.TAE.Players
             if (mainCam == null || !mainCam.orthographic) return;
 
             WorldUnitsPerPixel = 2f * mainCam.orthographicSize / 720f;
+            if (bottom != null)
+            {
+                Bounds bounds = bottom.bounds;
+                MoveCompo.SetTopDownBounds(Rect.MinMaxRect(bounds.min.x, bounds.min.y, bounds.max.x, bounds.max.y));
+                return;
+            }
+
             MoveCompo.SetTopDownBounds(Utility.GetWorldRect(
                 mainCam.transform.position, new Vector2(-602f, -203f), new Vector2(602f, 178f), WorldUnitsPerPixel));
         }

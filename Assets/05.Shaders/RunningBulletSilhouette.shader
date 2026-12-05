@@ -7,6 +7,11 @@ Shader "TAE/2D/Running Bullet Silhouette"
         _MidTone ("Midtone Brightness", Range(0, 1)) = 0.62
         _AlphaCutoff ("Silhouette Cutoff", Range(0.01, 0.99)) = 0.35
         _RimStrength ("Inner Rim Strength", Range(0, 1)) = 0.85
+        _RimWidth ("Inner Rim Width (Texels)", Range(1, 4)) = 1
+        _ShadowThreshold ("Shadow Threshold", Range(0, 0.5)) = 0.24
+        _HighlightThreshold ("Highlight Threshold", Range(0.5, 1)) = 0.68
+        _Emission ("Emission", Range(0, 8)) = 2.5
+        _RimEmission ("Rim Emission", Range(0, 8)) = 3.2
         [MaterialToggle] _ZWrite("ZWrite", Float) = 0
 
         // Legacy properties. They're here so that materials using this shader can gracefully fallback to the legacy sprite shader.
@@ -60,6 +65,11 @@ Shader "TAE/2D/Running Bullet Silhouette"
                 half _MidTone;
                 half _AlphaCutoff;
                 half _RimStrength;
+                half _RimWidth;
+                half _ShadowThreshold;
+                half _HighlightThreshold;
+                half _Emission;
+                half _RimEmission;
             CBUFFER_END
 
             Varyings UnlitVertex(Attributes input)
@@ -79,16 +89,19 @@ Shader "TAE/2D/Running Bullet Silhouette"
                 clip(texel.a - _AlphaCutoff);
 
                 half brightness = dot(texel.rgb, half3(0.2126h, 0.7152h, 0.0722h));
-                half tone = brightness < 0.24h ? _ShadowTone : (brightness < 0.56h ? _MidTone : 1.0h);
+                half tone = brightness < _ShadowThreshold ? _ShadowTone
+                    : (brightness < _HighlightThreshold ? _MidTone : 1.0h);
 
-                float2 pixel = _MainTex_TexelSize.xy;
+                float2 pixel = _MainTex_TexelSize.xy * _RimWidth;
                 half neighborAlpha = min(
                     min(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + float2(pixel.x, 0)).a,
                         SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv - float2(pixel.x, 0)).a),
                     min(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + float2(0, pixel.y)).a,
                         SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv - float2(0, pixel.y)).a));
                 half rim = (1.0h - step(_AlphaCutoff, neighborAlpha)) * _RimStrength;
-                return half4(input.color.rgb * lerp(tone, 1.0h, rim), input.color.a);
+                half pulse = 0.92h + 0.08h * sin(_Time.y * 11.0);
+                half emission = lerp(tone * _Emission, _RimEmission * pulse, rim);
+                return half4(input.color.rgb * emission, input.color.a * texel.a);
             }
             ENDHLSL
         }

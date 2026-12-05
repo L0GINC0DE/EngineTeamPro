@@ -11,12 +11,14 @@ namespace _01.Scripts.TAE.Combat
         [SerializeField, Min(0f)] protected float speed = 6.498333f;
         [SerializeField, Min(1)] protected int damage = 1;
         [SerializeField, Min(0.1f)] private float lifetime = 5f;
+        [SerializeField] private Sprite[] flightFrames = Array.Empty<Sprite>();
 
         [Header("Optional vertical growth")]
         [SerializeField, Min(0f)] private float growthSeconds;
         [SerializeField, Min(1f)] private float maximumHeightMultiplier = 1f;
 
         private Vector3 startingScale;
+        private SpriteRenderer flightRenderer;
 
         public GameObject GameObject => gameObject;
         public bool IsParryable => CanParry && !spent;
@@ -42,6 +44,12 @@ namespace _01.Scripts.TAE.Combat
             onArrival = null;
             impactOnly = false;
             lifeTimer = lifetime;
+            if (flightFrames.Length > 0)
+            {
+                if (flightRenderer == null) flightRenderer = GetComponentInChildren<SpriteRenderer>();
+                flightRenderer.sprite = flightFrames[0];
+                flightRenderer.transform.localRotation = Quaternion.Euler(0f, 0f, 180f);
+            }
             if (startingScale == Vector3.zero) startingScale = transform.localScale;
             transform.localScale = startingScale;
         }
@@ -70,7 +78,15 @@ namespace _01.Scripts.TAE.Combat
         public void ForceReturn() => Consume();
 
         protected virtual void OnParried() { }
-        public void SetDirection(Vector2 value) => direction = value.normalized;
+        public void SetDirection(Vector2 value)
+        {
+            direction = value.normalized;
+            if (flightRenderer != null && direction != Vector2.zero)
+            {
+                float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                flightRenderer.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+            }
+        }
 
         public void OnTravelComplete(float distance, Action<Vector2> callback, bool damageOnArrivalOnly = false)
         {
@@ -103,6 +119,12 @@ namespace _01.Scripts.TAE.Combat
             {
                 Consume();
                 return;
+            }
+
+            if (flightRenderer != null)
+            {
+                int frameIndex = (int)((lifetime - lifeTimer) * 15f) % flightFrames.Length;
+                flightRenderer.sprite = flightFrames[frameIndex];
             }
 
             if (growthSeconds > 0f)

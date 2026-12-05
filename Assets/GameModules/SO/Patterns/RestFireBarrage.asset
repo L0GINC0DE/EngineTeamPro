@@ -18,5 +18,5 @@ MonoBehaviour:
   explosion: {fileID: 11400000, guid: 721cc9c6f78a43fa847c4cc712c5bdc6, type: 2}
   fallingBranch: {fileID: 11400000, guid: 44e2f9dd0bdf4cc886cfeb8504a23258, type: 2}
   shots: 12
-  interval: 0.33
+  interval: 0.37
   enhancedExplosion: 0

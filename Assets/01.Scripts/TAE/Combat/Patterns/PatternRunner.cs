@@ -152,9 +152,7 @@ namespace _01.Scripts.TAE.Combat.Patterns
         public SpriteRenderer CreateMarker(Vector2 position, Vector2 size, Color color)
         {
             if (markerSprite == null)
-                markerSprite = Sprite.Create(Texture2D.whiteTexture,
-                    new Rect(0f, 0f, Texture2D.whiteTexture.width, Texture2D.whiteTexture.height),
-                    new Vector2(0.5f, 0.5f), Texture2D.whiteTexture.width);
+                markerSprite = Resources.Load<Sprite>("RunningTelegraph");
 
             var marker = new GameObject("Pattern marker").AddComponent<SpriteRenderer>();
             marker.transform.SetParent(transform, false);
@@ -164,11 +162,6 @@ namespace _01.Scripts.TAE.Combat.Patterns
             marker.color = color;
             marker.sortingOrder = 1;
             return marker;
-        }
-
-        private void OnDestroy()
-        {
-            if (markerSprite != null) Destroy(markerSprite);
         }
 
         public Vector3 GetTopSpawnPosition(float viewportX)

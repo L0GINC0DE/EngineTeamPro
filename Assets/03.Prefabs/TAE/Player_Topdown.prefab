@@ -895,6 +895,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Players.PlayerAnimator
   attackVisual: {fileID: 7403100000000000002}
+  parryEffect: {fileID: 11400000, guid: 69ea9bffdfe9e0549b8cc3ca9bc3501c, type: 2}
 --- !u!1 &7403100000000000013
 GameObject:
   m_ObjectHideFlags: 0

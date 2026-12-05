@@ -1,5 +1,6 @@
 ﻿using _01.Scripts.TAE.Agents;
 using DG.Tweening;
+using Effekseer;
 using UnityEngine;
 
 namespace _01.Scripts.TAE.Players
@@ -9,6 +10,7 @@ namespace _01.Scripts.TAE.Players
         private static readonly int IsMoveHash = UnityEngine.Animator.StringToHash("IsMove");
 
         [SerializeField] private Transform attackVisual;
+        [SerializeField] private EffekseerEffectAsset parryEffect;
 
         public void SetMoving(bool moving)
         {
@@ -18,6 +20,15 @@ namespace _01.Scripts.TAE.Players
 
         public void PlayParrySwing()
         {
+            if (parryEffect != null)
+            {
+                var effect = EffekseerSystem.PlayEffect(parryEffect, transform.root.position);
+                effect.SetRotation(Quaternion.Euler(-90f, 0f, 0f));
+                effect.SetScale(Vector3.one * 0.08f);
+                effect.speed = 8f;
+                effect.SetAllColor(new Color(1f, 0.88f, 0.25f));
+            }
+
             if (attackVisual == null)
                 return;
 

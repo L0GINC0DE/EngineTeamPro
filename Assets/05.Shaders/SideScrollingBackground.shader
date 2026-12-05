@@ -4,6 +4,7 @@ Shader "EngineTeamPro/Side Scrolling Background"
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _ScrollSpeed ("Horizontal Speed (Repeats per Second)", Float) = 0.1
+        _VisualOffsetY ("Vertical Visual Offset", Float) = 0
         _StripeStrength ("Stripe Strength", Range(0, 1)) = 0
     }
 
@@ -35,6 +36,7 @@ Shader "EngineTeamPro/Side Scrolling Background"
 
             CBUFFER_START(UnityPerMaterial)
                 float _ScrollSpeed;
+                float _VisualOffsetY;
                 float _StripeStrength;
             CBUFFER_END
 
@@ -60,6 +62,7 @@ Shader "EngineTeamPro/Side Scrolling Background"
                 SetUpSpriteInstanceProperties();
 
                 float3 positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
+                positionOS.y += _VisualOffsetY;
                 output.positionCS = TransformObjectToHClip(positionOS);
                 output.uv = input.uv;
                 output.uv.x += frac(_Time.y * _ScrollSpeed);
