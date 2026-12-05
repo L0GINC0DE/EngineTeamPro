@@ -13,6 +13,8 @@ namespace _01.Scripts.TAE.Combat.Patterns
         {
             [Min(0f)] public float delayAfterPrevious;
             public PatternBase pattern;
+            [Tooltip("Start the next slot's delay when this pattern starts instead of waiting for it to finish.")]
+            public bool overlapNext;
         }
 
         [Serializable]
@@ -55,10 +57,15 @@ namespace _01.Scripts.TAE.Combat.Patterns
             StopCycle();
             managed = true;
             if (targetCamera == null) targetCamera = Camera.main;
-            if (useFixedSequence)
-                cycle = StartCoroutine(RunSlotsRoutine());
-            else if (candidates.Length > 0)
-                cycle = StartCoroutine(RunCycle(Time.time + startWindow));
+            StartSchedule(startWindow);
+        }
+
+        private void StartSchedule(float startWindow)
+        {
+            float stopStartingAt = Time.time + startWindow;
+            cycle = StartCoroutine(useFixedSequence
+                ? RunSlotsRoutine(stopStartingAt)
+                : RunCycle(stopStartingAt));
         }
 
         public void StopSpawning()
@@ -76,7 +83,7 @@ namespace _01.Scripts.TAE.Combat.Patterns
         private IEnumerator RunCycle(float stopStartingAt)
         {
             float nextAttack = Time.time + firstAttackDelay;
-            while (nextAttack < stopStartingAt)
+            while (candidates.Length > 0 && nextAttack < stopStartingAt)
             {
                 while (Time.time < nextAttack)
                     yield return null;
@@ -97,7 +104,7 @@ namespace _01.Scripts.TAE.Combat.Patterns
             managed = false;
             elapsed = 0f;
             isRunning = true;
-            StartCoroutine(RunSlotsRoutine());
+            StartSchedule(spawnCutoffTime);
         }
 
         private void Update()
@@ -109,20 +116,25 @@ namespace _01.Scripts.TAE.Combat.Patterns
                 EndPhase();
         }
 
-        private IEnumerator RunSlotsRoutine()
+        private IEnumerator RunSlotsRoutine(float stopStartingAt)
         {
+            if (firstAttackDelay > 0f)
+                yield return new WaitForSeconds(firstAttackDelay);
+
             for (int i = 0; i < slots.Length; i++)
             {
-                if (slots[i].delayAfterPrevious > 0f)
-                    yield return new WaitForSeconds(slots[i].delayAfterPrevious);
+                PatternSlot slot = slots[i];
+                if (slot.delayAfterPrevious > 0f)
+                    yield return new WaitForSeconds(slot.delayAfterPrevious);
 
-                if (!CanSpawn) yield break;
+                if (!CanSpawn || Time.time >= stopStartingAt) yield break;
 
-                PatternBase pattern = slots[i].pattern;
-                if (pattern == null) continue;
+                if (slot.pattern == null) continue;
 
                 Debug.Log($"[PatternRunner] 슬롯 {i} 시작 ({elapsed:F2}s)");
-                yield return StartCoroutine(pattern.Execute(this));
+                Coroutine attack = StartCoroutine(slot.pattern.Execute(this));
+                if (!slot.overlapNext)
+                    yield return attack;
             }
         }
 
