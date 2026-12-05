@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using _01.Scripts.TAE.Managers;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public enum SelectionStep
 {
