@@ -13,7 +13,7 @@ foreach ($source in $sources) {
     $sourcePath = Join-Path $repoPath "Assets/01.Scripts/$source"
     if (Test-Path -LiteralPath $sourcePath -PathType Container) {
         Get-ChildItem -LiteralPath $sourcePath -Filter '*.cs' -Recurse | Where-Object {
-            $_.Name -notin @('BattleSetup.cs', 'StageFlow.cs', 'StageFlowEditor.cs')
+            $_.Directory.Name -ne 'RPG' -and $_.Name -notin @('BattleSetup.cs', 'StageFlow.cs', 'StageFlowEditor.cs')
         } | ForEach-Object {
             Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $ValidationPath 'Assets/Runtime') -Force
         }
@@ -24,6 +24,7 @@ Copy-Item -Path (Join-Path $repoPath 'Assets/Plugins/Demigiant/DOTween/Modules/*
 Copy-Item -LiteralPath (Join-Path $repoPath 'ProjectSettings/ProjectVersion.txt') -Destination (Join-Path $ValidationPath 'ProjectSettings') -Force
 Copy-Item -LiteralPath (Join-Path $repoPath 'ProjectSettings/ProjectSettings.asset') -Destination (Join-Path $ValidationPath 'ProjectSettings') -Force
 foreach ($asset in @('DestructionCracks_DLJ.png','DestructionCracks_DLJ.png.meta',
+    'CooldownOverlay_DLJ.png','CooldownOverlay_DLJ.png.meta',
     'PlayerBodySpin_DLJ.png','PlayerBodySpin_DLJ.png.meta',
     'ParrySuccessOrb_DLJ.png','ParrySuccessOrb_DLJ.png.meta')) {
     Copy-Item -LiteralPath (Join-Path $repoPath "Assets/Resources/$asset") -Destination (Join-Path $ValidationPath 'Assets/Resources') -Force

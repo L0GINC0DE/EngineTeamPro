@@ -69,20 +69,18 @@ public class EquippedUITests
         return (player, enemy);
     }
 
-    [TestCase(7, -0.5f, 46)]
-    [TestCase(5, -0.4f, 47)]
-    public void AttackActionUsesWeaponStatsWithoutAnAttacker(int weaponAttack,
-        float takenModifier, int expectedHealth)
+    [UnityTest] public IEnumerator AttackActionUsesWeaponStatsWithoutAnAttacker([Values] bool heavyWeapon)
     {
-        var (player, enemy) = StartAttackTurn(takenModifier);
+        var (player, enemy) = StartAttackTurn(heavyWeapon ? -.5f : -.4f);
         var body = UI<AttackUI>();
         var weapon = UI<DefendUI>();
         body.UISo.damage = 20;
-        weapon.UISo.damage = weaponAttack;
+        weapon.UISo.damage = heavyWeapon ? 7 : 5;
         player.Equip(body, weapon);
 
         Assert.That(new AttackAction().PlayAction(player, body, weapon), Is.True);
-        Assert.That(enemy.HealthCompo.CurrentHealth, Is.EqualTo(expectedHealth));
+        Assert.That(enemy.HealthCompo.CurrentHealth, Is.EqualTo(50));
+        yield return WaitFor(() => enemy.HealthCompo.CurrentHealth == (heavyWeapon ? 46 : 47));
         Assert.That(player.GetComponent<Attacker>(), Is.Null);
     }
 
@@ -224,11 +222,13 @@ public class EquippedUITests
         }
     }
 
-    [UnityTest] public IEnumerator OnlyJAtWeaponImpactStrengthensTheHit([Values(Key.J, Key.Z)] Key key)
+    [UnityTest] public IEnumerator OnlyJNearRingContactStrengthensTheHit(
+        [Values("contact", "early", "wrong key", "after closing")] string input)
     {
         var (player, enemy) = StartAttackTurn(-0.5f);
-        var enemyVisual = Make("Enemy visual", typeof(SpriteRenderer));
+        var enemyVisual = Make("Enemy visual", typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
         enemyVisual.transform.SetParent(enemy.transform, false);
+        enemyVisual.transform.localPosition = Vector3.up * .6f;
         var shake = enemy.gameObject.AddComponent<BossHitShake_DLJ>();
         var hitEffect = Make("Enemy hit effect", typeof(ParticleSystem));
         var ring = Make("Ring", typeof(SpriteRenderer));
@@ -247,6 +247,7 @@ public class EquippedUITests
         var weapon = UI<TextBarUI>();
         weapon.UISo.uiType = UIType.TextBar;
         weapon.UISo.damage = 7;
+        enemyVisual.sprite = weapon.GetComponent<Image>().sprite;
         var library = ScriptableObject.CreateInstance<SpriteLibraryAsset>();
         owned.Add(library);
         library.AddCategoryLabel(weapon.GetComponent<Image>().sprite, "Weapon", "TextBar");
@@ -259,28 +260,54 @@ public class EquippedUITests
         InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
         InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
         var keyboard = InputSystem.AddDevice<Keyboard>();
-        _ = keyboard[key].wasPressedThisFrame;
-        float timeScale = Time.timeScale;
+        _ = keyboard.jKey.wasPressedThisFrame;
+        float previousTimeScale = Time.timeScale;
         try
         {
-            Time.timeScale = 0.1f;
+            Time.timeScale = .5f;
             Assert.That(new AttackAction().PlayAction(player, null, weapon), Is.True);
-            Assert.That(enemy.HealthCompo.CurrentHealth, Is.EqualTo(50));
             yield return null;
+            yield return null;
+            var timingRing = enemy.GetComponentInChildren<LineRenderer>();
+            Assert.That(timingRing, Is.Not.Null);
+            float Radius() => Vector3.Distance(timingRing.GetPosition(0),
+                timingRing.GetPosition(timingRing.positionCount / 2)) * .5f;
+            float initialRadius = Radius();
+            Assert.That(timingRing.startColor, Is.EqualTo(Color.white));
+            Assert.That(timingRing.loop, Is.True);
+            Assert.That(initialRadius, Is.GreaterThan(enemyVisual.bounds.extents.x));
+            Assert.That(enemy.HealthCompo.CurrentHealth, Is.EqualTo(50));
 
-            InputSystem.Update();
-            InputState.Change(keyboard, new KeyboardState(key));
-            Assert.That(Keyboard.current, Is.SameAs(keyboard));
-            Assert.That(keyboard[key].wasPressedThisFrame, Is.True);
-            motion.OnWeaponImpact();
+            Vector3 targetCenter = enemyVisual.bounds.center;
+            float radiusAtImpact = -1f;
+            Vector3 ringCenterAtImpact = Vector3.zero;
+            enemy.HealthCompo.OnHitEvent.AddListener(() =>
+            {
+                if (timingRing == null) return;
+                radiusAtImpact = Radius();
+                ringCenterAtImpact = timingRing.GetPosition(0);
+            });
+
+            if (input == "after closing") yield return WaitFor(() => enemy.HealthCompo.CurrentHealth < 50);
+            else if (input != "early")
+            {
+                yield return WaitFor(() => timingRing != null && Radius() <= initialRadius * .1f);
+                Assert.That(Quaternion.Angle(weaponGo.transform.localRotation, Quaternion.identity), Is.GreaterThan(90f),
+                    "The hammer should be falling before the timing ring reaches the center.");
+                Assert.That(enemy.HealthCompo.CurrentHealth, Is.EqualTo(50));
+            }
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(input == "wrong key" ? Key.Z : Key.J));
+            yield return WaitFor(() => enemy.HealthCompo.CurrentHealth < 50);
+            Assert.That(radiusAtImpact, Is.Zero, "The ring should close on the frame that applies damage.");
+            Assert.That(ringCenterAtImpact, Is.EqualTo(targetCenter));
+            yield return WaitFor(() => timingRing == null);
 
             var effect = GameObject.Find("Enemy hit effect(Clone)");
             Assert.That(effect, Is.Not.Null);
             owned.Add(effect);
             var hitRing = effect.GetComponentInChildren<SpriteRenderer>();
-            bool timedHit = key == Key.J;
+            bool timedHit = input == "contact";
             Assert.That(enemy.HealthCompo.CurrentHealth, Is.EqualTo(timedHit ? 45 : 46));
-            Assert.That(enemyVisual.transform.localPosition.x, Is.EqualTo(timedHit ? .18f : .12f).Within(.001f));
             Assert.That(hitRing.transform.localScale, Is.EqualTo(Vector3.one * (timedHit ? 1.5f : 1f)));
             Assert.That(hitRing.color, Is.EqualTo(timedHit ? new Color(1f, 1f, 0f) : Color.white));
 
@@ -296,12 +323,60 @@ public class EquippedUITests
         }
         finally
         {
-            Time.timeScale = timeScale;
+            Time.timeScale = previousTimeScale;
             InputSystem.RemoveDevice(keyboard);
             InputSystem.settings.backgroundBehavior = previousBackgroundBehavior;
             InputSystem.settings.editorInputBehaviorInPlayMode = previousInputBehavior;
         }
     }
+
+#if UNITY_EDITOR
+    [UnityTest] public IEnumerator ShortAnimationEventWaitsForTheRingAndClosesItOnImpact()
+    {
+        var (player, enemy) = StartAttackTurn(0f);
+        var visual = Make("Player visual", typeof(SpriteRenderer));
+        visual.transform.SetParent(player.transform, false);
+        var appearance = visual.AddComponent<PlayerAppearance>();
+        var weaponObject = Make("Weapon", typeof(SpriteRenderer), typeof(Animator));
+        weaponObject.transform.SetParent(visual.transform, false);
+        Set(appearance, "weapon", weaponObject.AddComponent<PlayerWeaponAnimation>());
+
+        var clip = new AnimationClip();
+        clip.SetCurve(string.Empty, typeof(Transform), "localPosition.y", AnimationCurve.Linear(0f, 0f, .3f, .3f));
+        clip.AddEvent(new AnimationEvent { time = .16f, functionName = "OnWeaponImpact" });
+        var controller = new UnityEditor.Animations.AnimatorController();
+        controller.AddLayer("Base Layer");
+        var machine = controller.layers[0].stateMachine;
+        var ready = machine.AddState("Ready");
+        var swing = machine.AddState("Attack_Act");
+        swing.motion = clip;
+        var recover = swing.AddTransition(ready);
+        recover.hasExitTime = true;
+        recover.exitTime = 1f;
+        recover.duration = 0f;
+        owned.AddRange(new Object[] { clip, controller, machine, ready, swing, recover });
+        weaponObject.GetComponent<Animator>().runtimeAnimatorController = controller;
+
+        var weapon = UI<ActUI>();
+        weapon.UISo.uiType = UIType.Act;
+        weapon.UISo.damage = 7;
+        double startedAt = Time.timeAsDouble;
+        double impactDelay = 0d;
+        float radiusAtImpact = -1f;
+        enemy.HealthCompo.OnHitEvent.AddListener(() =>
+        {
+            impactDelay = Time.timeAsDouble - startedAt;
+            var ring = enemy.GetComponentInChildren<LineRenderer>();
+            if (ring != null) radiusAtImpact = Vector3.Distance(ring.GetPosition(0), ring.GetPosition(ring.positionCount / 2)) * .5f;
+        });
+
+        Assert.That(new AttackAction().PlayAction(player, null, weapon), Is.True);
+        yield return WaitFor(() => enemy.HealthCompo.CurrentHealth == 43);
+        Assert.That(impactDelay, Is.GreaterThanOrEqualTo(.449d));
+        Assert.That(radiusAtImpact, Is.Zero);
+        Assert.That(weaponObject.GetComponent<Animator>().speed, Is.EqualTo(1f));
+    }
+#endif
 
     [UnityTest] public IEnumerator EquippedButtonKeepsItsIdentityAndRestoresLayout()
     {
@@ -728,6 +803,304 @@ public class EquippedUITests
         Assert.That(body.transform.parent, Is.EqualTo(palette.transform));
     }
 
+    [UnityTest] public IEnumerator PlayerAndStatsFadeInWhenEquipmentSelectionAppears()
+    {
+        var visual = Make("Player visual", typeof(SpriteRenderer), typeof(SpriteLibrary));
+        var appearance = visual.AddComponent<PlayerAppearance>();
+        var bodyImage = UI<AttackUI>().GetComponent<Image>();
+        var library = ScriptableObject.CreateInstance<SpriteLibraryAsset>();
+        var outline = new Material(Shader.Find("Sprites/Default"));
+        owned.AddRange(new Object[] { library, outline });
+        library.AddCategoryLabel(bodyImage.sprite, "Body", "Attack");
+        library.AddCategoryLabel(bodyImage.sprite, "Body", "Defend");
+        visual.GetComponent<SpriteLibrary>().spriteLibraryAsset = library;
+
+        var panel = Make("Player Stats", typeof(RectTransform), typeof(CanvasGroup));
+        var canvasGroup = panel.GetComponent<CanvasGroup>();
+        var stats = panel.AddComponent<PlayerStatsView_DLJ>();
+        panel.SetActive(false);
+        var showStats = typeof(PlayerStatsView_DLJ).GetMethod("SetVisible", Private);
+        var showBody = typeof(PlayerAppearance).GetMethod("ShowFocusedBody", Private);
+
+        showStats.Invoke(stats, new object[] { true });
+        showBody.Invoke(appearance, new object[] { UIType.Attack, outline });
+        var preview = visual.transform.Find("Player Focus Preview (DLJ)").GetComponent<SpriteRenderer>();
+        Assert.That(canvasGroup.alpha, Is.Zero);
+        Assert.That(preview.color.a, Is.Zero);
+
+        yield return WaitFor(() => canvasGroup.alpha > 0f && preview.color.a > 0f);
+        float panelAlpha = canvasGroup.alpha;
+        float bodyAlpha = preview.color.a;
+        showStats.Invoke(stats, new object[] { true });
+        showBody.Invoke(appearance, new object[] { UIType.Defend, outline });
+        Assert.That(canvasGroup.alpha, Is.EqualTo(panelAlpha));
+        Assert.That(preview.color.a, Is.EqualTo(bodyAlpha));
+
+        var body = visual.GetComponent<SpriteRenderer>();
+        appearance.ShowBody(UIType.Defend);
+        typeof(PlayerAppearance).GetMethod("SetSelectionOpacity", Private).Invoke(appearance, new object[] { .5f });
+        Assert.That(body.color.a, Is.EqualTo(bodyAlpha * .5f).Within(.001f));
+
+        showStats.Invoke(stats, new object[] { false });
+        Assert.That(panel.activeSelf, Is.False);
+        showStats.Invoke(stats, new object[] { true });
+        Assert.That(canvasGroup.alpha, Is.Zero);
+        yield return WaitFor(() => canvasGroup.alpha == 1f && body.color.a == .5f);
+    }
+
+    [UnityTest] public IEnumerator PlayerStatsPreviewUpdatesDuringEquipmentSelection()
+    {
+        var (player, _) = StartAttackTurn(0f);
+        var events = Make("EventSystem", typeof(EventSystem)).GetComponent<EventSystem>();
+        var palette = Make("Palette", typeof(RectTransform), typeof(CanvasGroup));
+        var body = UI<AttackUI>(palette.transform);
+        body.UISo.damage = 99;
+        body.UISo.defend = 4;
+        body.UISo.utility = 8;
+        var weapon = UI<DefendUI>(palette.transform);
+        weapon.UISo.damage = 6;
+        weapon.UISo.defend = 3;
+        weapon.UISo.utility = 99;
+        var alternative = UI<HealUI>(palette.transform);
+        alternative.UISo.damage = 11;
+        alternative.UISo.defend = 5;
+
+        var panel = Make("Player Stats", typeof(RectTransform));
+        TextMeshProUGUI ValueLabel(string name)
+        {
+            var label = Make(name);
+            label.SetActive(false);
+            label.transform.SetParent(panel.transform);
+            return label.AddComponent<TextMeshProUGUI>();
+        }
+        var attack = ValueLabel("Attack");
+        var defense = ValueLabel("Defense");
+        var utility = ValueLabel("Utility");
+
+        var managerObject = Make("Player UI");
+        managerObject.SetActive(false);
+        var manager = managerObject.AddComponent<PlayerUIManager>();
+        Set(manager, "player", player);
+        Set(manager, "buttonGroup", palette.GetComponent<CanvasGroup>());
+        Set(manager, "firstSelectedButton", body.GetComponent<Button>());
+        var view = panel.AddComponent<PlayerStatsView_DLJ>();
+        Set(view, "attackValue", attack);
+        Set(view, "defenseValue", defense);
+        Set(view, "utilityValue", utility);
+        Set(manager, "statsView", view);
+        managerObject.SetActive(true);
+
+        Assert.That(panel.activeSelf, Is.False);
+        yield return WaitFor(() => panel.activeSelf && defense.text == ": 4");
+        Assert.That(attack.text, Is.EqualTo(": 0"));
+        Assert.That(utility.text, Is.EqualTo(": 8"));
+
+        body.Select();
+        yield return WaitFor(() => attack.text == ": 6");
+        Assert.That(defense.text, Is.EqualTo(": 7"));
+        Assert.That(utility.text, Is.EqualTo(": 8"));
+
+        events.SetSelectedGameObject(alternative.gameObject);
+        yield return WaitFor(() => attack.text == ": 11");
+        Assert.That(defense.text, Is.EqualTo(": 9"));
+        Assert.That(utility.text, Is.EqualTo(": 8"));
+        alternative.Select();
+        Assert.That(panel.activeSelf, Is.False);
+
+        TurnManager.Instance.EndTurn();
+        yield return null;
+        Assert.That(panel.activeSelf, Is.False);
+        yield return WaitFor(() => player.CanAct && panel.activeSelf);
+    }
+
+    [UnityTest] public IEnumerator EquipmentCooldownStartsAtFourOwnedUI(
+        [Values(3, 4, 5)] int ownedCount)
+    {
+        var (player, _) = StartAttackTurn(0f);
+        Set(TurnManager.Instance, "turnDelay", .01f);
+        var palette = Make("Palette", typeof(RectTransform), typeof(CanvasGroup));
+        var body = UI<AttackUI>(palette.transform);
+        var weapon = UI<HealthBarUI>(palette.transform);
+        var defend = UI<DefendUI>(palette.transform);
+        UI<HealUI>(palette.transform).gameObject.SetActive(ownedCount >= 4);
+        UI<SettingUI>(palette.transform).gameObject.SetActive(ownedCount >= 5);
+        UI<ActUI>(palette.transform).gameObject.SetActive(false);
+        UI<TextBarUI>(palette.transform).gameObject.SetActive(false);
+
+        var managerObject = Make("Player UI");
+        managerObject.SetActive(false);
+        var manager = managerObject.AddComponent<PlayerUIManager>();
+        var group = palette.GetComponent<CanvasGroup>();
+        Set(manager, "player", player);
+        Set(manager, "buttonGroup", group);
+        managerObject.SetActive(true);
+        yield return WaitFor(() => group.interactable);
+
+        body.Select();
+        weapon.Select();
+        defend.Select();
+        Assert.That(player.CanAct, Is.False);
+        Assert.That(body.IsOnCooldown || weapon.IsOnCooldown, Is.False);
+        Assert.That(body.transform.Find("Equipment Cooldown"), Is.Null);
+
+        yield return WaitFor(() => player.CanAct && group.interactable);
+        bool shouldLock = ownedCount >= 4;
+        Assert.That(body.IsOnCooldown, Is.EqualTo(shouldLock));
+        Assert.That(weapon.IsOnCooldown, Is.EqualTo(shouldLock));
+        Assert.That(body.GetComponent<Button>().IsInteractable(), Is.EqualTo(!shouldLock));
+        if (!shouldLock)
+        {
+            Assert.That(body.transform.Find("Equipment Cooldown"), Is.Null);
+            Assert.That(weapon.transform.Find("Equipment Cooldown"), Is.Null);
+            body.Select();
+            weapon.Select();
+            Assert.That(manager.CurrentStep, Is.EqualTo(SelectionStep.Action));
+            yield break;
+        }
+
+        TurnManager.Instance.EndTurn();
+        yield return WaitFor(() => player.CanAct && group.interactable);
+        Assert.That(body.CanEquip && weapon.CanEquip, Is.True);
+    }
+
+    [UnityTest] public IEnumerator UsedEquipmentLocksOnTheNextPlayerTurnForTwoTurnsWithSixOrMoreUI(
+        [Values(6, 7)] int ownedCount)
+    {
+        var (player, enemy) = StartAttackTurn(0f);
+        Set(TurnManager.Instance, "turnDelay", .12f);
+        var events = Make("EventSystem", typeof(EventSystem)).GetComponent<EventSystem>();
+        var palette = Make("Palette", typeof(RectTransform), typeof(CanvasGroup));
+        var body = UI<AttackUI>(palette.transform);
+        var weapon = UI<HealthBarUI>(palette.transform);
+        var defend = UI<DefendUI>(palette.transform);
+        defend.UISo.damage = 5;
+        weapon.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+        UI<HealUI>(palette.transform).SetDestroyed(true);
+        UI<ActUI>(palette.transform).SetDestroyed(true);
+        UI<TextBarUI>(palette.transform).SetDestroyed(true);
+        var setting = UI<SettingUI>(palette.transform);
+        setting.SetDestroyed(true);
+        setting.gameObject.SetActive(ownedCount == 7);
+
+        var managerObject = Make("Player UI");
+        managerObject.SetActive(false);
+        var manager = managerObject.AddComponent<PlayerUIManager>();
+        var group = palette.GetComponent<CanvasGroup>();
+        Set(manager, "player", player);
+        Set(manager, "buttonGroup", group);
+        Set(manager, "firstSelectedButton", body.GetComponent<Button>());
+        managerObject.SetActive(true);
+        yield return WaitFor(() => group.interactable);
+
+        body.Select();
+        weapon.Select();
+        defend.Select();
+        Assert.That(player.CanAct, Is.False);
+        Assert.That(body.IsOnCooldown || weapon.IsOnCooldown, Is.False);
+        Assert.That(body.transform.Find("Equipment Cooldown"), Is.Null);
+
+        yield return WaitFor(() => player.CanAct && group.interactable);
+        Assert.That(body.IsOnCooldown && weapon.IsOnCooldown, Is.True);
+        Assert.That(defend.IsOnCooldown, Is.False);
+        var overlay = Array.Find(body.GetComponentsInChildren<Image>(),
+            image => image.sprite != null && image.sprite.name == "CooldownPadlockBody_DLJ");
+        Assert.That(overlay, Is.Not.Null);
+        Assert.That(overlay.raycastTarget, Is.False);
+        var healthShackle = Array.Find(weapon.GetComponentsInChildren<Image>(),
+            image => image.sprite != null && image.sprite.name == "CooldownPadlockShackle_DLJ");
+        var healthLockBody = Array.Find(weapon.GetComponentsInChildren<Image>(),
+            image => image.sprite != null && image.sprite.name == "CooldownPadlockBody_DLJ");
+        Assert.That(healthShackle, Is.Not.Null);
+        Assert.That(healthLockBody, Is.Not.Null);
+        Assert.That(Quaternion.Angle(healthShackle.transform.rotation, Quaternion.identity), Is.LessThan(.01f));
+        Assert.That(Quaternion.Angle(healthLockBody.transform.rotation, Quaternion.identity), Is.LessThan(.01f));
+        Assert.That(healthShackle.raycastTarget || healthLockBody.raycastTarget, Is.False);
+        float shackleStartY = healthShackle.rectTransform.anchoredPosition.y;
+        float lockBodyStartY = healthLockBody.rectTransform.anchoredPosition.y;
+        float closedDistance = (healthShackle.rectTransform.rect.height + healthLockBody.rectTransform.rect.height) * .5f;
+        float PartDistance() => healthShackle.rectTransform.anchoredPosition.y - healthLockBody.rectTransform.anchoredPosition.y;
+        Assert.That(PartDistance(), Is.GreaterThan(closedDistance));
+        var pulse = healthShackle.transform.parent.Find("Padlock Impact Outline").GetComponent<Image>();
+        Assert.That(pulse.gameObject.activeSelf, Is.False);
+        Assert.That(pulse.raycastTarget, Is.False);
+        yield return WaitFor(() => pulse.gameObject.activeSelf);
+        Assert.That(PartDistance(), Is.EqualTo(closedDistance).Within(.01f));
+        Assert.That(healthShackle.rectTransform.anchoredPosition.y, Is.LessThan(shackleStartY));
+        Assert.That(healthLockBody.rectTransform.anchoredPosition.y, Is.GreaterThan(lockBodyStartY));
+        yield return WaitFor(() => pulse.rectTransform.localScale.x > 1f && pulse.color.a < 1f);
+        yield return WaitFor(() => !pulse.gameObject.activeSelf);
+
+        Assert.That(body.CanEquip || weapon.CanEquip, Is.False);
+        Assert.That(body.GetComponent<Button>().IsInteractable(), Is.False);
+        Assert.That(events.currentSelectedGameObject, Is.SameAs(defend.gameObject));
+        body.Select();
+        Assert.That(manager.CurrentStep, Is.EqualTo(SelectionStep.Player));
+        defend.Select();
+        Assert.That(manager.CurrentStep, Is.EqualTo(SelectionStep.Action));
+        int enemyHealth = enemy.HealthCompo.CurrentHealth;
+        body.Select();
+        Assert.That(player.BodyUI, Is.Null);
+        Assert.That(player.WeaponUI, Is.SameAs(defend));
+        Assert.That(overlay.gameObject.activeInHierarchy, Is.False);
+        yield return WaitFor(() => enemy.HealthCompo.CurrentHealth == enemyHealth - 5);
+
+        yield return WaitFor(() => player.CanAct && group.interactable);
+        Assert.That(body.IsOnCooldown && weapon.IsOnCooldown, Is.True);
+        Assert.That(overlay.gameObject.activeInHierarchy, Is.True);
+        Assert.That(PartDistance(), Is.EqualTo(closedDistance).Within(.01f));
+        Assert.That(pulse.gameObject.activeSelf, Is.False);
+        TurnManager.Instance.EndTurn();
+        yield return WaitFor(() => !player.CanAct && !overlay.gameObject.activeInHierarchy);
+
+        yield return WaitFor(() => player.CanAct && group.interactable);
+        Assert.That(body.CanEquip && weapon.CanEquip, Is.True);
+        Assert.That(overlay.gameObject.activeInHierarchy, Is.False);
+        Assert.That(body.GetComponent<Button>().IsInteractable(), Is.True);
+        Assert.That(defend.IsOnCooldown, Is.True);
+    }
+
+    [UnityTest] public IEnumerator DialogueActionLocksEquipmentWhenAChoiceConsumesTheTurn()
+    {
+        var (player, _) = StartAttackTurn(0f);
+        var palette = Make("Palette", typeof(RectTransform), typeof(CanvasGroup));
+        var body = UI<HealthBarUI>(palette.transform);
+        var weapon = UI<AttackUI>(palette.transform);
+        var act = UI<ActUI>(palette.transform);
+        UI<DefendUI>(palette.transform);
+        var menu = Make("Dialogue menu").AddComponent<DialogueActionMenu>();
+        Set(menu, "dialogue", UI<TextBarUI>());
+        var choiceType = typeof(DialogueActionMenu).GetNestedType("Choice", BindingFlags.NonPublic);
+        Set(menu, "choices", Array.CreateInstance(choiceType, 1));
+        Set(act, "actionMenu", menu);
+
+        var managerObject = Make("Player UI");
+        managerObject.SetActive(false);
+        var manager = managerObject.AddComponent<PlayerUIManager>();
+        var group = palette.GetComponent<CanvasGroup>();
+        Set(manager, "player", player);
+        Set(manager, "buttonGroup", group);
+        Set(manager, "actionMenu", menu);
+        managerObject.SetActive(true);
+        yield return WaitFor(() => group.interactable);
+
+        body.Select();
+        weapon.Select();
+        act.Select();
+        Assert.That(menu.IsOpen, Is.True);
+        menu.Close();
+        Assert.That(body.CanEquip && weapon.CanEquip, Is.True);
+        yield return WaitFor(() => group.interactable);
+
+        act.Select();
+        Assert.That(menu.IsOpen, Is.True);
+        typeof(DialogueActionMenu).GetMethod("Choose", Private).Invoke(menu, null);
+        Assert.That(player.CanAct, Is.False);
+        Assert.That(body.IsOnCooldown || weapon.IsOnCooldown, Is.False);
+        yield return WaitFor(() => player.CanAct && group.interactable);
+        Assert.That(body.IsOnCooldown && weapon.IsOnCooldown, Is.True);
+        Assert.That(act.IsOnCooldown, Is.False);
+    }
+
     [UnityTest] public IEnumerator RepeatedHealingDeepensTheCrackOnTheSameOwnedUI()
     {
         var battle = Make("Battle").AddComponent<TurnManager>();
@@ -1094,7 +1467,7 @@ public class EquippedUITests
         Assert.That(bodyButton.anchoredPosition, Is.EqualTo(originalBodyPosition));
         Assert.That(bodyGroup.alpha, Is.EqualTo(.3f).Within(.01f));
         Assert.That(weaponGroup.alpha, Is.EqualTo(1f));
-        Assert.That(bodyRenderer.color.a, Is.EqualTo(.5f).Within(.01f));
+        Assert.That(bodyRenderer.color.a, Is.Zero);
         Assert.That(bodyRenderer.forceRenderingOff, Is.False);
         var arrow = palette.transform.Find("Player Selection Arrow (DLJ)");
         Assert.That(arrow, Is.Not.Null);
@@ -1130,6 +1503,7 @@ public class EquippedUITests
             return completedLoop;
         });
 
+        yield return WaitFor(() => bodyRenderer.color.a == .5f);
         manager.SelectPlayableUI(weapon);
         Assert.That(weapon.transform.parent, Is.EqualTo(palette.transform));
         Assert.That(((RectTransform)weapon.transform).anchoredPosition, Is.EqualTo(originalWeaponPosition));

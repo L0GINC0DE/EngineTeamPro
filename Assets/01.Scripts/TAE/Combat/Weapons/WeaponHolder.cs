@@ -12,7 +12,6 @@ namespace _01.Scripts.TAE.Combat
         private StageFlow stageFlow;
 
         public NotifyValue<UIWeapon> CurrentWeapon { get; } = new();
-        public UIDataListSO WeaponDataList => weaponDataList;
 
         private void Awake()
         {

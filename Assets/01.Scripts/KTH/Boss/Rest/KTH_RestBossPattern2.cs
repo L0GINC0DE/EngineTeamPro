@@ -21,7 +21,6 @@ public class KTH_RestBossPattern2 : KTH_BossAction
     [Header("강화: 화차")]
     [SerializeField]private float enhancedWindupTime = 0.5f;
     [SerializeField]private float enhancedFlyDuration = 0.7f;
-    [SerializeField]private bool enhancedSpin = false;
     [SerializeField]private KTH_AttackBundle enhancedBundle = new() { baseDamage = 20f };
 
     private Animator animator;

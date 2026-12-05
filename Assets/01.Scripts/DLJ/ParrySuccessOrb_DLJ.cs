@@ -5,6 +5,7 @@ internal static class ParrySuccessOrb_DLJ
 {
     private const float RiseDuration = 0.55f;
     private const float TopMargin = 0.02f;
+    private const float SwayAmplitude = 0.018f;
     private static Sprite sprite;
 
     internal static void Spawn(SpriteRenderer weapon)
@@ -38,11 +39,13 @@ internal static class ParrySuccessOrb_DLJ
                 return;
             }
 
-            Vector3 from = camera.ViewportToWorldPoint(start);
-            Vector3 to = camera.ViewportToWorldPoint(exit) + camera.transform.up * radius;
-            orb.transform.SetPositionAndRotation(Vector3.LerpUnclamped(from, to, progress), camera.transform.rotation);
+            float riseProgress = progress * progress;
+            Vector3 viewportPosition = Vector3.LerpUnclamped(start, exit, riseProgress);
+            viewportPosition.x += Mathf.Sin(progress * (2f * Mathf.PI)) * SwayAmplitude;
+            Vector3 position = camera.ViewportToWorldPoint(viewportPosition) + camera.transform.up * (radius * riseProgress);
+            orb.transform.SetPositionAndRotation(position, camera.transform.rotation);
         })
-            .SetEase(Ease.InQuad)
+            .SetEase(Ease.Linear)
             .SetUpdate(UpdateType.Late, isIndependentUpdate: true)
             .SetAutoKill(true)
             .SetLink(orb)

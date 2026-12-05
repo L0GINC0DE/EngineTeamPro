@@ -19,13 +19,11 @@ public class PlayerTurnPresentation : MonoBehaviour
     [SerializeField, Min(0f)] private float turnButtonsFocusLift = 100f;
     [SerializeField, Min(0f)] private float dialogueFocusRise = 145f;
 
-    [Header("Player turn movement")]
-    [SerializeField, Min(0f)] private float unitRise = 0.6f;
+    [Header("Turn UI transition")]
     [SerializeField, Min(0f)] private float transitionDuration = 0.3f;
 
     private Vector2 originalTextBarPosition;
     private Transform originalTextBarParent;
-    private float[] originalUnitY;
     private Vector2 originalTurnButtonsPosition;
     private bool showingPlayerTurn;
     private bool openingComplete;
@@ -59,11 +57,6 @@ public class PlayerTurnPresentation : MonoBehaviour
         if (dialogue != null) dialogue.TryGetComponent(out dialogueButton);
 
         if (battleUnits == null) battleUnits = new Transform[0];
-        originalUnitY = new float[battleUnits.Length];
-        for (int i = 0; i < battleUnits.Length; i++)
-        {
-            if (battleUnits[i] != null) originalUnitY[i] = battleUnits[i].position.y;
-        }
     }
 
     private void LateUpdate()
@@ -212,14 +205,6 @@ public class PlayerTurnPresentation : MonoBehaviour
             else
                 PlayMove(textBar.DOAnchorPos(target, transitionDuration));
         }
-
-        float rise = isPlayerTurn ? unitRise : 0f;
-        for (int i = 0; i < battleUnits.Length; i++)
-        {
-            Transform unit = battleUnits[i];
-            if (unit != null)
-                PlayMove(unit.DOMoveY(originalUnitY[i] + rise, transitionDuration));
-        }
     }
 
     private void PlayMove(Tween tween)
@@ -241,15 +226,5 @@ public class PlayerTurnPresentation : MonoBehaviour
             turnButtons.anchoredPosition = openingComplete
                 ? new Vector2(originalTurnButtonsPosition.x, turnButtonsTargetY)
                 : originalTurnButtonsPosition;
-
-        for (int i = 0; i < battleUnits.Length; i++)
-        {
-            Transform unit = battleUnits[i];
-            if (unit == null) continue;
-
-            Vector3 position = unit.position;
-            position.y = originalUnitY[i];
-            unit.position = position;
-        }
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
@@ -21,7 +22,10 @@ public class PlayerAppearance : MonoBehaviour
     [SerializeField] private Vector2 textbarOffset;
 
     private Animator bodyAnimator;
-    private float? originalSelectionAlpha;
+    private float? originalBodyAlpha;
+    private float bodySelectionOpacity = 1f;
+    private float bodyRevealOpacity = 1f;
+    private Tween bodyReveal;
     private UIType? selectedBody;
     private UIType? focusedBody;
     private UIType? focusedWeapon;
@@ -39,6 +43,7 @@ public class PlayerAppearance : MonoBehaviour
     internal SpriteRenderer FocusedWeaponRenderer => weaponFocusRenderer != null && weaponFocusRenderer.enabled
         ? weaponFocusRenderer : weaponFocusSource;
     internal bool IsCapePlaying => capeState != null;
+    private bool BodyIsVisible => (bodyRenderer != null && bodyRenderer.sprite != null) || FocusedBodyRenderer != null;
 
     private void Awake()
     {
@@ -50,9 +55,11 @@ public class PlayerAppearance : MonoBehaviour
     {
         Sprite sprite = GetBodySprite(type);
         if (sprite == null) return;
+        bool wasVisible = BodyIsVisible;
         selectedBody = type;
         if (capeState == null && !SpriteAnimation.PlayState(bodyAnimator, BodyState(type)))
             SpriteAnimation.ShowSprite(bodyRenderer, bodyAnimator, sprite);
+        if (!wasVisible && isActiveAndEnabled) FadeInBody();
     }
 
     private Sprite GetBodySprite(UIType type) => GetComponent<SpriteLibrary>()?.GetSprite("Body", type.ToString());
@@ -62,6 +69,7 @@ public class PlayerAppearance : MonoBehaviour
     {
         if (material == null || bodyRenderer == null || !isActiveAndEnabled || IsCapePlaying) type = null;
         if (focusedBody == type) return;
+        bool wasVisible = BodyIsVisible;
         focusedBody = type;
 
         if (focusRenderer != null)
@@ -80,6 +88,8 @@ public class PlayerAppearance : MonoBehaviour
         SpriteAnimation.ShowSprite(focusAnimationSource, focusAnimator, source);
         SpriteAnimation.PlayState(focusAnimator, BodyState(type.Value));
         SyncFocusFrame(focusRenderer, focusAnimationSource.sprite);
+        if (!wasVisible) FadeInBody();
+        else SetBodyRevealOpacity(bodyRevealOpacity);
         focusRenderer.enabled = true;
     }
 
@@ -274,18 +284,52 @@ public class PlayerAppearance : MonoBehaviour
         focusedWeapon = null;
         selectedBody = null;
         if (capeState == null) SpriteAnimation.ShowSprite(bodyRenderer, bodyAnimator, null);
+        ResetBodyReveal();
         if (Weapon != null) Weapon.HideSelection();
     }
 
     internal void SetSelectionOpacity(float opacity)
     {
-        if (bodyRenderer == null || (opacity >= 1f && originalSelectionAlpha == null)) return;
+        bodySelectionOpacity = opacity;
+        UpdateBodyOpacity();
+    }
+
+    private void FadeInBody()
+    {
+        bodyReveal?.Kill();
+        SetBodyRevealOpacity(0f);
+        bodyReveal = DOVirtual.Float(0f, 1f, PlayerUIManager.EquipmentRevealDuration, SetBodyRevealOpacity)
+            .SetUpdate(UpdateType.Late, true).SetEase(Ease.OutSine).OnKill(() => bodyReveal = null);
+    }
+
+    private void ResetBodyReveal()
+    {
+        bodyReveal?.Kill();
+        SetBodyRevealOpacity(1f);
+    }
+
+    private void SetBodyRevealOpacity(float opacity)
+    {
+        bodyRevealOpacity = opacity;
+        if (focusRenderer != null)
+        {
+            var color = focusRenderer.color;
+            color.a = opacity;
+            focusRenderer.color = color;
+        }
+        UpdateBodyOpacity();
+    }
+
+    private void UpdateBodyOpacity()
+    {
+        float opacity = bodySelectionOpacity * bodyRevealOpacity;
+        if (bodyRenderer == null || (opacity >= 1f && originalBodyAlpha == null)) return;
 
         var color = bodyRenderer.color;
-        originalSelectionAlpha ??= color.a;
-        color.a = originalSelectionAlpha.Value * opacity;
+        originalBodyAlpha ??= color.a;
+        color.a = originalBodyAlpha.Value * opacity;
         bodyRenderer.color = color;
-        if (opacity >= 1f) originalSelectionAlpha = null;
+        if (opacity >= 1f) originalBodyAlpha = null;
     }
 
     internal bool PlayCape()
@@ -321,6 +365,7 @@ public class PlayerAppearance : MonoBehaviour
     {
         ShowFocusedBody(null, null);
         ShowFocusedWeapon(null);
+        ResetBodyReveal();
         SetSelectionOpacity(1f);
         if (Weapon != null) Weapon.CancelAttack();
         if (capeState != null) RestoreBody();

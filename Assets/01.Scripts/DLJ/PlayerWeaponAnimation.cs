@@ -6,13 +6,13 @@ using UnityEngine.Events;
 
 public sealed class PlayerWeaponAnimation : MonoBehaviour
 {
-    internal const float AttackDelay = 0.3f;
     private const float HoverAmplitude = 0.06f;
     private const float HoverPeriod = 1.8f;
     private const float SwordFadeInDuration = 0.16f;
     private const float SwordWindupDuration = 0.15f;
     private const float SwordTravelDuration = 0.28f;
     private const float SwordImpactDelay = 0.02f;
+    private const float SwordImpactTime = SwordFadeInDuration + SwordWindupDuration + SwordImpactDelay;
     private const float SwordFadeOutDuration = 0.12f;
     private const float HammerDropDuration = 0.2f;
     //private const float HammerImpactHold = 0.05f;
@@ -43,6 +43,7 @@ public sealed class PlayerWeaponAnimation : MonoBehaviour
     private Vector3 summonOrigin;
     private Vector3 equippedPosition;
     private float hoverElapsed;
+    private float? windupAnimatorSpeed;
 
     internal bool IsPlaying => attack != null;
 
@@ -94,40 +95,24 @@ public sealed class PlayerWeaponAnimation : MonoBehaviour
             SpriteAnimation.ShowSprite(weaponRenderer, weaponAnimator, idleSprite);
     }
 
-    internal void PlayAttack(UIType? type, Transform target, Func<bool> applyHit, bool waitForBody)
+    internal void PlayAttack(UIType type, Transform target, Func<bool> applyHit, float minimumWindup,
+        Action<float> reportWindup)
     {
         CancelAttack();
         ResetHover();
-        if (type is UIType weaponType && isActiveAndEnabled)
-        {
-            attack = Play(weaponType, target, applyHit, waitForBody);
-            StartCoroutine(attack);
-        }
-        else if (applyHit?.Invoke() == true)
-        {
-            onAttackShake.Invoke();
-            onAttackImpact.Invoke();
-        }
+        attack = Play(type, target, applyHit, minimumWindup, reportWindup);
+        StartCoroutine(attack);
     }
 
-    private IEnumerator Play(UIType type, Transform target, Func<bool> applyHit, bool waitForBody)
+    private IEnumerator Play(UIType type, Transform target, Func<bool> applyHit, float minimumWindup,
+        Action<float> reportWindup)
     {
         Sprite swordSprite = type == UIType.Attack && swordIdle ? idleSprite : null;
         Sprite hammerSprite = type == UIType.TextBar ? idleSprite : null;
         flight = target != null && (type == UIType.Defend || type == UIType.Setting)
             ? new WeaponFlight(target) : null;
-        if (waitForBody) yield return new WaitForSeconds(AttackDelay);
-
         var rest = new Pose(transform.localPosition, transform.localRotation);
-        bool shook = false;
-        void ShakeOnce()
-        {
-            if (shook || applyHit == null) return;
-            shook = true;
-            onAttackShake.Invoke();
-        }
-
-        impact = () =>
+        void ApplyImpact()
         {
             if (flight != null) flight.PlaceAtTarget(transform);
             if (type == UIType.Act && actVoiceEffect != null && weaponRenderer != null && target != null)
@@ -135,19 +120,43 @@ public sealed class PlayerWeaponAnimation : MonoBehaviour
             if (type == UIType.Heal && restFlameEffect != null && target != null)
                 PlayRestFlame(target);
             if (applyHit?.Invoke() != true) return;
-            ShakeOnce();
+            onAttackShake.Invoke();
             onAttackImpact.Invoke();
-        };
+        }
 
-        if (type is UIType.Attack or UIType.TextBar)
+        Action chakramContact = type == UIType.Setting && flight != null ? ApplyImpact : null;
+        impact = chakramContact == null ? ApplyImpact : null;
+
+        bool usesTween = type is UIType.Attack or UIType.TextBar;
+        bool swingSword = weaponRenderer != null && swordSprite != null && swordAttackPos != null && swordAttackEndPos != null;
+        bool dropHammer = weaponRenderer != null && hammerSprite != null && hammerAttackPos != null && target != null;
+        bool animated = !usesTween && weaponRenderer != null && SpriteAnimation.PlayState(weaponAnimator, "Base Layer.Attack_" + type);
+        if (animated) restPose = rest;
+
+        float windup = 0f;
+        if (swingSword) windup = SwordImpactTime;
+        else if (dropHammer) windup = HammerDropDuration;
+        else if (animated) windup = GetAnimationWindup(type);
+        float startDelay = Mathf.Max(0f, minimumWindup - windup);
+        reportWindup(windup + startDelay);
+        if (startDelay > 0f)
         {
-            if (weaponRenderer != null)
+            if (animated)
+            {
+                windupAnimatorSpeed = weaponAnimator.speed;
+                weaponAnimator.speed = 0f;
+            }
+            yield return new WaitForSeconds(startDelay);
+            RestoreAnimatorSpeed();
+        }
+
+        if (usesTween)
+        {
+            if (swingSword || dropHammer)
             {
                 weaponRestColor = weaponRenderer.color;
-                if (swordSprite != null && swordAttackPos != null && swordAttackEndPos != null)
-                    swordTravel = StartSwordTravel(swordSprite);
-                else if (hammerSprite != null && hammerAttackPos != null && target != null)
-                    hammerDrop = StartHammerDrop(hammerSprite, target);
+                if (swingSword) swordTravel = StartSwordTravel(swordSprite);
+                else if (target != null) hammerDrop = StartHammerDrop(hammerSprite, target);
             }
 
             Sequence motion = swordTravel ?? hammerDrop;
@@ -162,21 +171,53 @@ public sealed class PlayerWeaponAnimation : MonoBehaviour
             yield break;
         }
 
-        if (weaponRenderer == null || !SpriteAnimation.PlayState(weaponAnimator, "Base Layer.Attack_" + type))
+        if (!animated)
         {
             attack = null;
             flight = null;
+            impact = ApplyImpact;
             OnWeaponImpact();
             yield break;
         }
 
-        restPose = rest;
         if (flight != null)
-            yield return flight.Play(weaponAnimator, weaponRenderer, rest.position, type == UIType.Setting, ShakeOnce);
+            yield return flight.Play(weaponAnimator, weaponRenderer, rest.position, chakramContact);
         while (weaponRenderer != null && weaponAnimator != null && weaponAnimator.isActiveAndEnabled &&
             !weaponAnimator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Ready"))
             yield return null;
         FinishAttack();
+    }
+
+    private float GetAnimationWindup(UIType type)
+    {
+        var state = weaponAnimator.GetCurrentAnimatorStateInfo(0);
+        float speed = Mathf.Max(.01f, Mathf.Abs(weaponAnimator.speed * state.speed * state.speedMultiplier));
+        if (type == UIType.Setting) return state.length * WeaponFlight.ChakramArrival / speed;
+
+        if (type == UIType.Defend)
+        {
+            var clips = weaponAnimator.runtimeAnimatorController.animationClips;
+            var flightClip = Array.Find(clips, clip => clip.name == "Throw_Loop");
+            var hitClip = Array.Find(clips, clip => clip.name == "Throw_Hit");
+            if (flightClip != null && hitClip != null)
+                return (state.length + flightClip.length + GetImpactTime(hitClip)) / speed;
+        }
+
+        var playingClips = weaponAnimator.GetCurrentAnimatorClipInfo(0);
+        return (playingClips.Length > 0 ? GetImpactTime(playingClips[0].clip) : state.length) / speed;
+    }
+
+    private static float GetImpactTime(AnimationClip clip)
+    {
+        foreach (AnimationEvent animationEvent in clip.events)
+            if (animationEvent.functionName == nameof(OnWeaponImpact)) return animationEvent.time;
+        return clip.length;
+    }
+
+    private void RestoreAnimatorSpeed()
+    {
+        if (windupAnimatorSpeed.HasValue && weaponAnimator != null) weaponAnimator.speed = windupAnimatorSpeed.Value;
+        windupAnimatorSpeed = null;
     }
 
     private Sequence StartHammerDrop(Sprite sprite, Transform target)
@@ -217,7 +258,7 @@ public sealed class PlayerWeaponAnimation : MonoBehaviour
             .AppendInterval(SwordWindupDuration)
             .Append(transform.DOMove(swordAttackEndPos.position, SwordTravelDuration).SetEase(Ease.OutCirc))
             .Append(weaponRenderer.DOFade(0f, SwordFadeOutDuration).SetEase(Ease.InSine))
-            .InsertCallback(SwordFadeInDuration + SwordWindupDuration + SwordImpactDelay, PlaySwordImpact);
+            .InsertCallback(SwordImpactTime, PlaySwordImpact);
     }
 
     private void PlaySwordImpact()
@@ -279,6 +320,7 @@ public sealed class PlayerWeaponAnimation : MonoBehaviour
 
     private void FinishAttack()
     {
+        RestoreAnimatorSpeed();
         attack = null;
         impact = null;
         flight?.Stop();

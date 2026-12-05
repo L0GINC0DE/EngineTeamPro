@@ -7,8 +7,7 @@ public abstract class PlayableUI : MonoBehaviour
     public PlayableUISO UISo;
     public int Attack => UISo != null ? UISo.damage : 0;
     public int Defend => UISo != null ? UISo.defend : 0;
-    public int Utility => UISo != null ? UISo.utility : 0;
-    public bool IsOnCooldown { get; set; }
+    public bool IsOnCooldown { get; private set; }
     public bool IsDestroyed { get; private set; }
     public int DestructionStacks { get; private set; }
     public bool CanEquip => !IsDestroyed && !IsOnCooldown;
@@ -17,12 +16,48 @@ public abstract class PlayableUI : MonoBehaviour
 
     private static Sprite[] crackSprites;
     private Image crackOverlay;
+    private CooldownLockView_DLJ cooldownOverlay;
+    private int cooldownStartsOnTurn;
+    private int cooldownUntilTurn;
+    private bool showingCooldown;
+    private bool hasShownCooldown;
+    private bool originalCooldownInteractable;
     private PlayerUIFocusOutline_DLJ focusOutline;
     private PlayerUIFocusOutline_DLJ additionalFocusOutline;
     private CanvasGroup selectionGroup;
     private float? originalSelectionAlpha;
     private Navigation? originalNavigation;
     protected virtual Transform DestructionCrackSurface => transform;
+
+    internal void QueueCooldown(int firstTurn, int turnCount)
+    {
+        cooldownStartsOnTurn = firstTurn;
+        cooldownUntilTurn = firstTurn + turnCount;
+        hasShownCooldown = false;
+    }
+
+    internal void RefreshCooldown(int playerTurn, bool playerCanAct, bool choosingEquipment)
+    {
+        IsOnCooldown = playerCanAct && playerTurn >= cooldownStartsOnTurn && playerTurn < cooldownUntilTurn;
+        bool show = IsOnCooldown && choosingEquipment;
+        if (show == showingCooldown) return;
+
+        showingCooldown = show;
+        if (TryGetComponent(out Selectable button))
+        {
+            if (show) originalCooldownInteractable = button.interactable;
+            button.interactable = !show && originalCooldownInteractable;
+        }
+
+        if (show && cooldownOverlay == null && transform is RectTransform target)
+            cooldownOverlay = CooldownLockView_DLJ.Create(target);
+
+        if (cooldownOverlay != null)
+        {
+            cooldownOverlay.SetVisible(show, animate: !hasShownCooldown);
+            hasShownCooldown |= show;
+        }
+    }
 
     internal void SetFocusOutline(Color? color, Material material = null)
     {

@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class KTH_ShieldBossPattern1 : KTH_BossAction
 {
-    [SerializeField]private float windupTime = 0.5f;
     [SerializeField]private float dashDuration = 1f;
     [SerializeField]private float returnDuration = 0.5f;
     [SerializeField] private Ease yEasing = Ease.OutQuad;
