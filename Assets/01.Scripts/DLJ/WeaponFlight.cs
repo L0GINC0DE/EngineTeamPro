@@ -5,8 +5,8 @@ using UnityEngine;
 
 internal sealed class WeaponFlight
 {
-    private const float ChakramArrival = 0.3f;
-    private const float ChakramReturn = 0.7f;
+    internal const float ChakramArrival = 0.3f;
+    private const float ChakramReturnPortion = 0.26f;
     private readonly Transform target;
     private Vector3 lastPosition;
 
@@ -25,9 +25,10 @@ internal sealed class WeaponFlight
 
     internal void PlaceAtTarget(Transform weapon) => weapon.position = TargetPosition(weapon.position.z);
 
-    internal IEnumerator Play(Animator animator, SpriteRenderer renderer, Vector3 rest, bool chakram, Action onHalfway)
+    internal IEnumerator Play(Animator animator, SpriteRenderer renderer, Vector3 rest, Action onChakramContact)
     {
         Transform weapon = animator.transform;
+        bool chakram = onChakramContact != null;
         Tween outbound = null;
         while (renderer != null && animator != null && animator.isActiveAndEnabled)
         {
@@ -35,14 +36,22 @@ internal sealed class WeaponFlight
             if (state.IsName("Base Layer.Ready")) yield break;
 
             float time = state.normalizedTime;
-            if (state.IsName("Base Layer.ShieldReturn") || (chakram && time >= ChakramReturn))
+            if (state.IsName("Base Layer.ShieldReturn") || (chakram && time >= ChakramArrival))
             {
                 outbound?.Kill();
-                weapon.DOLocalMove(rest, state.length * Mathf.Clamp01(1f - time)).SetEase(Ease.Linear).SetId(this);
+                float remaining = Mathf.Clamp01(1f - time);
+                if (chakram)
+                {
+                    onChakramContact();
+                    remaining = Mathf.Min(remaining, ChakramReturnPortion);
+                }
+
+                weapon.DOLocalMove(rest, state.length * remaining)
+                    .SetEase(Ease.Linear).SetUpdate(chakram).SetId(this);
                 yield break;
             }
 
-            if (state.IsName("Base Layer.ShieldHit") || (chakram && time >= ChakramArrival))
+            if (state.IsName("Base Layer.ShieldHit"))
                 PlaceAtTarget(weapon);
             else if (outbound == null && (chakram || state.IsName("Base Layer.ShieldThrow")))
             {
@@ -53,7 +62,6 @@ internal sealed class WeaponFlight
                 {
                     float progress = outbound.ElapsedPercentage();
                     weapon.position += (TargetPosition(aim.z) - aim) * progress;
-                    if (chakram && progress >= 0.5f) onHalfway();
                 });
             }
             yield return null;

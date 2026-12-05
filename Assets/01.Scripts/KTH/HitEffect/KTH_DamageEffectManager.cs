@@ -40,10 +40,11 @@ public class KTH_DamageEffectManager : MonoBehaviour
     {
         if (data == null) { Debug.LogError("HitEffectSO가 비어 있음", this); return; }
 
-        float dir = target.position.y >= hitFrom.y ? 1 : -1;
-
         HitStop(data.hitStopTime);
         CameraShake(data.shakeForce);
+        if (data.knockbackDistance == 0f) return;
+
+        float dir = target.position.y >= hitFrom.y ? 1 : -1;
         KTH_Knockback.Knockback(target, dir, data);
     }
 

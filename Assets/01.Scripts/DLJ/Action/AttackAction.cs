@@ -6,7 +6,8 @@ using UnityEngine.InputSystem;
 
 public class AttackAction : IPlayerAction
 {
-    private const float AttackTimingWindow = 0.12f;
+    private const float MinimumWindup = .45f;
+    private const float InputBuffer = .08f;
     private const float TimedHitEffectMultiplier = 1.5f;
 
     public bool PlayAction(Player owner, PlayableUI playerUI, PlayableUI weaponUI)
@@ -18,21 +19,10 @@ public class AttackAction : IPlayerAction
         var appearance = owner.GetComponentInChildren<PlayerAppearance>();
         int weaponDamage = weaponUI.Attack;
         float successfulTimingMultiplier = stats.attackTimingMultiplier;
-        int attackStartFrame = Time.frameCount;
-        float lastTimingPress = float.NegativeInfinity;
         bool timedHit = false;
-
-        void SampleTimingInput()
-        {
-            if (Time.frameCount > attackStartFrame && Time.timeScale > 0f &&
-                Keyboard.current?.jKey.wasPressedThisFrame == true)
-                lastTimingPress = Time.time;
-        }
 
         bool ExecuteAttack(BattleUnit target)
         {
-            SampleTimingInput();
-            timedHit = Time.time - lastTimingPress <= AttackTimingWindow;
             float timingMultiplier = timedHit ? successfulTimingMultiplier : 1f;
             float takenCoefficient = target.TryGetComponent(out KTH_DefenseStats defense)
                 ? defense.TakenCoefficient : 1f;
@@ -42,7 +32,7 @@ public class AttackAction : IPlayerAction
         }
 
         return owner.AttackCompo.TryAttack((target, applyHit) =>
-            PlayAnimation(appearance, stats.uiType, target.transform, applyHit, SampleTimingInput), ExecuteAttack,
+            PlayTimedAttack(owner, target, appearance, stats.uiType, applyHit, success => timedHit = success), ExecuteAttack,
             (target, particles) =>
             {
                 if (timedHit) StrengthenHitFeedback(target, particles);
@@ -65,36 +55,65 @@ public class AttackAction : IPlayerAction
         ring.transform.localScale *= TimedHitEffectMultiplier;
     }
 
-    public static IEnumerator PlayAnimation(PlayerAppearance appearance, UIType? type, Transform target,
-        Func<bool> applyHit, Action sampleTimingInput = null)
+    private static IEnumerator PlayTimedAttack(Player owner, BattleUnit target, PlayerAppearance appearance,
+        UIType type, Func<bool> applyHit, Action<bool> setTimingResult)
     {
-        if (appearance == null || !appearance.isActiveAndEnabled) return null;
-        bool capeStarted = appearance.PlayCape();
-        var weapon = appearance.Weapon;
-        if (weapon != null)
-            weapon.PlayAttack(type, target, applyHit, capeStarted);
-        else if (capeStarted && type.HasValue)
-            return FinishUnarmed(appearance, applyHit, sampleTimingInput);
-        else
-            applyHit?.Invoke();
+        if (!IsAttackActive(owner, target)) yield break;
 
-        return new WaitUntil(() =>
-        {
-            sampleTimingInput?.Invoke();
-            return (appearance == null || !appearance.IsCapePlaying) &&
-                (weapon == null || !weapon.IsPlaying) && Time.timeScale > 0f;
-        });
-    }
+        if (appearance != null && appearance.isActiveAndEnabled) appearance.PlayCape();
+        int startFrame = Time.frameCount;
+        double startedAt = Time.timeAsDouble;
+        double lastPress = double.NegativeInfinity;
+        float expectedWindup = MinimumWindup;
+        bool hitResolved = false;
+        var weapon = appearance != null && appearance.isActiveAndEnabled ? appearance.Weapon : null;
+        bool usesWeapon = weapon != null && weapon.isActiveAndEnabled;
 
-    private static IEnumerator FinishUnarmed(PlayerAppearance appearance, Func<bool> applyHit, Action sampleTimingInput)
-    {
-        float hitTime = Time.time + PlayerWeaponAnimation.AttackDelay;
-        while (Time.time < hitTime)
+        void SampleInput()
         {
-            sampleTimingInput?.Invoke();
-            yield return null;
+            if (Time.timeScale > 0f && Time.frameCount > startFrame && Keyboard.current?.jKey.wasPressedThisFrame == true)
+                lastPress = Time.timeAsDouble;
         }
-        if (appearance != null && appearance.IsCapePlaying) applyHit?.Invoke();
-        while ((appearance != null && appearance.IsCapePlaying) || Time.timeScale == 0f) yield return null;
+
+        using (var ring = new AttackTimingRing_DLJ(target.transform))
+        {
+            bool ResolveImpact()
+            {
+                if (hitResolved || !IsAttackActive(owner, target)) return false;
+                hitResolved = true;
+                SampleInput();
+                ring.Draw(1f);
+                setTimingResult(Time.timeAsDouble - lastPress <= InputBuffer);
+                return applyHit();
+            }
+
+            ring.Draw(0f);
+            if (usesWeapon)
+                weapon.PlayAttack(type, target.transform, ResolveImpact, MinimumWindup, windup => expectedWindup = windup);
+
+            while (!hitResolved && IsAttackActive(owner, target) && (!usesWeapon || (weapon != null && weapon.IsPlaying)))
+            {
+                float elapsed = (float)(Time.timeAsDouble - startedAt);
+                if (!usesWeapon && elapsed >= MinimumWindup && Time.timeScale > 0f)
+                {
+                    ResolveImpact();
+                    break;
+                }
+
+                SampleInput();
+                // The animation event closes the last gap, even if the frame lands after the estimate.
+                ring.Draw(Mathf.Min(.98f, elapsed / expectedWindup));
+                yield return null;
+            }
+
+            if (hitResolved) yield return null;
+            else if (usesWeapon && weapon != null) weapon.CancelAttack();
+        }
+
+        while ((appearance != null && appearance.IsCapePlaying) || (weapon != null && weapon.IsPlaying) || Time.timeScale == 0f)
+            yield return null;
     }
+
+    private static bool IsAttackActive(Player owner, BattleUnit target) => owner != null && owner.isActiveAndEnabled &&
+        owner.BattleUnit != null && owner.BattleUnit.IsAlive && target != null && target.IsAlive;
 }

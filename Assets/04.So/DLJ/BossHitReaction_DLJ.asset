@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KTH_HitEffectSO
   hitStopTime: 0.1
   shakeForce: 0
-  knockbackDistance: 0.7
+  knockbackDistance: 0
   pushTime: 0.1
   pushEase: 10
   returnToOrigin: 1

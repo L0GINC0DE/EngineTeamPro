@@ -99,7 +99,10 @@ public sealed class DialogueActionMenu : MonoBehaviour
         string response = choices[selectedChoice].response;
         Close(restoreFocus: false);
         if (!string.IsNullOrWhiteSpace(response)) dialogue.Text = response;
-        TurnManager.Instance.EndTurn();
+        var turns = TurnManager.Instance;
+        bool canAct = turns.CanPlayerAct;
+        turns.EndTurn();
+        if (canAct && !turns.CanPlayerAct) PlayerUIManager.Instance?.CompleteAction();
     }
 
     internal void ShowChoices()

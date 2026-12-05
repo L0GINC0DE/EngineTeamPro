@@ -16,7 +16,6 @@ namespace _01.Scripts.TAE.Agents
         private float topDownSpeedMultiplier = 1f;
         
         public bool CanManualMove { get; private set; } = true;
-        public float MoveSpeed => moveSpeed;
         public Rect? TopDownBounds => topDownBounds;
         
         public NotifyValue<bool> IsGrounded = new();
@@ -199,22 +198,6 @@ namespace _01.Scripts.TAE.Agents
 
         #endregion
         
-        public void ResetForStage(Vector2 position)
-        {
-            if (_kbCoroutine != null)
-            {
-                StopCoroutine(_kbCoroutine);
-                _kbCoroutine = null;
-            }
-
-            _timeInAir = 0f;
-            _coyoteTimer = 0f;
-            platformPush = 0f;
-            SetMoveDir(Vector2.zero);
-            rb.position = position;
-            StopInput(false);
-        }
-
         public void StopInput(bool isStop)
         {
             rb.linearVelocity = Vector2.zero;

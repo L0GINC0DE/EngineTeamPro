@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using _01.Scripts.TAE.Data;
 using TMPro;
 using UnityEngine;
@@ -12,8 +11,6 @@ namespace _01.Scripts.TAE.UI.Slots
     {
         public Transform content;
         public GameObject BtnTemplate;
-
-        private Button firstBtn;
 
         private List<Button> btns = new();
 
@@ -28,8 +25,6 @@ namespace _01.Scripts.TAE.UI.Slots
                 button.onClick.AddListener(() => onSelected?.Invoke(data));
                 btns.Add(button);
             }
-
-            firstBtn = btns.First();
 
             ConnectNavigation(btns, 3);
         }
@@ -52,6 +47,5 @@ namespace _01.Scripts.TAE.UI.Slots
             }
         }
 
-        public void FocusFirstBtn() => firstBtn.Select();
     }
 }

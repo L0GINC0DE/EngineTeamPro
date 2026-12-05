@@ -14,7 +14,6 @@ public class Player : MonoBehaviour
     public KTH_DefenseStats DefenseStats { get; private set; }
     public PlayableUI BodyUI { get; private set; }
     public PlayableUI WeaponUI { get; private set; }
-    public int BodyUtility => BodyUI != null ? BodyUI.Utility : 0;
     private TurnManager turnManager;
     private HealthModule health;
     private BossHitShake_DLJ hitShake;

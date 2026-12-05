@@ -8,8 +8,6 @@ public static class KTH_HitStop
 
     private static float _prevScale = 1;
 
-    public static bool IsRunning => _isRunning;
-
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {

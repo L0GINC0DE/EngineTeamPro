@@ -7,10 +7,6 @@ namespace _01.Scripts.TAE.Managers
 {
     public class TurnManager : MonoSingleton<TurnManager>
     {
-        private enum BattleState { Ready, PlayerTurn, Processing, Ended }
-
-        private BattleState state;
-        
         [SerializeField] private BattleUnit player;
         [SerializeField] private float turnDelay = 0.8f;
         [SerializeField] private ParticleSystem enemyHitParticles;
@@ -19,6 +15,7 @@ namespace _01.Scripts.TAE.Managers
         private bool isProcessing;
 
         public BattleUnit CurrentUnit { get; private set; }
+        internal int PlayerTurnNumber { get; private set; }
         public bool BattleEnded { get; private set; }
         public bool IsPlayerTurn => CurrentUnit != null && CurrentUnit == player;
         public bool CanPlayerAct => IsPlayerTurn && !isProcessing;
@@ -57,7 +54,6 @@ namespace _01.Scripts.TAE.Managers
             if (executeAttack == null && (attacker == null || !attacker.CanAttack)) return false;
 
             isProcessing = true;
-            state = BattleState.Processing;
             bool ApplyHit()
             {
                 if (!IsAlive(player) || !IsAlive(target)) return false;
@@ -95,6 +91,7 @@ namespace _01.Scripts.TAE.Managers
         private void BeginPlayerTurn()
         {
             if (CheckBattleEnd()) return;
+            PlayerTurnNumber++;
             CurrentUnit = player;
             Debug.Log("플레이어 턴", player);
         }
