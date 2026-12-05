@@ -20,23 +20,28 @@ public sealed class RPGDialogueView_DLJ : MonoBehaviour
     private bool canAdvance;
     private bool restorePlayerInput;
     private Tween windowTween;
+    private RPGDialogueSO_DLJ activeDialogue;
 
     private void Start() => BeginDialogue();
 
-    public void BeginDialogue()
+    public void BeginDialogue() => TryBeginDialogue(dialogue);
+
+    internal bool TryBeginDialogue(RPGDialogueSO_DLJ source)
     {
         if (!isActiveAndEnabled || dialogueWindow == null || dialogueWindow.gameObject.activeSelf
-            || dialogue == null || dialogue.Entries.Count == 0)
-            return;
+            || source == null || source.Entries.Count == 0)
+            return false;
 
+        activeDialogue = source;
         entryIndex = 0;
-        DisplayEntry(dialogue.Entries[entryIndex]);
+        DisplayEntry(activeDialogue.Entries[entryIndex]);
         restorePlayerInput = playerInput != null && playerInput.inputIsActive;
         if (restorePlayerInput)
             playerInput.DeactivateInput();
 
         dialogueWindow.gameObject.SetActive(true);
         windowTween = ResizeWindow(openHeight, Ease.OutCubic).OnComplete(() => canAdvance = true);
+        return true;
     }
 
     private void Update()
@@ -44,10 +49,10 @@ public sealed class RPGDialogueView_DLJ : MonoBehaviour
         if (!canAdvance || Keyboard.current?.jKey.wasPressedThisFrame != true)
             return;
 
-        if (entryIndex + 1 < dialogue.Entries.Count)
+        if (entryIndex + 1 < activeDialogue.Entries.Count)
         {
             entryIndex++;
-            DisplayEntry(dialogue.Entries[entryIndex]);
+            DisplayEntry(activeDialogue.Entries[entryIndex]);
             return;
         }
 
@@ -79,6 +84,7 @@ public sealed class RPGDialogueView_DLJ : MonoBehaviour
         if (restorePlayerInput && playerInput != null && playerInput.isActiveAndEnabled)
             playerInput.ActivateInput();
         restorePlayerInput = false;
+        activeDialogue = null;
     }
 
     private void DisplayEntry(RPGDialogueSO_DLJ.Entry entry)
