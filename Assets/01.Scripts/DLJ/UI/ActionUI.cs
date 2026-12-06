@@ -7,7 +7,7 @@ public abstract class ActionUI : PlayableUI
     {
         if (PlayerUIManager.Instance?.CurrentStep == SelectionStep.Action)
         {
-            if (CanUse) PlayerUIManager.Instance.SelectAction(Action);
+            if (!IsOnCooldown && CanUse) PlayerUIManager.Instance.SelectAction(Action);
         }
         else
             base.Select();

@@ -96,16 +96,16 @@ public sealed class PlayerWeaponAnimation : MonoBehaviour
     }
 
     internal void PlayAttack(UIType type, Transform target, Func<bool> applyHit, float minimumWindup,
-        Action<float> reportWindup)
+        Action<float> reportWindup, Action<Action> scheduleImpact = null)
     {
         CancelAttack();
         ResetHover();
-        attack = Play(type, target, applyHit, minimumWindup, reportWindup);
+        attack = Play(type, target, applyHit, minimumWindup, reportWindup, scheduleImpact);
         StartCoroutine(attack);
     }
 
     private IEnumerator Play(UIType type, Transform target, Func<bool> applyHit, float minimumWindup,
-        Action<float> reportWindup)
+        Action<float> reportWindup, Action<Action> scheduleImpact)
     {
         Sprite swordSprite = type == UIType.Attack && swordIdle ? idleSprite : null;
         Sprite hammerSprite = type == UIType.TextBar ? idleSprite : null;
@@ -124,8 +124,14 @@ public sealed class PlayerWeaponAnimation : MonoBehaviour
             onAttackImpact.Invoke();
         }
 
-        Action chakramContact = type == UIType.Setting && flight != null ? ApplyImpact : null;
-        impact = chakramContact == null ? ApplyImpact : null;
+        void ReachImpact()
+        {
+            if (scheduleImpact == null) ApplyImpact();
+            else scheduleImpact(ApplyImpact);
+        }
+
+        Action chakramContact = type == UIType.Setting && flight != null ? ReachImpact : null;
+        impact = chakramContact == null ? ReachImpact : null;
 
         bool usesTween = type is UIType.Attack or UIType.TextBar;
         bool swingSword = weaponRenderer != null && swordSprite != null && swordAttackPos != null && swordAttackEndPos != null;
@@ -175,7 +181,7 @@ public sealed class PlayerWeaponAnimation : MonoBehaviour
         {
             attack = null;
             flight = null;
-            impact = ApplyImpact;
+            impact = ReachImpact;
             OnWeaponImpact();
             yield break;
         }

@@ -14,6 +14,7 @@ public sealed class StageFlow : MonoBehaviour
     [SerializeField] private List<PlayableUISO> ownedUI = new();
 
     public StageSO CurrentStage { get; private set; }
+    internal BattleTutorialView_DLJ.Progress TutorialProgress { get; private set; }
     public bool IsUIUnlocked(UIType type) => ownedUI.Exists(ui => ui != null && ui.uiType == type);
 
     private int entryHP;
@@ -29,6 +30,7 @@ public sealed class StageFlow : MonoBehaviour
         foreach (StageSO stage in stages)
         {
             CurrentStage = stage;
+            TutorialProgress = stage.Tutorial != null ? new BattleTutorialView_DLJ.Progress() : null;
             yield return Battle(owned);
             foreach (PlayableUISO reward in stage.rewards)
                 if (reward != null && owned.TryAdd(reward, 0)) ownedUI.Add(reward);
@@ -59,6 +61,8 @@ public sealed class StageFlow : MonoBehaviour
             while (!turns.BattleEnded);
             if (!health.IsDead)
             {
+                if (player.TryGetComponent(out BattleTutorialView_DLJ tutorial) && tutorial.HasTutorial)
+                    yield return tutorial.PlayVictory();
                 SaveHealth(health);
                 foreach (PlayableUI ui in battleUI)
                     if (ui != null && ui.UISo != null && owned.ContainsKey(ui.UISo))

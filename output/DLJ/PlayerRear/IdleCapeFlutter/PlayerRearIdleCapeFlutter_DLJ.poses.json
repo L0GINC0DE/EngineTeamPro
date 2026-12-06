@@ -1,0 +1,807 @@
+{
+  "format": "pixelforge-poses",
+  "version": 1,
+  "name": "PlayerRearIdleCapeFlutter_DLJ",
+  "width": 64,
+  "height": 77,
+  "palette": {
+    "a": "#0b080e",
+    "b": "#1e1326",
+    "c": "#341c43",
+    "d": "#514a8d",
+    "e": "#562943",
+    "f": "#793863",
+    "g": "#7d7c9e",
+    "h": "#8c9ce0",
+    "i": "#a4b1d8",
+    "j": "#cddaec",
+    "k": "#cf004e",
+    "l": "#dfecff",
+    "m": "#ff0066"
+  },
+  "parts": {
+    "armor-01": {
+      "rows": [
+        "....bbbbbaaaaaaabbbbb...",
+        "...bddgggbaaaaaabgghhb..",
+        "..bdggddgbbaaaabbghhhdb.",
+        "...bddggdbbaaabbbddggdb.",
+        "..bbddcaaabaaabbaacddb..",
+        ".bbddggaaaa...aaadgggbb.",
+        "...aaaaaaa....aaaaaaa...",
+        "..accaaaa......aaacca...",
+        ".bhcaaaa.......aaaacab..",
+        ".bhgaaa........aaaaahhb.",
+        "bhgbbaa........aaa.bghb.",
+        "bggaaa.........aaa.bggb.",
+        "bgaaaa........aaaa.bggb.",
+        ".a.aa.........aaa..bggb.",
+        "...a..........aaa..bbbb.",
+        "..............aaa..bhghb",
+        "..............dddb.bgghb",
+        "..............gggb.bbcb.",
+        ".............aaaadb.acb.",
+        ".............aaada..acbg",
+        "............aaaaaaggg...",
+        "............aaaaa.......",
+        "..........ccaaaca.......",
+        "........aaccaaaca.......",
+        ".......aaacccacca.......",
+        ".....aaaaa..aacc........",
+        "....aaaaaa..aaaaa.......",
+        "...aaaaadaa.aahhb.......",
+        "...a.agghhb.bggghb......",
+        ".....aggghb.bggghb......",
+        "......bggb...bggb.......",
+        "......bgdb...bggb.......",
+        ".....bbgdb...bghb.......",
+        "....bdddhb...bdghb......",
+        "....bddddhb.bgggggb.....",
+        "....bbbbbbb.bbbbbbb....."
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "cape-01": {
+      "rows": [
+        "...................m...m..",
+        "...................mmmmk..",
+        "..................mmmmkkm.",
+        ".................mmmmkkkm.",
+        "...............mmmmmmkkmmm",
+        "...............mmmmmkkmmmm",
+        "..............mmmmmmkmmmmm",
+        "..............mmmmmkmmmmmm",
+        ".............mmmmmkmmmmkmm",
+        ".............mmmmmmmmmmkmm",
+        "............mmmmmmmmmmkkmm",
+        "...........mmmmmmmmmmkkmm.",
+        ".........mmmmmmmmmmmkkkmm.",
+        ".......mmmmmmmmmmmmkkkmmm.",
+        ".....mmmmmmmmmmmmkkkkkmmm.",
+        "...mmmmmmmmmmmmmkkkkkmmmm.",
+        "..mmmmmmmmmmmmmkkkmkmmmmm.",
+        "..mmmmmmmmmmmkkmmmmmmmmm..",
+        ".mmmmkkmmmmmkmmmmmmmmmmm..",
+        ".mmk..kmmmmmmmmmmmmmmmm...",
+        "mm....kmmmmmmmmmmmmkmmm...",
+        "m....kmmmmmmmmmmmmmkkm....",
+        ".....mmmmmmkkmmmmmkk.m....",
+        "....mmmmmm...kmmmm...m....",
+        "...mmmmmmk...mmmm.........",
+        "...mmmk....kmmm...........",
+        "...mmm.....mm.............",
+        "...mm.....mm..............",
+        "...mk.....m..............."
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "sword-01": {
+      "rows": [
+        "......ggg..",
+        "......jjg..",
+        "...bjjjjg..",
+        "gjjhjjgg...",
+        ".gjjccb....",
+        "..ggbdb....",
+        "....bdbb...",
+        ".....bdb...",
+        ".....bcbb..",
+        ".....bbdbb.",
+        "......bcjbb",
+        "......bjljb",
+        "......bbjbb",
+        ".......bccb",
+        "........bcb",
+        ".........b."
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "helmet-01": {
+      "rows": [
+        "....ii....................",
+        "...ijj.................ii.",
+        "...ijji...............ijji",
+        "...ijji...............ijji",
+        "...ijjji.............ijjji",
+        "....ijjjji...........ijji.",
+        "....iijjjjj..........ijji.",
+        "iii...ijjjjji.......ijjji.",
+        "ijjjiiiijjjjji....iiijji..",
+        "ijjjjjjjjjjjji....ijjji...",
+        ".ijjjjjjjjji.......ijjii..",
+        "...ijjjjjjji.......ijjjji.",
+        "....iiijjji...bbb..ijjji..",
+        ".....ijjjjibbbgggbbijjjii.",
+        "....ijjjjjjgggggggggjijjji",
+        "..ijjjjijjggggggghgghbiii.",
+        "...iiiiiibdgggggghhhhb....",
+        ".........bdggggggghhhb....",
+        ".........bdgggddddgghb....",
+        ".........bdddddddddddb....",
+        ".........bdddddddddddb....",
+        ".........bdddddddddddb....",
+        "..........bdddcccddcb.....",
+        "...........bcceeeccb......",
+        ".........bbffffcffffbb....",
+        "..........bffccaccffb....."
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "cape-02": {
+      "rows": [
+        "........................m...m..",
+        "........................mmmmk..",
+        ".......................mmmmkkm.",
+        "......................mmmmkkkm.",
+        "....................mmmmmmkkmmm",
+        "....................mmmmmkkmmmm",
+        "...................mmmmmmkmmmmm",
+        "...................mmmmmkmmmmmm",
+        "..................mmmmmkmmmmkmm",
+        "..................mmmmmmmmmmkmm",
+        ".................mmmmmmmmmmkkmm",
+        "...............mmmmmmmmmmmkkkk.",
+        "............mmmmmmmmmmmmmkkkkm.",
+        ".........mmmmmmmmmmmmmmkkkkkmm.",
+        ".....mmmmmmmmmmmmmmmmmkkkkkmmm.",
+        "..mmmmmmmmmmmmmmmmmmkkkkkkmmmm.",
+        "mmmmmmmmmmmmmmmmmkkkkkkkmmmmm..",
+        ".......mmmmmmkkkkkkkkkkkmmmmm..",
+        ".......mmkkkkkkkkkmmmmkkkmmm...",
+        "......mmmmmmmkmmmmmmkkkkkkmm...",
+        ".....mmmmmmmmmmmmmmmmmmkkmm....",
+        "....mmmmmm....mmmmmm....kmm....",
+        "....mmmm.....mmmmmm......m.....",
+        "...mmmm......mmmm..............",
+        "...mm.......mmmm...............",
+        "..m.........mm.................",
+        "...........m..................."
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "cape-03": {
+      "rows": [
+        "...........................m...m..",
+        "...........................mmmmk..",
+        "..........................mmmmkkm.",
+        ".........................mmmmkkkm.",
+        ".......................mmmmmmkkmmm",
+        ".......................mmmmmkkmmmm",
+        "......................mmmmmmkmmmmm",
+        "......................mmmmmkmmmmmm",
+        ".....................mmmmmkmmmmkmm",
+        ".....................mmmmmmmmmmkmm",
+        "....................mmmmmmmmmmkkmm",
+        "..m...............mmmmmmmmmmmkkkk.",
+        "mmmmmmmmmmmmmmmmmmmmmmmmmmmkkkkkm.",
+        "..mmmmmmmmmmmmmmmmmmmmmmkkkkkkkmm.",
+        "...mmmmmmmmmmmmmmmmmmmkkkkkkkkmmm.",
+        ".......mmkkkkkkkkkkkkkkkkkkmmmmmm.",
+        ".......mmmmmkkkkkkkkkkkkkmmmmmmm..",
+        "......mmmmmmmmkkkkkkmmmmmkmmmmmm..",
+        "....mmmmmmmmmmmmmmmmmmmmkkkmmmm...",
+        "...mmmmmmm.....mmmmmmmkkkkkkkmm...",
+        "...mmmmm......mmmmmmmm....kkmm....",
+        "..mmmmm......mmmmmmm.......kmm....",
+        ".m..........mmmmmm..........m.....",
+        "............mmmmm.................",
+        "...........m......................"
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "armor-04": {
+      "rows": [
+        "....bbbbbaaaaaaabbbbb...",
+        "...bddgggbaaaaaabgghhb..",
+        "..bdggddgbbaaaabbghhhdb.",
+        "...bddggdbbaaabbbddggdb.",
+        "..bbddcaaabaaabbaacddb..",
+        ".bbddggaaaa...aaadgggbb.",
+        "...aaaaaaa....aaaaaaa...",
+        "..accaaaa......aaacca...",
+        ".bhcaaaa.......aaaacab..",
+        ".bhgaaa........aaaaahhb.",
+        "bhgbbaa........aaa.bghb.",
+        "bggaaa.........aaa.bggb.",
+        "bgaaaa........aaaa.bggb.",
+        ".a.aa.........aaa..bggb.",
+        "...a..........aaa..bbbb.",
+        "..............aaa..bhghb",
+        "..............dddb.bgghb",
+        "..............gggb.bbcb.",
+        ".............aaaadb.acb.",
+        ".............aaada..acbg",
+        "............aaaaaaggg...",
+        "............aaaaa.......",
+        "..........ccaaaca.......",
+        ".......aaacccacca.......",
+        ".....aaaaa..aacc........",
+        "....aaaaaa..aaaaa.......",
+        "...aaaaadaa.aahhb.......",
+        "...a.agghhb.bggghb......",
+        ".....aggghb.bggghb......",
+        "......bggb...bggb.......",
+        "......bgdb...bggb.......",
+        ".....bbgdb...bghb.......",
+        "....bdddhb...bdghb......",
+        "....bddddhb.bgggggb.....",
+        "....bbbbbbb.bbbbbbb....."
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "cape-04": {
+      "rows": [
+        "....................m...m..",
+        "....................mmmmk..",
+        "...................mmmmkkm.",
+        "..................mmmmkkkm.",
+        "................mmmmmmkkmmm",
+        "................mmmmmkkmmmm",
+        "...............mmmmmmkmmmmm",
+        "...............mmmmmkmmmmmm",
+        "..............mmmmmkmmmmkmm",
+        "..............mmmmmmmmmmkmm",
+        ".............mmmmmmmmmmkkmm",
+        "...........mmmmmmmmmmmkkkk.",
+        ".........mmmmmmmmmmmmkkkkm.",
+        ".......mmmmmmmmmmmmkkkkkkm.",
+        "......mmmmmmmmmmmmkkkkkkmm.",
+        "....mmmmmmmmmmmmmkkkkkkkmm.",
+        "...mmmmmmmmmmmmkkkkkkkmmm..",
+        ".mmmmmmmmmkkkkkkkkkkmmmmm..",
+        ".mmm..mmmkkkkkkkkmmkmmmmm..",
+        "mmmm..mkkkkkkkkmmmkkkmmm...",
+        ".....mmmmmmmmmmmmkkkkkmm...",
+        "...mmmmm...mmmmmm...kkm....",
+        "...mmmm...mmmmmm.....km....",
+        "..mmmm....mmmmm......m.....",
+        "..mm.....mmmmm.............",
+        ".m......mmmmm.............."
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "cape-05": {
+      "rows": [
+        ".............m...m..",
+        ".............mmmmk..",
+        "............mmmmkkm.",
+        "...........mmmmkkkm.",
+        ".........mmmmmmkkmmm",
+        ".........mmmmmkkmmmm",
+        "........mmmmmmkmmmmm",
+        "........mmmmmkmmmmmm",
+        ".......mmmmmkmmmmkmm",
+        ".......mmmmmmmmmmkmm",
+        "......mmmmmmmmmmkkmm",
+        "......mmmmmmmmmmkkk.",
+        ".....mmmmmmmmmmkkkm.",
+        "....mmmmmmmmmmkkkkm.",
+        "...mmmmmmmmmmkkkkmm.",
+        "..mmmmmmmmmmkkkkkmm.",
+        "..mmmmmmmmmkkkkkmm..",
+        ".mmmmmmmmmkkkkkmmm..",
+        ".mmmmmmmmkkkkkmmmm..",
+        ".mmmmmkkkkkkmkmmmm..",
+        "mmmmmkkkkkmmkkkmmm..",
+        "mmm..kkkkmmkkkkkmm..",
+        "mmm..kkkmmmm..kkm...",
+        "mmm.mmm.mmm....km...",
+        "mmmmmmm.mm.....m....",
+        "mmmmmm.mmm..........",
+        "mmmmm.mmm...........",
+        "m.m..m.............."
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "cape-06": {
+      "rows": [
+        "..................m...m..",
+        "..................mmmmk..",
+        ".................mmmmkkm.",
+        "................mmmmkkkm.",
+        "..............mmmmmmkkmmm",
+        "..............mmmmmkkmmmm",
+        ".............mmmmmmkmmmmm",
+        ".............mmmmmkmmmmmm",
+        "............mmmmmkmmmmkmm",
+        "............mmmmmmmmmmkmm",
+        "...........mmmmmmmmmmkkmm",
+        "...........mmmmmmmmmmkkk.",
+        "..........mmmmmmmmmmkkkm.",
+        "........mmmmmmmmmmmkkkmm.",
+        "......mmmmmmmmmmmkkkkkmm.",
+        "....mmmmmmmmmmmmkkkkkmmm.",
+        ".mmmmmmmmmmmmmkkkkkkmmmm.",
+        ".mmmmmmmmmmmkkkkkkmmmmm..",
+        "mmmmmmmmkkkkkkkkkkmmmmm..",
+        "......kkkkkkkmmmkkkmmm...",
+        ".m..mmmmmkmmmmmkkkkkkm...",
+        ".mmmmmmmmmmmmmm...kkm....",
+        ".mmmm.....mmmmm....km....",
+        ".........mmmmm.....m.....",
+        "........mmmmm............",
+        "........mmmm.............",
+        ".......m................."
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "cape-07": {
+      "rows": [
+        "......................m...m..",
+        "......................mmmmk..",
+        ".....................mmmmkkm.",
+        "....................mmmmkkkm.",
+        "..................mmmmmmkkmmm",
+        "..................mmmmmkkmmmm",
+        ".................mmmmmmkmmmmm",
+        ".................mmmmmkmmmmmm",
+        "................mmmmmkmmmmkmm",
+        "................mmmmmmmmmmkmm",
+        "...............mmmmmmmmmmkkmm",
+        "mmm............mmmmmmmmmmkkk.",
+        ".mmm..........mmmmmmmmmmkkkm.",
+        ".mmmmm......mmmmmmmmmmkkkkmm.",
+        "..mmmmmmmmmmmmmmmmmmmkkkkkmm.",
+        "m..mmmmmmmmmmmmmmmmkkkkkkmmm.",
+        "mm...mmmmmmmmmmmmkkkkkkmmmmm.",
+        "mmmmmkkkkkkkkkkkkkkkkkmmmmm..",
+        "mmmmmmmmkkkkkkkkkkkkkkkmmmm..",
+        "mmmmmmmmmmkkkkkkmmmkkkkkkm...",
+        "..mmmmmmmmmmmmmmmmmmmmkkkm...",
+        "...mmmm....mmmmmmm....kkm....",
+        "..........mmmmmmm.....mkm....",
+        "..........mmmmmm.......m.....",
+        ".........mmmmmm..............",
+        "........mmmmmm..............."
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "cape-08": {
+      "rows": [
+        "....................m...m..",
+        "....................mmmmk..",
+        "...................mmmmkkm.",
+        "..................mmmmkkkm.",
+        "................mmmmmmkkmmm",
+        "................mmmmmkkmmmm",
+        "...............mmmmmmkmmmmm",
+        "...............mmmmmkmmmmmm",
+        "..............mmmmmkmmmmkmm",
+        "..............mmmmmmmmmmkmm",
+        ".............mmmmmmmmmmkkmm",
+        ".............mmmmmmmmmmkkk.",
+        "............mmmmmmmmmmkkkm.",
+        "..........mmmmmmmmmmmkkkkm.",
+        "........mmmmmmmmmmmmkkkkmm.",
+        "......mmmmmmmmmmmmmkkkkkmm.",
+        "...mmmmmmmmmmmmmmkkkkkkmmm.",
+        "..mmmmmmmmmmmmmmkkkkkmmmm..",
+        ".mmm..mmmmmmmmkkkkkkkmmmm..",
+        "m......mmmkkkkkkkkmkkkmm...",
+        ".......kkkkkkkkkmmkkkkkm...",
+        "......mmmmkmmmmmmmmmkkmm...",
+        ".....mmmmmmmmmmmm....km....",
+        "....mmm.....mmmm......m....",
+        "...mm......mmmm............",
+        "...m......mmmmm............",
+        "..........mmmm.............",
+        "..........m................"
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    }
+  },
+  "poses": [
+    {
+      "name": "idle-01",
+      "duration": 260,
+      "origin": [
+        32,
+        77
+      ],
+      "parts": [
+        {
+          "name": "armor",
+          "part": "armor-01",
+          "at": [
+            -11,
+            -36
+          ]
+        },
+        {
+          "name": "cape",
+          "part": "cape-01",
+          "at": [
+            -20,
+            -34
+          ]
+        },
+        {
+          "name": "sword",
+          "part": "sword-01",
+          "at": [
+            7,
+            -18
+          ]
+        },
+        {
+          "name": "helmet",
+          "part": "helmet-01",
+          "at": [
+            -14,
+            -62
+          ]
+        }
+      ]
+    },
+    {
+      "name": "idle-02",
+      "duration": 150,
+      "origin": [
+        32,
+        77
+      ],
+      "parts": [
+        {
+          "name": "armor",
+          "part": "armor-01",
+          "at": [
+            -11,
+            -36
+          ]
+        },
+        {
+          "name": "cape",
+          "part": "cape-02",
+          "at": [
+            -25,
+            -34
+          ]
+        },
+        {
+          "name": "sword",
+          "part": "sword-01",
+          "at": [
+            7,
+            -18
+          ]
+        },
+        {
+          "name": "helmet",
+          "part": "helmet-01",
+          "at": [
+            -14,
+            -62
+          ]
+        }
+      ]
+    },
+    {
+      "name": "idle-03",
+      "duration": 190,
+      "origin": [
+        32,
+        77
+      ],
+      "parts": [
+        {
+          "name": "armor",
+          "part": "armor-01",
+          "at": [
+            -11,
+            -36
+          ]
+        },
+        {
+          "name": "cape",
+          "part": "cape-03",
+          "at": [
+            -28,
+            -34
+          ]
+        },
+        {
+          "name": "sword",
+          "part": "sword-01",
+          "at": [
+            7,
+            -18
+          ]
+        },
+        {
+          "name": "helmet",
+          "part": "helmet-01",
+          "at": [
+            -14,
+            -62
+          ]
+        }
+      ]
+    },
+    {
+      "name": "idle-04",
+      "duration": 200,
+      "origin": [
+        32,
+        77
+      ],
+      "parts": [
+        {
+          "name": "armor",
+          "part": "armor-04",
+          "at": [
+            -11,
+            -35
+          ]
+        },
+        {
+          "name": "cape",
+          "part": "cape-04",
+          "at": [
+            -21,
+            -33
+          ]
+        },
+        {
+          "name": "sword",
+          "part": "sword-01",
+          "at": [
+            7,
+            -17
+          ]
+        },
+        {
+          "name": "helmet",
+          "part": "helmet-01",
+          "at": [
+            -14,
+            -61
+          ]
+        }
+      ]
+    },
+    {
+      "name": "idle-05",
+      "duration": 220,
+      "origin": [
+        32,
+        77
+      ],
+      "parts": [
+        {
+          "name": "armor",
+          "part": "armor-04",
+          "at": [
+            -11,
+            -35
+          ]
+        },
+        {
+          "name": "cape",
+          "part": "cape-05",
+          "at": [
+            -14,
+            -33
+          ]
+        },
+        {
+          "name": "sword",
+          "part": "sword-01",
+          "at": [
+            7,
+            -17
+          ]
+        },
+        {
+          "name": "helmet",
+          "part": "helmet-01",
+          "at": [
+            -14,
+            -61
+          ]
+        }
+      ]
+    },
+    {
+      "name": "idle-06",
+      "duration": 190,
+      "origin": [
+        32,
+        77
+      ],
+      "parts": [
+        {
+          "name": "armor",
+          "part": "armor-04",
+          "at": [
+            -11,
+            -35
+          ]
+        },
+        {
+          "name": "cape",
+          "part": "cape-06",
+          "at": [
+            -19,
+            -33
+          ]
+        },
+        {
+          "name": "sword",
+          "part": "sword-01",
+          "at": [
+            7,
+            -17
+          ]
+        },
+        {
+          "name": "helmet",
+          "part": "helmet-01",
+          "at": [
+            -14,
+            -61
+          ]
+        }
+      ]
+    },
+    {
+      "name": "idle-07",
+      "duration": 170,
+      "origin": [
+        32,
+        77
+      ],
+      "parts": [
+        {
+          "name": "armor",
+          "part": "armor-01",
+          "at": [
+            -11,
+            -36
+          ]
+        },
+        {
+          "name": "cape",
+          "part": "cape-07",
+          "at": [
+            -23,
+            -34
+          ]
+        },
+        {
+          "name": "sword",
+          "part": "sword-01",
+          "at": [
+            7,
+            -18
+          ]
+        },
+        {
+          "name": "helmet",
+          "part": "helmet-01",
+          "at": [
+            -14,
+            -62
+          ]
+        }
+      ]
+    },
+    {
+      "name": "idle-08",
+      "duration": 180,
+      "origin": [
+        32,
+        77
+      ],
+      "parts": [
+        {
+          "name": "armor",
+          "part": "armor-01",
+          "at": [
+            -11,
+            -36
+          ]
+        },
+        {
+          "name": "cape",
+          "part": "cape-08",
+          "at": [
+            -21,
+            -34
+          ]
+        },
+        {
+          "name": "sword",
+          "part": "sword-01",
+          "at": [
+            7,
+            -18
+          ]
+        },
+        {
+          "name": "helmet",
+          "part": "helmet-01",
+          "at": [
+            -14,
+            -62
+          ]
+        }
+      ]
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": [
+        "idle-01",
+        "idle-02",
+        "idle-03",
+        "idle-04",
+        "idle-05",
+        "idle-06",
+        "idle-07",
+        "idle-08"
+      ],
+      "loop": true
+    }
+  },
+  "sheet": {
+    "trim": false,
+    "padding": 0,
+    "columns": 8
+  }
+}

@@ -13,6 +13,8 @@ public class Parry : MonoBehaviour
     public UnityEvent OnParryEvent = new();
     public event Action OnPressed;
     internal event Action OnPrepared;
+    internal Func<bool> InterceptPress { private get; set; }
+    internal Func<Action<bool>, bool> InterceptContact { private get; set; }
 
     [SerializeField] private KeyCode parryKey = KeyCode.J;
     [SerializeField, Min(0)] private float whiffLockout = 0.3f;
@@ -78,18 +80,14 @@ public class Parry : MonoBehaviour
 
     public void Press()
     {
-        if (!isActiveAndEnabled || Time.timeScale == 0) return;
+        if (!isActiveAndEnabled || InterceptPress?.Invoke() == true || Time.timeScale == 0) return;
         float now = Time.time;
         ExpireContacts(now);
         ExpirePress(now);
         if (!isActiveAndEnabled || now < lockedUntil) return;
 
         bool mashing = mashDepth > 0;
-        if (TryGetComponent(out Player player) && player.isActiveAndEnabled && !player.IsOwnTurn
-            && player.BattleUnit != null && player.BattleUnit.IsAlive)
-            player.GetComponentInChildren<PlayerAppearance>()?.PlayCape();
-
-        OnPressed?.Invoke();
+        NotifyPress();
         if (mashing || !isActiveAndEnabled) return;
 
         if (pending.Count > 0)
@@ -102,6 +100,15 @@ public class Parry : MonoBehaviour
         {
             storedPress = now;
         }
+    }
+
+    private void NotifyPress()
+    {
+        if (TryGetComponent(out Player player) && player.isActiveAndEnabled && !player.IsOwnTurn
+            && player.BattleUnit != null && player.BattleUnit.IsAlive)
+            player.GetComponentInChildren<PlayerAppearance>()?.PlayCape();
+
+        OnPressed?.Invoke();
     }
 
     // 예고 시점에 등록하면 기본 입력 보관 시간보다 긴 판정 창도 사용할 수 있음
@@ -120,6 +127,17 @@ public class Parry : MonoBehaviour
             judge(false);
             return;
         }
+
+        if (InterceptContact != null && InterceptContact(succeeded =>
+        {
+            if (succeeded && isActiveAndEnabled)
+            {
+                storedPress = NoPress;
+                lockedUntil = 0f;
+                NotifyPress();
+            }
+            judge(succeeded && isActiveAndEnabled);
+        })) return;
 
         float now = Time.time;
         float window = profile.Window;

@@ -34,7 +34,7 @@ public class PlayerTurnPresentation : MonoBehaviour
     private Sequence openingTransition;
     private Sequence actionMenuTransition;
     private Sequence equipmentEntrance;
-    private int lastEquipmentEntranceTurn;
+    private bool equipmentEntranceStarted;
     private TextBarUI dialogue;
     private Button dialogueButton;
     private BattleTutorialView_DLJ openingTutorial;
@@ -44,7 +44,7 @@ public class PlayerTurnPresentation : MonoBehaviour
         && turnButtons != null && dialogue != null && TextBarInPlace;
 
     internal bool IsOpening => IsOpeningAnimation
-        || (isActiveAndEnabled && openingTutorial != null && openingTutorial.IsShowingTurnStart);
+        || (isActiveAndEnabled && openingTutorial != null && openingTutorial.BlocksTurnInput);
 
     internal bool IsEquipmentEntering => equipmentEntrance != null;
     internal bool BlocksTurnButtons => isActiveAndEnabled
@@ -52,11 +52,11 @@ public class PlayerTurnPresentation : MonoBehaviour
 
     public Transform[] BattleUnits => battleUnits;
 
-    internal void BeginEquipmentEntrance(int playerTurn, CanvasGroup buttonGroup, PlayableUI[] equipment)
+    internal void BeginEquipmentEntrance(CanvasGroup buttonGroup, PlayableUI[] equipment)
     {
-        if (!isActiveAndEnabled || playerTurn == lastEquipmentEntranceTurn) return;
+        if (!isActiveAndEnabled || equipmentEntranceStarted) return;
 
-        lastEquipmentEntranceTurn = playerTurn;
+        equipmentEntranceStarted = true;
         if (IsOpeningAnimation)
             turnButtons.anchoredPosition = new Vector2(originalTurnButtonsPosition.x, turnButtonsTargetY);
 
@@ -99,7 +99,7 @@ public class PlayerTurnPresentation : MonoBehaviour
             MoveToTurnPosition(isPlayerTurn);
         }
 
-        if (isPlayerTurn && IsOpeningAnimation && lastEquipmentEntranceTurn == turnManager.PlayerTurnNumber
+        if (isPlayerTurn && IsOpeningAnimation && equipmentEntranceStarted
             && !IsEquipmentEntering && openingTransition == null)
             PlayOpening(turnManager);
 
@@ -182,6 +182,7 @@ public class PlayerTurnPresentation : MonoBehaviour
 
     private void PlayOpening(TurnManager turnManager)
     {
+        turnButtons.anchoredPosition = new Vector2(originalTurnButtonsPosition.x, turnButtonsTargetY);
         dialogue.EndTurn();
         dialogue.Text = string.Empty;
         dialogue.SetOpeningTextProgress(0f);

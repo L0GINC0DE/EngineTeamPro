@@ -9,10 +9,12 @@ public sealed class BattleTutorialSO_DLJ : ScriptableObject, ISerializationCallb
     {
         AttackTiming,
         ParryTiming,
-        TurnStart
+        TurnStart,
+        FirstTurnEnd
     }
 
     [SerializeField, TextArea(2, 5)] private List<string> turnStartHints = new();
+    [SerializeField, TextArea(2, 5)] private List<string> firstTurnEndHints = new();
     [SerializeField, TextArea(2, 5)] private List<string> attackTimingHints = new();
     [SerializeField, TextArea(2, 5)] private List<string> parryTimingHints = new();
 
@@ -31,6 +33,7 @@ public sealed class BattleTutorialSO_DLJ : ScriptableObject, ISerializationCallb
     private List<string> GetHintList(Moment moment) => moment switch
     {
         Moment.TurnStart => turnStartHints,
+        Moment.FirstTurnEnd => firstTurnEndHints,
         Moment.AttackTiming => attackTimingHints,
         Moment.ParryTiming => parryTimingHints,
         _ => null

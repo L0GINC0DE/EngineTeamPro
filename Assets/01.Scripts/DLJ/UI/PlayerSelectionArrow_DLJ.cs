@@ -9,17 +9,20 @@ internal sealed class PlayerSelectionArrow_DLJ : Graphic
     private const float CycleSeconds = .55f;
     private static readonly Color Outline = new(0.08f, 0.07f, 0.12f, 0.95f);
 
-    private SpriteRenderer body;
+    internal SpriteRenderer Target { get; private set; }
     private RectTransform source;
+    private Transform actor;
+    private SpriteRenderer actorBody;
     private Camera uiCamera;
     private Camera worldCamera;
     private Vector2 start;
     private Vector2 end;
     private float phase = .5f;
 
-    internal static PlayerSelectionArrow_DLJ Create(PlayableUI ui, SpriteRenderer body)
+    internal static PlayerSelectionArrow_DLJ Create(PlayableUI ui, SpriteRenderer target,
+        Color? actionColor = null, Transform actor = null, SpriteRenderer actorBody = null)
     {
-        if (body == null || ui.transform is not RectTransform source) return null;
+        if (target == null || ui.transform is not RectTransform source) return null;
         Canvas canvas = ui.GetComponentInParent<Canvas>()?.rootCanvas;
         if (canvas == null) return null;
 
@@ -29,7 +32,7 @@ internal sealed class PlayerSelectionArrow_DLJ : Graphic
 
         var graphic = ui.GetComponent<Selectable>()?.targetGraphic ?? ui.GetComponent<Graphic>();
         Color tint = graphic != null ? graphic.color : Color.white;
-        Color arrowColor = ui.UISo != null ? ui.UISo.selectionArrowColor * tint : tint;
+        Color arrowColor = actionColor ?? (ui.UISo != null ? ui.UISo.selectionArrowColor * tint : tint);
         arrowColor.a = 1f;
 
         var go = new GameObject("Player Selection Arrow (DLJ)", typeof(RectTransform));
@@ -38,8 +41,10 @@ internal sealed class PlayerSelectionArrow_DLJ : Graphic
         var arrow = go.AddComponent<PlayerSelectionArrow_DLJ>();
         arrow.raycastTarget = false;
         arrow.color = arrowColor;
-        arrow.body = body;
+        arrow.Target = target;
         arrow.source = source;
+        arrow.actor = actor;
+        arrow.actorBody = actorBody;
         arrow.uiCamera = uiCamera;
         arrow.worldCamera = worldCamera;
         arrow.rectTransform.anchorMin = Vector2.zero;
@@ -53,23 +58,24 @@ internal sealed class PlayerSelectionArrow_DLJ : Graphic
     {
         Vector2 from = Vector2.zero;
         Vector2 to = Vector2.zero;
-        if (source != null && body != null && body.sprite != null && worldCamera != null)
+        if (source != null && Target != null && Target.sprite != null && worldCamera != null)
         {
-            Vector3 bodyScreen = worldCamera.WorldToScreenPoint(body.bounds.center);
-            if (bodyScreen.z > 0f)
+            Bounds targetBounds = Target.bounds;
+            Vector3 targetScreen = worldCamera.WorldToScreenPoint(targetBounds.center);
+            if (targetScreen.z > 0f && TryGetSourceBounds(out Vector2 min, out Vector2 max))
             {
-                Vector2 min = ToLocal(RectTransformUtility.WorldToScreenPoint(uiCamera, source.TransformPoint(source.rect.min)));
-                Vector2 max = ToLocal(RectTransformUtility.WorldToScreenPoint(uiCamera, source.TransformPoint(source.rect.max)));
                 Vector2 center = (min + max) * .5f;
-                Vector2 bodyCenter = ToLocal(bodyScreen);
-                Vector2 direction = (bodyCenter - center).normalized;
-                Vector2 size = max - min;
-                float edge = Mathf.Min(Mathf.Abs(size.x) * .5f / Mathf.Max(.001f, Mathf.Abs(direction.x)),
-                    Mathf.Abs(size.y) * .5f / Mathf.Max(.001f, Mathf.Abs(direction.y)));
-                if (Vector2.Distance(center, bodyCenter) > edge + ArrowSize * 4f)
+                Vector2 targetCenter = ToLocal(targetScreen);
+                Vector2 direction = (targetCenter - center).normalized;
+                float sourceEdge = EdgeDistance(max - min, direction);
+                float targetEdge = actor != null
+                    ? EdgeDistance(ToLocal(worldCamera.WorldToScreenPoint(targetBounds.max)) -
+                        ToLocal(worldCamera.WorldToScreenPoint(targetBounds.min)), direction)
+                    : 0f;
+                if (Vector2.Distance(center, targetCenter) > sourceEdge + targetEdge + ArrowSize * 4f)
                 {
-                    from = center + direction * (edge + ArrowSize * 2f);
-                    to = bodyCenter - direction * (ArrowSize * 2f);
+                    from = center + direction * (sourceEdge + ArrowSize * 2f);
+                    to = targetCenter - direction * (targetEdge + ArrowSize * 2f);
                 }
             }
         }
@@ -80,6 +86,25 @@ internal sealed class PlayerSelectionArrow_DLJ : Graphic
         phase = Mathf.Repeat(phase + Time.unscaledDeltaTime / CycleSeconds, 1f);
         SetVerticesDirty();
     }
+
+    private bool TryGetSourceBounds(out Vector2 min, out Vector2 max)
+    {
+        if (actor != null)
+        {
+            Bounds bounds = actorBody != null && actorBody.sprite != null
+                ? actorBody.bounds : new Bounds(actor.position, Vector3.zero);
+            min = ToLocal(worldCamera.WorldToScreenPoint(bounds.min));
+            max = ToLocal(worldCamera.WorldToScreenPoint(bounds.max));
+            return worldCamera.WorldToScreenPoint(bounds.center).z > 0f;
+        }
+        min = ToLocal(RectTransformUtility.WorldToScreenPoint(uiCamera, source.TransformPoint(source.rect.min)));
+        max = ToLocal(RectTransformUtility.WorldToScreenPoint(uiCamera, source.TransformPoint(source.rect.max)));
+        return true;
+    }
+
+    private static float EdgeDistance(Vector2 size, Vector2 direction) =>
+        Mathf.Min(Mathf.Abs(size.x) * .5f / Mathf.Max(.001f, Mathf.Abs(direction.x)),
+            Mathf.Abs(size.y) * .5f / Mathf.Max(.001f, Mathf.Abs(direction.y)));
 
     private Vector2 ToLocal(Vector2 screenPoint)
     {

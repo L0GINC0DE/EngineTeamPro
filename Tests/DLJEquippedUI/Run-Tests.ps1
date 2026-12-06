@@ -26,10 +26,13 @@ Copy-Item -LiteralPath (Join-Path $repoPath 'ProjectSettings/ProjectSettings.ass
 foreach ($asset in @('DestructionCracks_DLJ.png','DestructionCracks_DLJ.png.meta',
     'CooldownOverlay_DLJ.png','CooldownOverlay_DLJ.png.meta',
     'PlayerBodySpin_DLJ.png','PlayerBodySpin_DLJ.png.meta',
+    'PlayerConfirmPulse_DLJ.shader','PlayerConfirmPulse_DLJ.shader.meta',
     'ParrySuccessOrb_DLJ.png','ParrySuccessOrb_DLJ.png.meta')) {
     Copy-Item -LiteralPath (Join-Path $repoPath "Assets/Resources/$asset") -Destination (Join-Path $ValidationPath 'Assets/Resources') -Force
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EquippedUITests.cs') -Destination (Join-Path $ValidationPath 'Assets/Tests') -Force
+Copy-Item -LiteralPath (Join-Path $repoPath 'Assets/01.Scripts/DLJ/BattleTutorialSO_DLJ.cs.meta') -Destination (Join-Path $ValidationPath 'Assets/Runtime') -Force
+Copy-Item -LiteralPath (Join-Path $repoPath 'Assets/04.So/DLJ/Stages/TutorialSO.asset') -Destination (Join-Path $ValidationPath 'Assets') -Force
 foreach ($asset in @('UIFocusOutlineCanvas_DLJ.shadergraph', 'UIFocusOutlineCanvas_DLJ.shadergraph.meta',
     'OutlineSample.shadersubgraph', 'OutlineSample.shadersubgraph.meta')) {
     Copy-Item -LiteralPath (Join-Path $repoPath "Assets/05.Shaders/$asset") -Destination (Join-Path $ValidationPath 'Assets') -Force

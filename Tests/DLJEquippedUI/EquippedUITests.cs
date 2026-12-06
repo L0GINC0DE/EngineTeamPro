@@ -525,7 +525,8 @@ public class EquippedUITests
             "The next turn must also leave the equipped dialogue in its slot");
     }
 
-    [UnityTest] public IEnumerator OwnedTurnUIEntersFromTheLeftInScreenOrder()
+    [UnityTest] public IEnumerator OwnedTurnUIEntersFromTheLeftOnlyAtBattleStart(
+        [Values(false, true)] bool cancelEntrance)
     {
         var (player, _) = StartAttackTurn(0f);
         Set(TurnManager.Instance, "turnDelay", .04f);
@@ -598,16 +599,30 @@ public class EquippedUITests
         Assert.That(bottom.anchoredPosition.x, Is.GreaterThan(bottomStart.x));
         Assert.That(frame.anchoredPosition.x - bottom.anchoredPosition.x, Is.EqualTo(-4f).Within(.01f));
 
-        Seek(.81f, play: true);
+        if (cancelEntrance)
+        {
+            manager.enabled = false;
+            Assert.That(entranceField.GetValue(presentation), Is.Null);
+            Assert.That(Vector2.Distance(topRight.anchoredPosition, new Vector2(54f, 72f)), Is.LessThan(.001f));
+            Assert.That(Vector2.Distance(frame.anchoredPosition, new Vector2(5f, -72f)), Is.LessThan(.001f));
+            manager.enabled = true;
+        }
+        else Seek(.81f, play: true);
+
         yield return WaitFor(() => group.interactable);
-        Assert.That(Vector2.Distance(topRight.anchoredPosition, new Vector2(54f, 72f)), Is.LessThan(.001f));
-        Assert.That(Vector2.Distance(bottom.anchoredPosition, new Vector2(9f, -70f)), Is.LessThan(.001f));
-        TurnManager.Instance.EndTurn();
-        yield return WaitFor(() => entranceField.GetValue(presentation) != null);
-        Assert.That(group.interactable, Is.False);
-        manager.enabled = false;
-        Assert.That(Vector2.Distance(topRight.anchoredPosition, new Vector2(54f, 72f)), Is.LessThan(.001f));
-        Assert.That(Vector2.Distance(frame.anchoredPosition, new Vector2(5f, -72f)), Is.LessThan(.001f));
+        Vector2[] destinations = { new(54f, 72f), new(-54f, 72f), new(9f, -70f), new(5f, -72f) };
+        RectTransform[] entries = { topRight, topLeft, bottom, frame };
+        for (int turn = 0; turn < 2; turn++)
+        {
+            TurnManager.Instance.EndTurn();
+            Assert.That(player.CanAct, Is.False);
+            yield return WaitFor(() => player.CanAct);
+            yield return null;
+            Assert.That(entranceField.GetValue(presentation), Is.Null, "Later turns must not start another entrance.");
+            Assert.That(group.interactable, Is.True);
+            for (int i = 0; i < entries.Length; i++)
+                Assert.That(Vector2.Distance(entries[i].anchoredPosition, destinations[i]), Is.LessThan(.001f));
+        }
     }
 
     [UnityTest] public IEnumerator FirstTurnShowsTheButtonsBeforeTheEnemyPreview()
@@ -744,9 +759,10 @@ public class EquippedUITests
         Set(battle, "turnDelay", .1f);
         battle.EndTurn();
         dialogue.SetEnemyIntent(enemy, "Next attack");
-        yield return WaitFor(() => player.CanAct && attackRect.anchoredPosition.x < attackPosition.x - 1f);
-        Assert.That(label.text, Is.Empty);
-        yield return WaitFor(() => group.interactable && player.CanAct);
+        yield return WaitFor(() => player.CanAct);
+        yield return null;
+        Assert.That(Vector2.Distance(attackRect.anchoredPosition, attackPosition), Is.LessThan(.01f));
+        Assert.That(group.interactable, Is.True);
         yield return WaitFor(() => label.text == "Next attack");
         Assert.That(area.anchoredPosition.y, Is.EqualTo(-160f).Within(.01f));
         Assert.That(dialogue.GetComponent<Button>().IsInteractable(), Is.True);
@@ -864,6 +880,88 @@ public class EquippedUITests
             InputSystem.settings.backgroundBehavior = previousBackgroundBehavior;
         }
     }
+
+#if UNITY_EDITOR
+    [UnityTest] public IEnumerator TutorialCooldownHintsPlayAfterTheFirstEnemyAttackFinishes()
+    {
+        var (player, enemy) = StartAttackTurn(0f);
+        var battle = TurnManager.Instance;
+        Set(battle, "turnDelay", .01f);
+        var boss = enemy.gameObject.AddComponent<KTH_Boss>();
+        var enemyAttack = enemy.gameObject.AddComponent<PendingTutorialEnemyAttack>();
+        Set(boss, "patterns", new List<KTH_BossAction> { enemyAttack });
+        Set(boss, "_target", player.transform);
+        boss.EnableManagedTurns();
+
+        var tutorial = player.gameObject.AddComponent<BattleTutorialView_DLJ>();
+        var speech = Make("Tutorial speech", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        var label = Make("Tutorial text", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+        Set(tutorial, "speech", speech);
+        Set(tutorial, "hintText", label);
+        Set(tutorial, "displaySeconds", .15f);
+
+        var source = UnityEditor.AssetDatabase.LoadAssetAtPath<BattleTutorialSO_DLJ>("Assets/TutorialSO.asset");
+        Assert.That(source, Is.Not.Null);
+        var fixture = Object.Instantiate(source);
+        owned.Add(fixture);
+        const string attackHint = "공격 타이밍 안내";
+        const string parryHint = "패링 타이밍 안내";
+        const string lockHint = "한번 사용한 UI는";
+        const string cautionHint = "그러니 더더욱 신중히 선택하자";
+        Set(fixture, "attackTimingHints", new List<string> { attackHint });
+        Set(fixture, "parryTimingHints", new List<string> { parryHint });
+        var tutorialType = typeof(BattleTutorialView_DLJ);
+        var progress = Activator.CreateInstance(tutorialType.GetNestedType("Progress", BindingFlags.NonPublic), true);
+        Set(progress, "NextTurnStartHint", 16);
+        tutorialType.GetMethod("SetTutorial", Private).Invoke(tutorial, new[] { fixture, progress });
+        tutorialType.GetMethod("ShowTurnStart", Private).Invoke(tutorial, null);
+        StringAssert.Contains("공격을 해보자", label.text);
+
+        bool attackResolved = false;
+        IEnumerator PlayAttack(BattleUnit target, Func<bool> applyHit)
+        {
+            yield return (IEnumerator)tutorialType.GetMethod("PlayAttackLeadIn", Private).Invoke(tutorial, null);
+            applyHit();
+        }
+
+        var parryLeadIn = (Func<IEnumerator>)tutorialType.GetMethod("PlayParryLeadIn", Private)
+            .CreateDelegate(typeof(Func<IEnumerator>), tutorial);
+        typeof(TurnManager).GetProperty("BeforeEnemyAttack", Private).SetValue(battle, parryLeadIn);
+        var firstTurnEnd = (Func<IEnumerator>)tutorialType.GetMethod("PlayFirstTurnEnd", Private)
+            .CreateDelegate(typeof(Func<IEnumerator>), tutorial);
+        typeof(TurnManager).GetProperty("AfterEnemyTurn", Private).SetValue(battle, firstTurnEnd);
+        Assert.That(battle.PlayerAttack(enemy, PlayAttack, _ => attackResolved = true), Is.True);
+        yield return WaitFor(() => label.text == attackHint || label.text.StartsWith(lockHint));
+        Assert.That(label.text, Is.EqualTo(attackHint));
+        Assert.That(attackResolved, Is.False);
+
+        yield return WaitFor(() => label.text == parryHint || label.text.StartsWith(lockHint));
+        Assert.That(label.text, Is.EqualTo(parryHint));
+        yield return WaitFor(() => enemyAttack.IsRunning);
+        Assert.That(label.text, Is.EqualTo(parryHint), "Cooldown hints must wait for the enemy attack to finish.");
+        Assert.That(attackResolved, Is.True);
+        Assert.That(battle.IsPlayerTurn, Is.False);
+        enemyAttack.Finish();
+        yield return WaitFor(() => label.text.StartsWith(lockHint));
+        Assert.That(player.CanAct, Is.False);
+        yield return WaitFor(() => label.text == cautionHint);
+        yield return WaitFor(() => player.CanAct);
+        Assert.That(speech.gameObject.activeSelf, Is.False);
+
+        battle.EndTurn();
+        yield return WaitFor(() =>
+        {
+            Assert.That(speech.gameObject.activeSelf, Is.False);
+            return enemyAttack.IsRunning;
+        });
+        enemyAttack.Finish();
+        yield return WaitFor(() =>
+        {
+            Assert.That(speech.gameObject.activeSelf, Is.False);
+            return player.CanAct;
+        });
+    }
+#endif
 
     private static IEnumerator WaitFor(Func<bool> condition)
     {
@@ -1079,6 +1177,57 @@ public class EquippedUITests
         Assert.That(body.CanEquip && weapon.CanEquip, Is.True);
     }
 
+    [UnityTest] public IEnumerator NoAvailableActionSkipsToTheEnemyTurn(
+        [Values(false, true)] bool hasDialogueChoices)
+    {
+        var (player, enemy) = StartAttackTurn(0f);
+        var battle = TurnManager.Instance;
+        Set(battle, "turnDelay", .15f);
+        var palette = Make("Palette", typeof(RectTransform), typeof(CanvasGroup));
+        var attack = UI<AttackUI>(palette.transform);
+        attack.GetComponent<Button>().interactable = false;
+        var defend = UI<DefendUI>(palette.transform);
+        typeof(PlayableUI).GetMethod("QueueCooldown", Private).Invoke(defend, new object[] { 1, 1 });
+        UI<HealUI>(palette.transform).SetDestroyed(true);
+        UI<SettingUI>(palette.transform);
+        UI<HealthBarUI>(palette.transform);
+        var dialogue = UI<TextBarUI>(palette.transform);
+        var act = UI<ActUI>(palette.transform);
+        var menu = Make("Action menu").AddComponent<DialogueActionMenu>();
+        Set(menu, "dialogue", dialogue);
+        Set(act, "actionMenu", menu);
+        if (hasDialogueChoices)
+        {
+            var choiceType = typeof(DialogueActionMenu).GetNestedType("Choice", BindingFlags.NonPublic);
+            Set(menu, "choices", Array.CreateInstance(choiceType, 1));
+        }
+
+        var managerObject = Make("Player UI");
+        managerObject.SetActive(false);
+        var manager = managerObject.AddComponent<PlayerUIManager>();
+        var group = palette.GetComponent<CanvasGroup>();
+        Set(manager, "player", player);
+        Set(manager, "buttonGroup", group);
+        Set(manager, "actionMenu", menu);
+        managerObject.SetActive(true);
+
+        if (hasDialogueChoices)
+        {
+            yield return WaitFor(() => group.interactable || !player.CanAct);
+            Assert.That(player.CanAct, Is.True);
+            Assert.That(defend.IsOnCooldown, Is.True);
+            yield break;
+        }
+
+        yield return WaitFor(() => battle.CurrentUnit == enemy);
+        Assert.That(group.interactable, Is.False);
+        Assert.That(player.CanAct, Is.False);
+        yield return WaitFor(() => player.CanAct && group.interactable);
+        Assert.That(defend.IsOnCooldown, Is.False);
+        Assert.That(defend.GetComponent<Button>().IsInteractable(), Is.True);
+        Assert.That(manager.CurrentStep, Is.EqualTo(SelectionStep.Player));
+    }
+
     [UnityTest] public IEnumerator UsedEquipmentLocksOnTheNextPlayerTurnForTwoTurnsWithSixOrMoreUI(
         [Values(6, 7)] int ownedCount)
     {
@@ -1089,7 +1238,6 @@ public class EquippedUITests
         var body = UI<AttackUI>(palette.transform);
         var weapon = UI<HealthBarUI>(palette.transform);
         var defend = UI<DefendUI>(palette.transform);
-        defend.UISo.damage = 5;
         weapon.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
         var bodyGraphic = body.GetComponent<Image>();
         var bodyColor = new Color(.9f, .6f, .4f, .75f);
@@ -1102,7 +1250,8 @@ public class EquippedUITests
         healthFrame.rectTransform.sizeDelta = new Vector2(200f, 40f);
         healthFrame.rectTransform.anchoredPosition = new Vector2(27f, 4f);
         weapon.GetComponent<Button>().targetGraphic = healthFrame;
-        UI<HealUI>(palette.transform).SetDestroyed(true);
+        var heal = UI<HealUI>(palette.transform);
+        heal.SetDestroyed(true);
         UI<ActUI>(palette.transform).SetDestroyed(true);
         UI<TextBarUI>(palette.transform).SetDestroyed(true);
         var setting = UI<SettingUI>(palette.transform);
@@ -1174,13 +1323,30 @@ public class EquippedUITests
         Assert.That(manager.CurrentStep, Is.EqualTo(SelectionStep.Player));
         defend.Select();
         Assert.That(manager.CurrentStep, Is.EqualTo(SelectionStep.Action));
+        Assert.That(overlay.gameObject.activeInHierarchy, Is.True);
+        Assert.That(healthLockBody.gameObject.activeInHierarchy, Is.True);
+        Assert.That(body.GetComponent<Button>().IsInteractable(), Is.False);
+        Assert.That(weapon.GetComponent<Button>().IsInteractable(), Is.False);
         int enemyHealth = enemy.HealthCompo.CurrentHealth;
+        var equippedBody = player.BodyUI;
+        var equippedWeapon = player.WeaponUI;
+        ExecuteEvents.Execute(body.gameObject, new BaseEventData(events), ExecuteEvents.submitHandler);
+        ExecuteEvents.Execute(weapon.gameObject, new BaseEventData(events), ExecuteEvents.submitHandler);
         body.Select();
+        weapon.Select();
+        Assert.That(manager.CurrentStep, Is.EqualTo(SelectionStep.Action));
+        Assert.That(player.BodyUI, Is.SameAs(equippedBody));
+        Assert.That(player.WeaponUI, Is.SameAs(equippedWeapon));
+        Assert.That(player.CanAct, Is.True);
+
+        defend.Select();
         Assert.That(player.BodyUI, Is.Null);
         Assert.That(player.WeaponUI, Is.SameAs(defend));
+        Assert.That(player.CanAct, Is.False);
         Assert.That(overlay.gameObject.activeInHierarchy, Is.False);
-        yield return WaitFor(() => enemy.HealthCompo.CurrentHealth == enemyHealth - 5);
+        Assert.That(enemy.HealthCompo.CurrentHealth, Is.EqualTo(enemyHealth));
 
+        heal.SetDestroyed(false);
         yield return WaitFor(() => player.CanAct && group.interactable);
         Assert.That(body.IsOnCooldown && weapon.IsOnCooldown, Is.True);
         Assert.That(overlay.gameObject.activeInHierarchy, Is.True);
@@ -1299,7 +1465,10 @@ public class EquippedUITests
         camera.tag = "MainCamera";
         camera.orthographic = true;
         camera.transform.position = new Vector3(0f, 0f, -10f);
-        var (player, _) = StartAttackTurn(0f);
+        var (player, enemy) = StartAttackTurn(0f);
+        player.transform.position = Vector3.left * 2f;
+        enemy.transform.position = Vector3.right * 2f;
+        var enemyRenderer = enemy.gameObject.AddComponent<SpriteRenderer>();
         var visual = Make("Visual", typeof(SpriteRenderer), typeof(SpriteLibrary), typeof(Animator));
         visual.transform.SetParent(player.transform);
         var bodyRenderer = visual.GetComponent<SpriteRenderer>();
@@ -1319,6 +1488,7 @@ public class EquippedUITests
         texture.Apply();
         var attackBody = Sprite.Create(texture, new Rect(4, 4, 8, 8), new Vector2(.25f, .5f));
         var defendBody = Sprite.Create(texture, new Rect(16, 4, 8, 8), new Vector2(.5f, .5f));
+        enemyRenderer.sprite = attackBody;
         var library = ScriptableObject.CreateInstance<SpriteLibraryAsset>();
         var outlineMaterial = new Material(Shader.Find("Sprites/Default"));
         owned.AddRange(new Object[] { texture, attackBody, defendBody, library, outlineMaterial });
@@ -1356,6 +1526,10 @@ public class EquippedUITests
         var row = Make("Row", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup));
         var attack = UI<AttackUI>(row.transform);
         var defend = UI<DefendUI>(row.transform);
+        var act = UI<ActUI>(row.transform);
+        var rest = UI<HealUI>(row.transform);
+        act.gameObject.SetActive(false);
+        rest.gameObject.SetActive(false);
         var health = UI<HealthBarUI>(row.transform);
         health.UISo.uiType = UIType.HealthBar;
         var frame = Make("Health frame", typeof(Image)).GetComponent<Image>();
@@ -1366,8 +1540,12 @@ public class EquippedUITests
         typeof(PlayableUI).GetField("additionalFocusGraphic", Private).SetValue(health, heart);
         health.gameObject.SetActive(false);
         defend.UISo.uiType = UIType.Defend;
+        act.UISo.uiType = UIType.Act;
+        rest.UISo.uiType = UIType.Heal;
         attack.UISo.selectionArrowColor = Color.red;
         defend.UISo.selectionArrowColor = Color.blue;
+        act.UISo.selectionArrowColor = new Color(1f, .5f, 0f);
+        rest.UISo.selectionArrowColor = Color.green;
         ((RectTransform)attack.transform).anchoredPosition = new Vector2(-150f, 65f);
         ((RectTransform)defend.transform).anchoredPosition = new Vector2(150f, -65f);
         var managerObject = Make("UIManager");
@@ -1498,6 +1676,41 @@ public class EquippedUITests
         Assert.That(weaponRenderer.sprite, Is.SameAs(attackBody), "Confirming a weapon keeps it visible");
         Assert.That(weaponPreview.enabled, Is.False);
         Assert.That(weaponRenderer.forceRenderingOff, Is.False);
+
+        act.gameObject.SetActive(true);
+        rest.gameObject.SetActive(true);
+        var targetProperties = new MaterialPropertyBlock();
+        foreach (var (button, target, hasArrow) in new (PlayableUI, SpriteRenderer, bool)[]
+                 { (attack, enemyRenderer, true), (act, enemyRenderer, true),
+                     (defend, bodyRenderer, false), (rest, bodyRenderer, false) })
+        {
+            events.SetSelectedGameObject(button.gameObject);
+            yield return null;
+            yield return null;
+            var contour = target.transform.Find("Action Target Outline (DLJ)")?.GetComponent<SpriteRenderer>();
+            Assert.That(contour, Is.Not.Null);
+            Assert.That(contour.enabled, Is.True);
+            Assert.That(target.forceRenderingOff, Is.False);
+            contour.GetPropertyBlock(targetProperties);
+            Assert.That(targetProperties.GetColor("_TargetOutlineColor"), Is.EqualTo(button.UISo.selectionArrowColor));
+            Assert.That(button.GetComponent<Outline>().effectColor, Is.EqualTo(button.UISo.selectionArrowColor));
+
+            arrow = Array.Find(row.GetComponentsInChildren<Graphic>(), graphic => graphic.name == "Player Selection Arrow (DLJ)");
+            Assert.That(arrow != null, Is.EqualTo(hasArrow));
+            if (hasArrow)
+            {
+                Canvas.ForceUpdateCanvases();
+                Assert.That(arrow.color, Is.EqualTo(button.UISo.selectionArrowColor));
+                Assert.That(arrow.canvasRenderer.GetMesh().vertexCount, Is.GreaterThan(0));
+                Assert.That(arrow.GetType().GetField("actor", Private).GetValue(arrow), Is.SameAs(player.transform));
+                Assert.That(arrow.GetType().GetProperty("Target", Private).GetValue(arrow), Is.SameAs(enemyRenderer));
+            }
+        }
+
+        events.SetSelectedGameObject(null);
+        yield return null;
+        yield return null;
+        Assert.That(bodyRenderer.transform.Find("Action Target Outline (DLJ)").GetComponent<SpriteRenderer>().enabled, Is.False);
     }
 
     [UnityTest] public IEnumerator EquippedButtonsCanBeFocusedAndSubmittedAsActions()
@@ -1811,3 +2024,22 @@ public class EquippedUITests
         ExecuteEvents.Execute(events.currentSelectedGameObject, axis, ExecuteEvents.moveHandler);
     }
 }
+
+#if UNITY_EDITOR
+public sealed class PendingTutorialEnemyAttack : KTH_BossAction
+{
+    private Action completed;
+    public bool IsRunning => completed != null;
+
+    public override void Execute(KTH_Boss boss) { }
+
+    public override void ExecuteTurn(KTH_Boss boss, bool enhanced, Action onComplete) => completed = onComplete;
+
+    public void Finish()
+    {
+        Action onComplete = completed;
+        completed = null;
+        onComplete?.Invoke();
+    }
+}
+#endif

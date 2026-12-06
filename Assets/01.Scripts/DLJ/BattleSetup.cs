@@ -38,7 +38,12 @@ public class BattleSetup : MonoBehaviour
             if ((managedBoss != null || enemy.type == UnitType.Boss) && !enemy.TryGetComponent<BossHitShake_DLJ>(out _))
                 enemy.gameObject.AddComponent<BossHitShake_DLJ>();
         }
-        if (tutorialView != null) tutorialView.SetTutorial(stage?.Tutorial);
+        if (tutorialView != null && stage != null && stage.Tutorial != null)
+        {
+            tutorialView.SetTutorial(stage.Tutorial, flow.TutorialProgress);
+            TurnManager.BeforeEnemyAttack = tutorialView.PlayParryLeadIn;
+            TurnManager.AfterEnemyTurn = tutorialView.PlayFirstTurnEnd;
+        }
         TurnManager.AddTurn(enemy);
         TurnManager.StartTurn();
     }

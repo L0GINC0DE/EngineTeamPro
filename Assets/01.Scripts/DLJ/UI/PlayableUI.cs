@@ -41,10 +41,10 @@ public abstract class PlayableUI : MonoBehaviour
         hasShownCooldown = false;
     }
 
-    internal void RefreshCooldown(int playerTurn, bool playerCanAct, bool choosingEquipment)
+    internal void RefreshCooldown(int playerTurn, bool playerCanAct, bool showLock)
     {
         IsOnCooldown = playerCanAct && playerTurn >= cooldownStartsOnTurn && playerTurn < cooldownUntilTurn;
-        bool show = IsOnCooldown && choosingEquipment;
+        bool show = IsOnCooldown && showLock;
         if (show == showingCooldown) return;
 
         showingCooldown = show;
