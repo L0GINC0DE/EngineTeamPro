@@ -14,15 +14,9 @@ public class KTH_RestBossPattern1 : KTH_BossAction
     [SerializeField]private float enhancedFlyDuration = 0.8f;
     [SerializeField]private KTH_AttackBundle enhancedBundle = new() { baseDamage = 20f };
 
-    private Animator[] animators;
-    
-    private readonly int FireHash = Animator.StringToHash("IsFire");
+    [SerializeField] private Animator[] animators;
 
-
-    private void Awake()
-    {
-        animators = GetComponentsInChildren<Animator>();
-    }
+    private static readonly int FireHash = Animator.StringToHash("IsFire");
 
     public override void Execute(KTH_Boss boss) => ExecuteTurn(boss, false, null);
 
@@ -34,7 +28,7 @@ public class KTH_RestBossPattern1 : KTH_BossAction
             Fire(boss, enhancedPrefab, enhancedWindupTime, enhancedFlyDuration, enhancedBundle, onComplete);
         else
             Fire(boss, fireBallPrefab, windupTime, flyDuration, bundle, onComplete);
-        foreach (Animator a in animators) a.SetTrigger(FireHash);
+        foreach (Animator animator in animators) animator.SetTrigger(FireHash);
     }
 
     private void Fire(KTH_Boss boss, KTH_Fire prefab, float windup, float fly, KTH_AttackBundle data, Action onComplete)

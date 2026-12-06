@@ -10001,7 +10001,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   runningHitInvulnerabilitySeconds: 1
-  maxHealth: 500
+  maxHealth: 100
   currentHealth: 0
   hitEffect: {fileID: 11400000, guid: 3658bf1799ac4600b618234e1543d4e2, type: 2}
   <TemporaryHealth>k__BackingField: 0
@@ -10068,6 +10068,9 @@ MonoBehaviour:
     counterMultiplier: 1
     inputCount: 1
     parryWindow: 0.08
+  animators:
+  - {fileID: 4729551836401928517}
+  - {fileID: 1717470363847112328}
 --- !u!114 &1457961733724237253
 MonoBehaviour:
   m_ObjectHideFlags: 0

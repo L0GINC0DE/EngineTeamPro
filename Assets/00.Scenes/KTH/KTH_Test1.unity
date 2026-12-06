@@ -1012,10 +1012,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Circle
       objectReference: {fileID: 0}
-    - target: {fileID: 3523004219941723716, guid: 607c76a16d527f245a8107d28690237e, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5720752329550576061, guid: 607c76a16d527f245a8107d28690237e, type: 3}
       propertyPath: impulse
       value: 
@@ -1137,10 +1133,6 @@ PrefabInstance:
     - target: {fileID: 883226423338946787, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
       propertyPath: m_Name
       value: Circle (3)
-      objectReference: {fileID: 0}
-    - target: {fileID: 883226423338946787, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2578523285399020560, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
       propertyPath: style.mashCamera

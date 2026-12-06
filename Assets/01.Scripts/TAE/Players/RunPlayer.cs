@@ -18,7 +18,6 @@ namespace _01.Scripts.TAE.Players
 
         public PlayerInputReader InputCompo { get; private set; }
         public AgentMovement MoveCompo { get; private set; }
-        public WeaponHolder WeaponCompo { get; private set; }
         public HealthModule HealthCompo { get; private set; }
         public SkillModule SkillCompo { get; private set; }
         public float WorldUnitsPerPixel { get; private set; }
@@ -33,7 +32,6 @@ namespace _01.Scripts.TAE.Players
             HealthCompo = GetComponent<HealthModule>();
             SkillCompo = GetComponent<SkillModule>();
             MoveCompo = GetComponentInChildren<AgentMovement>();
-            WeaponCompo = GetComponentInChildren<WeaponHolder>(true);
             attackHitBox = GetComponentInChildren<AttackHitBox>(true);
         }
 
@@ -66,19 +64,13 @@ namespace _01.Scripts.TAE.Players
         private void OnEnable()
         {
             InputCompo.OnMoveChanged += HandleMove;
-            InputCompo.OnSkillPressed += HandleSkillPressed;
-            InputCompo.OnSkillReleased += HandleSkillReleased;
             InputCompo.OnParryKeyPressed += HandleParry;
-            SkillCompo.OnStateChanged += HandleSkillStateChanged;
         }
 
         private void OnDisable()
         {
             InputCompo.OnMoveChanged -= HandleMove;
-            InputCompo.OnSkillPressed -= HandleSkillPressed;
-            InputCompo.OnSkillReleased -= HandleSkillReleased;
             InputCompo.OnParryKeyPressed -= HandleParry;
-            SkillCompo.OnStateChanged -= HandleSkillStateChanged;
             ClearTransientState();
         }
 
@@ -96,25 +88,19 @@ namespace _01.Scripts.TAE.Players
             playerAnimator?.SetMoving(dir != Vector2.zero);
         }
 
-        private void HandleSkillPressed() => SkillCompo.OnSkillPressed(this);
-        private void HandleSkillReleased() => SkillCompo.OnSkillReleased(this);
-        private void HandleSkillStateChanged(bool isUsing) => MoveCompo.SetTopDownSpeedMultiplier(isUsing ? 0.7f : 1f);
-
         private void HandleParry()
         {
             float now = Time.time;
-            if (HealthCompo.IsDead || SkillCompo.IsUsingSkill || now < nextParryAt)
+            if (HealthCompo.IsDead || now < nextParryAt)
                 return;
 
             bool success = attackHitBox.TryParry(transform.position, out Vector2 contact);
             nextParryAt = now + (success ? 0.20f : 0.35f);
             if (!success) return;
 
-            int previousCharge = SkillCompo.ParryCharge;
-            SkillCompo.AddParryCharge();
             MoveCompo.SetTopDownBoostSpeed(boostedMoveSpeed);
             boostEndsAt = now + 1.5f;
-            playerAnimator?.PlayParrySwing(contact, SkillCompo.IsReady && previousCharge != SkillCompo.ParryCharge);
+            playerAnimator?.PlayParrySwing(contact);
         }
 
         private void EndParryBoost()
