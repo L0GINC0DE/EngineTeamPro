@@ -1,4 +1,5 @@
 using TMPro;
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -20,10 +21,17 @@ namespace Bchera
         [SerializeField] private bool continueAvailable;
         public UnityEvent newGameRequested = new UnityEvent();
         public UnityEvent continueRequested = new UnityEvent();
+        public static Func<bool> CheckContinueAvailable { private get; set; }
+        public static Action<bool> SelectContinueMode { private get; set; }
 
         private bool startingGame;
 
-        private void Awake() => ApplyFont();
+        private void Awake()
+        {
+            ApplyFont();
+            if (CheckContinueAvailable != null)
+                continueAvailable = CheckContinueAvailable();
+        }
         private void OnEnable()
         {
             if (settings != null)
@@ -60,8 +68,13 @@ namespace Bchera
         public void NewGame()
         {
             if (!CanUseMenu) return;
-            // 기존 저장 데이터는 여기서 삭제하지 않는다.
+            SelectContinueMode?.Invoke(false);
             newGameRequested.Invoke();
+            StartFlow();
+        }
+
+        private void StartFlow()
+        {
             if (string.IsNullOrWhiteSpace(newGameScene)) return;
             if (!BcheraUI.CanLoad(newGameScene))
             {
@@ -75,7 +88,10 @@ namespace Bchera
 
         public void ContinueGame()
         {
-            if (CanUseMenu && continueAvailable) continueRequested.Invoke();
+            if (!CanUseMenu || !continueAvailable) return;
+            SelectContinueMode?.Invoke(true);
+            continueRequested.Invoke();
+            StartFlow();
         }
 
         public void OpenSettings()

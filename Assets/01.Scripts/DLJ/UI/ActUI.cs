@@ -4,6 +4,9 @@ public class ActUI : DisplayActionUI
 {
     [SerializeField] private DialogueActionMenu actionMenu;
 
+    protected override bool CanUse => base.CanUse && actionMenu != null && actionMenu.CanOpen;
+    internal override IPlayerAction AvailableTurnAction => AvailableAction;
+
     protected override void Display()
     {
         if (actionMenu != null) actionMenu.Open();

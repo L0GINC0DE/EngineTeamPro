@@ -120,6 +120,28 @@ public class PlayerUIManager : MonoBehaviour
         if (canSelect && CanUseTurnButtons && Keyboard.current?.kKey.wasPressedThisFrame == true)
             CancelSelection();
         SetInputEnabled(canSelect);
+        if (canSelect && CanUseTurnButtons) SkipTurnIfNoAction();
+    }
+
+    private void SkipTurnIfNoAction()
+    {
+        if (turns == null || playableUI == null || (tutorial != null && tutorial.IsShowingTurnStart)) return;
+
+        foreach (PlayableUI ui in playableUI)
+        {
+            if (ui == null || ui is not ActionUI button || !button.isActiveAndEnabled ||
+                button.AvailableTurnAction is not { } action) continue;
+
+            if (action is AttackAction && player.AttackCompo == null) continue;
+            if (!button.TryGetComponent(out Selectable selectable) || selectable.IsInteractable()) return;
+        }
+
+        player.Equip(null, null);
+        player.DefenseStats.isDefending = false;
+        ResetSelection();
+        if (playerAppearance != null) playerAppearance.HideSelection();
+        turns.EndTurn();
+        SetInputEnabled(false);
     }
 
     private void LateUpdate()

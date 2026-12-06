@@ -24,12 +24,13 @@ public sealed class DialogueActionMenu : MonoBehaviour
     private int openedFrame;
 
     public bool IsOpen => selectedChoice >= 0;
+    internal bool CanOpen => !IsOpen && isActiveAndEnabled && dialogue != null && !dialogue.IsDestroyed
+        && choices.Length > 0;
     internal bool ChoiceInputEnabled { get; set; } = true;
 
     public void Open()
     {
-        if (IsOpen || !isActiveAndEnabled || dialogue == null || dialogue.IsDestroyed
-            || choices.Length == 0) return;
+        if (!CanOpen) return;
 
         selectedChoice = 0;
         openedFrame = Time.frameCount;
