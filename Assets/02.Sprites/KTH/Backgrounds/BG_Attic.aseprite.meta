@@ -36,7 +36,7 @@ ScriptedImporter:
     spriteMeshType: 1
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
-    spritePixelsToUnits: 16
+    spritePixelsToUnits: 32
     spriteBorder: {x: 0, y: 0, z: 0, w: 0}
     spriteGenerateFallbackPhysicsShape: 0
     generateCubemap: 6
@@ -74,7 +74,7 @@ ScriptedImporter:
   previousAsepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
-    layerImportMode: 1
+    layerImportMode: 0
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
@@ -89,7 +89,7 @@ ScriptedImporter:
   asepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
-    layerImportMode: 1
+    layerImportMode: 0
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
@@ -106,7 +106,7 @@ ScriptedImporter:
   textureAssetName: 
   singleSpriteImportData: []
   animatedSpriteImportData:
-  - name: Frame_0
+  - name: Back Wall_Frame_0
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -116,9 +116,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 192
-      height: 108
-    spriteID: 9b8bbac304b22844b8663ef58ccabca4
+      width: 384
+      height: 216
+    spriteID: df30ac396f86ed84bb8d127a6501d10b
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -127,7 +127,7 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
-  - name: Frame_1
+  - name: Back Wall_Frame_1
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -135,11 +135,368 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 204
+      x: 4
+      y: 228
+      width: 384
+      height: 216
+    spriteID: 07d19916451818642a5ddb1e006cc07b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 228}
+  - name: Back Wall_Frame_2
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 452
+      width: 384
+      height: 216
+    spriteID: 38a16a2d04802734fa01a22fc497bd1d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 452}
+  - name: Back Wall_Frame_3
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 676
+      width: 384
+      height: 216
+    spriteID: 3a14dec2ec05d8b43867c377115ca9b2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 676}
+  - name: Back Wall_Frame_4
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 900
+      width: 384
+      height: 216
+    spriteID: 634cb4397acfb1d46afff5df3fbda738
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 900}
+  - name: Back Wall_Frame_5
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1124
+      width: 384
+      height: 216
+    spriteID: 624ad2ff1c75ae648843cf27273a505f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1124}
+  - name: Back Wall_Frame_6
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1348
+      width: 384
+      height: 216
+    spriteID: 579a92ddae581fd438be5b4667f4b5b6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1348}
+  - name: Back Wall_Frame_7
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1572
+      width: 384
+      height: 216
+    spriteID: bd5790ecbadddae42afd053adbc4d4f0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1572}
+  - name: Rafters and Skylight_Frame_0
+    originalName: 
+    pivot: {x: 0.5, y: -1.4}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 652
+      width: 384
+      height: 90
+    spriteID: 697aba69a52925b48a5d43dbd22df5ab
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 396, y: 526}
+  - name: Rafters and Skylight_Frame_1
+    originalName: 
+    pivot: {x: 0.5, y: -1.4}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 750
+      width: 384
+      height: 90
+    spriteID: 4dcb2b0bc0f2484419a4901f4bb25787
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 396, y: 624}
+  - name: Rafters and Skylight_Frame_2
+    originalName: 
+    pivot: {x: 0.5, y: -1.4}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 848
+      width: 384
+      height: 90
+    spriteID: 516fb3ea76f12ce40b72182ca61cc746
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 396, y: 722}
+  - name: Rafters and Skylight_Frame_3
+    originalName: 
+    pivot: {x: 0.5, y: -1.4}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 946
+      width: 384
+      height: 90
+    spriteID: e6d95aac429b4854b8902867a213136f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 396, y: 820}
+  - name: Rafters and Skylight_Frame_4
+    originalName: 
+    pivot: {x: 0.5, y: -1.4}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 1044
+      width: 384
+      height: 90
+    spriteID: cad694e923afd7f4d8b74f89b6a3533e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 396, y: 918}
+  - name: Rafters and Skylight_Frame_5
+    originalName: 
+    pivot: {x: 0.5, y: -1.4}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 1142
+      width: 384
+      height: 90
+    spriteID: a2b7ddf945d9f904cbece57e7271dce4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 396, y: 1016}
+  - name: Rafters and Skylight_Frame_6
+    originalName: 
+    pivot: {x: 0.5, y: -1.4}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 1240
+      width: 384
+      height: 90
+    spriteID: b43e7d860b1f1dd44bf2bf67570950ed
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 396, y: 1114}
+  - name: Rafters and Skylight_Frame_7
+    originalName: 
+    pivot: {x: 0.5, y: -1.4}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 1338
+      width: 384
+      height: 90
+    spriteID: f4760af2ed698604ab0d19747e9ad62b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 396, y: 1212}
+  - name: Stored Props_Frame_0
+    originalName: 
+    pivot: {x: 0.49738216, y: -0.22000001}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1796
+      width: 382
+      height: 100
+    spriteID: 892c5d24614271142acf65fcfae402b5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 2, y: 1774}
+  - name: Stored Props_Frame_1
+    originalName: 
+    pivot: {x: 0.49738216, y: -0.22000001}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1904
+      width: 382
+      height: 100
+    spriteID: 03fc4d2a65b3cde4b930b0b8e031a511
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 2, y: 1882}
+  - name: Stored Props_Frame_2
+    originalName: 
+    pivot: {x: 0.49738216, y: -0.22000001}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
       y: 4
-      width: 192
-      height: 108
-    spriteID: 119d9e5119112c649ad3f206498ec438
+      width: 382
+      height: 100
+    spriteID: f4236f240baddad46b93768a4d5aa208
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -147,8 +504,113 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 204, y: 4}
-  - name: Frame_2
+    uvTransform: {x: 394, y: -18}
+  - name: Stored Props_Frame_3
+    originalName: 
+    pivot: {x: 0.49738216, y: -0.22000001}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 112
+      width: 382
+      height: 100
+    spriteID: e38925e1c8d80164595fa1b367c8d1ee
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 394, y: 90}
+  - name: Stored Props_Frame_4
+    originalName: 
+    pivot: {x: 0.49738216, y: -0.22000001}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 220
+      width: 382
+      height: 100
+    spriteID: add8f6116342e36418ce090401d2a9e9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 394, y: 198}
+  - name: Stored Props_Frame_5
+    originalName: 
+    pivot: {x: 0.49738216, y: -0.22000001}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 328
+      width: 382
+      height: 100
+    spriteID: f152fbba74bb4c0428e89af9b3c8fe00
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 394, y: 306}
+  - name: Stored Props_Frame_6
+    originalName: 
+    pivot: {x: 0.49738216, y: -0.22000001}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 436
+      width: 382
+      height: 100
+    spriteID: 138d908a33c909f4b8d894122738cb35
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 394, y: 414}
+  - name: Stored Props_Frame_7
+    originalName: 
+    pivot: {x: 0.49738216, y: -0.22000001}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 544
+      width: 382
+      height: 100
+    spriteID: 9e923f824d056904e90446899636387e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 394, y: 522}
+  - name: Floorboards_Frame_0
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -157,10 +619,10 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 120
-      width: 192
-      height: 108
-    spriteID: 8cf48386d240e8043834d73bce887c5d
+      y: 2012
+      width: 384
+      height: 24
+    spriteID: 8a5f495dbb0dd4346ba38eeddce6e65b
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -168,8 +630,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 120}
-  - name: Frame_3
+    uvTransform: {x: 4, y: 2012}
+  - name: Floorboards_Frame_1
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -177,11 +639,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 204
-      y: 120
-      width: 192
-      height: 108
-    spriteID: c06690acecc0bfd49b9f1a038dbb4f95
+      x: 396
+      y: 1436
+      width: 384
+      height: 24
+    spriteID: c54c4d6a082da8245a04ea645a665d5a
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -189,8 +651,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 204, y: 120}
-  - name: Frame_4
+    uvTransform: {x: 396, y: 1436}
+  - name: Floorboards_Frame_2
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -198,11 +660,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 236
-      width: 192
-      height: 108
-    spriteID: f92be8a288b555948a9aaf24a4500cb0
+      x: 396
+      y: 1468
+      width: 384
+      height: 24
+    spriteID: c9e7b37be299bb04fadf7ee43e49fff3
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -210,8 +672,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 236}
-  - name: Frame_5
+    uvTransform: {x: 396, y: 1468}
+  - name: Floorboards_Frame_3
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -219,11 +681,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 204
-      y: 236
-      width: 192
-      height: 108
-    spriteID: 6178ca32486c6564aaef5babfc7d05e9
+      x: 396
+      y: 1500
+      width: 384
+      height: 24
+    spriteID: c3c503834fc369945b629177cb622b56
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -231,8 +693,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 204, y: 236}
-  - name: Frame_6
+    uvTransform: {x: 396, y: 1500}
+  - name: Floorboards_Frame_4
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -240,11 +702,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 352
-      width: 192
-      height: 108
-    spriteID: f39fa55f733fc4442a2c410e1c5f5084
+      x: 396
+      y: 1532
+      width: 384
+      height: 24
+    spriteID: 32ec520a08f238c4faa0c74509649826
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -252,8 +714,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 352}
-  - name: Frame_7
+    uvTransform: {x: 396, y: 1532}
+  - name: Floorboards_Frame_5
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -261,11 +723,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 204
-      y: 352
-      width: 192
-      height: 108
-    spriteID: 20a55e5f93ccb4347966f0eb3a14983c
+      x: 396
+      y: 1564
+      width: 384
+      height: 24
+    spriteID: 393495dd3167f194fa2bafd13085e091
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -273,94 +735,400 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 204, y: 352}
+    uvTransform: {x: 396, y: 1564}
+  - name: Floorboards_Frame_6
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 1596
+      width: 384
+      height: 24
+    spriteID: d1bc1b46e99d54b4cb854982ee8212aa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 396, y: 1596}
+  - name: Floorboards_Frame_7
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 396
+      y: 1628
+      width: 384
+      height: 24
+    spriteID: 8be1bbaa990ad1f4ab9ea0237e8be23d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 396, y: 1628}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 287451209
+      value0: 1486049389
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: BG_Attic
-    layerFlags: 0
+    name: Back Wall
+    layerFlags: 3
     layerType: 0
     blendMode: 0
     cells:
-    - name: Frame_0
+    - name: Back Wall_Frame_0
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 192
-        height: 108
-      spriteId: 9b8bbac304b22844b8663ef58ccabca4
-    - name: Frame_1
+        width: 384
+        height: 216
+      spriteId: df30ac396f86ed84bb8d127a6501d10b
+    - name: Back Wall_Frame_1
       frameIndex: 1
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 192
-        height: 108
-      spriteId: 119d9e5119112c649ad3f206498ec438
-    - name: Frame_2
+        width: 384
+        height: 216
+      spriteId: 07d19916451818642a5ddb1e006cc07b
+    - name: Back Wall_Frame_2
       frameIndex: 2
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 192
-        height: 108
-      spriteId: 8cf48386d240e8043834d73bce887c5d
-    - name: Frame_3
+        width: 384
+        height: 216
+      spriteId: 38a16a2d04802734fa01a22fc497bd1d
+    - name: Back Wall_Frame_3
       frameIndex: 3
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 192
-        height: 108
-      spriteId: c06690acecc0bfd49b9f1a038dbb4f95
-    - name: Frame_4
+        width: 384
+        height: 216
+      spriteId: 3a14dec2ec05d8b43867c377115ca9b2
+    - name: Back Wall_Frame_4
       frameIndex: 4
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 192
-        height: 108
-      spriteId: f92be8a288b555948a9aaf24a4500cb0
-    - name: Frame_5
+        width: 384
+        height: 216
+      spriteId: 634cb4397acfb1d46afff5df3fbda738
+    - name: Back Wall_Frame_5
       frameIndex: 5
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 192
-        height: 108
-      spriteId: 6178ca32486c6564aaef5babfc7d05e9
-    - name: Frame_6
+        width: 384
+        height: 216
+      spriteId: 624ad2ff1c75ae648843cf27273a505f
+    - name: Back Wall_Frame_6
       frameIndex: 6
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 192
-        height: 108
-      spriteId: f39fa55f733fc4442a2c410e1c5f5084
-    - name: Frame_7
+        width: 384
+        height: 216
+      spriteId: 579a92ddae581fd438be5b4667f4b5b6
+    - name: Back Wall_Frame_7
       frameIndex: 7
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 192
-        height: 108
-      spriteId: 20a55e5f93ccb4347966f0eb3a14983c
+        width: 384
+        height: 216
+      spriteId: bd5790ecbadddae42afd053adbc4d4f0
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 1
+    uuid:
+      value0: 3938765537
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Rafters and Skylight
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Rafters and Skylight_Frame_0
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 697aba69a52925b48a5d43dbd22df5ab
+    - name: Rafters and Skylight_Frame_1
+      frameIndex: 1
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 4dcb2b0bc0f2484419a4901f4bb25787
+    - name: Rafters and Skylight_Frame_2
+      frameIndex: 2
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 516fb3ea76f12ce40b72182ca61cc746
+    - name: Rafters and Skylight_Frame_3
+      frameIndex: 3
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: e6d95aac429b4854b8902867a213136f
+    - name: Rafters and Skylight_Frame_4
+      frameIndex: 4
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: cad694e923afd7f4d8b74f89b6a3533e
+    - name: Rafters and Skylight_Frame_5
+      frameIndex: 5
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: a2b7ddf945d9f904cbece57e7271dce4
+    - name: Rafters and Skylight_Frame_6
+      frameIndex: 6
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: b43e7d860b1f1dd44bf2bf67570950ed
+    - name: Rafters and Skylight_Frame_7
+      frameIndex: 7
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: f4760af2ed698604ab0d19747e9ad62b
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 2
+    uuid:
+      value0: 1269522517
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Stored Props
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Stored Props_Frame_0
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 892c5d24614271142acf65fcfae402b5
+    - name: Stored Props_Frame_1
+      frameIndex: 1
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 03fc4d2a65b3cde4b930b0b8e031a511
+    - name: Stored Props_Frame_2
+      frameIndex: 2
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: f4236f240baddad46b93768a4d5aa208
+    - name: Stored Props_Frame_3
+      frameIndex: 3
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: e38925e1c8d80164595fa1b367c8d1ee
+    - name: Stored Props_Frame_4
+      frameIndex: 4
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: add8f6116342e36418ce090401d2a9e9
+    - name: Stored Props_Frame_5
+      frameIndex: 5
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: f152fbba74bb4c0428e89af9b3c8fe00
+    - name: Stored Props_Frame_6
+      frameIndex: 6
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 138d908a33c909f4b8d894122738cb35
+    - name: Stored Props_Frame_7
+      frameIndex: 7
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 9e923f824d056904e90446899636387e
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 3
+    uuid:
+      value0: 218404373
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Floorboards
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Floorboards_Frame_0
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 8a5f495dbb0dd4346ba38eeddce6e65b
+    - name: Floorboards_Frame_1
+      frameIndex: 1
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: c54c4d6a082da8245a04ea645a665d5a
+    - name: Floorboards_Frame_2
+      frameIndex: 2
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: c9e7b37be299bb04fadf7ee43e49fff3
+    - name: Floorboards_Frame_3
+      frameIndex: 3
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: c3c503834fc369945b629177cb622b56
+    - name: Floorboards_Frame_4
+      frameIndex: 4
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 32ec520a08f238c4faa0c74509649826
+    - name: Floorboards_Frame_5
+      frameIndex: 5
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 393495dd3167f194fa2bafd13085e091
+    - name: Floorboards_Frame_6
+      frameIndex: 6
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: d1bc1b46e99d54b4cb854982ee8212aa
+    - name: Floorboards_Frame_7
+      frameIndex: 7
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 8be1bbaa990ad1f4ab9ea0237e8be23d
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -370,5 +1138,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 192, y: 108}
-  previousTextureSize: {x: 512, y: 512}
+  canvasSize: {x: 384, y: 216}
+  previousTextureSize: {x: 1024, y: 2048}
