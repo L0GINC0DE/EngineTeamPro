@@ -6,8 +6,8 @@ using _01.Scripts.TAE.Managers;
 using _01.Scripts.TAE.Players;
 using _01.Scripts.TAE.Systems;
 using Bchera;
+using DLJ.SceneTransitions;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public sealed class StageFlow : MonoBehaviour, ISaveable
 {
@@ -25,7 +25,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     private bool resumeTravel;
     private readonly Dictionary<PlayableUISO, int> owned = new();
     private SaveManager saveManager;
-    private AsyncOperation sceneLoad;
+    private SceneFade.LoadRequest sceneLoad;
     private bool restoreTimeOnLoad;
 
     private static bool continueRequested;
@@ -53,7 +53,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
 
 #if UNITY_EDITOR
     public bool CanSkipCurrentStage => Application.isPlaying && isActiveAndEnabled
-        && CurrentStage != null && sceneLoad != null && sceneLoad.isDone;
+        && CurrentStage != null && sceneLoad != null && sceneLoad.Succeeded;
 
     public void SkipCurrentStage()
     {
@@ -123,8 +123,14 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
 
     private IEnumerator LoadScene(string sceneName)
     {
-        sceneLoad = SceneManager.LoadSceneAsync(sceneName);
+        sceneLoad = SceneFade.LoadScene(sceneName);
         yield return sceneLoad;
+        if (!sceneLoad.Succeeded)
+        {
+            CurrentStage = null;
+            StopAllCoroutines();
+            yield break;
+        }
         if (restoreTimeOnLoad)
         {
             restoreTimeOnLoad = false;

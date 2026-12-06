@@ -1,5 +1,5 @@
+using DLJ.SceneTransitions;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class KTH_NextSceneSignal : MonoBehaviour
 {
@@ -17,7 +17,7 @@ public class KTH_NextSceneSignal : MonoBehaviour
             Debug.LogWarning("KTH_NextSceneSignal: 다음 씬이 비어있음", this);
             return;
         }
-        SceneManager.LoadScene(_sceneName);
+        SceneFade.LoadScene(_sceneName);
     }
 
 #if UNITY_EDITOR

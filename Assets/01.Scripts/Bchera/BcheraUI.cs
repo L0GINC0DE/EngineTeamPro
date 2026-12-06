@@ -1,6 +1,6 @@
+using DLJ.SceneTransitions;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -40,15 +40,8 @@ namespace Bchera
                 text.font = font;
         }
 
-        public static bool CanLoad(string scene)
-        {
-            return !string.IsNullOrWhiteSpace(scene) && Application.CanStreamedLevelBeLoaded(scene);
-        }
+        public static bool CanLoad(string scene) => SceneFade.CanLoad(scene);
 
-        public static void LoadScene(string scene)
-        {
-            if (CanLoad(scene)) SceneManager.LoadScene(scene);
-            else Debug.LogWarning($"씬을 Build Profiles의 Scene List에 등록해주세요: {scene}");
-        }
+        public static void LoadScene(string scene) => SceneFade.LoadScene(scene);
     }
 }

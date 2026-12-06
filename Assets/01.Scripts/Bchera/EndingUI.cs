@@ -1,7 +1,7 @@
 using System.Collections;
+using DLJ.SceneTransitions;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Bchera
 {
@@ -24,11 +24,11 @@ namespace Bchera
         [SerializeField] private string titleScene = "Assets/00.Scenes/Bchera/00.Scene/title.unity";
 
         private bool started;
-        private bool carryingFade;
-        public static bool IsTransitioning { get; private set; }
+        private static bool endingPlaying;
+        public static bool IsTransitioning => endingPlaying || SceneFade.IsTransitioning;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetState() => IsTransitioning = false;
+        private static void ResetState() => endingPlaying = false;
 
         private void Awake() => ApplyFont();
         private void Start()
@@ -42,9 +42,9 @@ namespace Bchera
         // 엔딩 완료 이벤트에서도 호출 가능. 중복 이벤트는 무시한다.
         public void BeginEnding()
         {
-            if (started || IsTransitioning || !isActiveAndEnabled) return;
+            if (started || endingPlaying || !isActiveAndEnabled) return;
             started = true;
-            IsTransitioning = true;
+            endingPlaying = true;
             StartCoroutine(PlayEnding());
         }
 
@@ -67,50 +67,14 @@ namespace Bchera
             viewport.gameObject.SetActive(false);
             thankYou.SetActive(true);
             yield return new WaitForSecondsRealtime(Mathf.Max(0, thankYouSeconds));
-            yield return FadeTo(1);
-
-            if (!BcheraUI.CanLoad(titleScene))
-            {
-                Debug.LogError($"타이틀 씬을 Scene List에 등록해주세요: {titleScene}", this);
-                yield return FadeTo(0);
-                IsTransitioning = false;
-                yield break;
-            }
-
-            // 암전 Canvas와 진행 스크립트만 씬 전환 동안 유지한다.
-            carryingFade = true;
-            transform.SetParent(null);
-            fade.transform.SetParent(null);
-            DontDestroyOnLoad(gameObject);
-            DontDestroyOnLoad(fade.gameObject);
-            yield return SceneManager.LoadSceneAsync(titleScene);
-            yield return null;
-            yield return FadeTo(0);
-            IsTransitioning = false;
-            Destroy(fade.gameObject);
-            Destroy(gameObject);
-        }
-
-        private IEnumerator FadeTo(float target)
-        {
-            fade.blocksRaycasts = true;
-            float from = fade.alpha;
-            float elapsed = 0;
-            while (elapsed < fadeSeconds)
-            {
-                elapsed += Time.unscaledDeltaTime;
-                fade.alpha = Mathf.Lerp(from, target, elapsed / fadeSeconds);
-                yield return null;
-            }
-            fade.alpha = target;
+            yield return SceneFade.LoadScene(titleScene, fadeSeconds);
+            endingPlaying = false;
         }
 
         private void OnDisable()
         {
             StopAllCoroutines();
-            if (!started) return;
-            IsTransitioning = false;
-            if (carryingFade && fade != null) Destroy(fade.gameObject);
+            if (started) endingPlaying = false;
         }
 
         [ContextMenu("공통 폰트 적용")]
