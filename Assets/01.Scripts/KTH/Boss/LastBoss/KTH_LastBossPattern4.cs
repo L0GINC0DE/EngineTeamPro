@@ -48,11 +48,18 @@ public class KTH_LastBossPattern4 : KTH_BossAction
         EndStance();
     }
 
-    public override void Execute(KTH_Boss kthBoss)
+    public override void Execute(KTH_Boss kthBoss) => ExecuteTurn(kthBoss, false, null);
+
+    // The stance is held into the player's turn (it counters the player's hit), so the turn ends once it is taken.
+    public override void ExecuteTurn(KTH_Boss kthBoss, bool enhanced, Action onComplete)
     {
         boss = kthBoss;
         animator = kthBoss.GetComponentInChildren<Animator>();
-        DOVirtual.DelayedCall(p4d.windupTime, BeginStance).SetLink(gameObject);
+        DOVirtual.DelayedCall(p4d.windupTime, () =>
+        {
+            BeginStance();
+            onComplete?.Invoke();
+        }).SetLink(gameObject);
     }
 
     private void BeginStance()

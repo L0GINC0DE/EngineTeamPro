@@ -21,7 +21,7 @@ public sealed class BattleTutorialView : MonoBehaviour
 
     private enum TurnPrompt { None, HealthBarBody, AttackWeapon, AttackAction }
 
-    private const float SecondsPerFrame = .2f;
+    private const float SecondsPerFrame = .2f / .6f;
     private const float CueLeadSeconds = 3f;
     private const float MinimumMotionScale = .25f;
 
@@ -44,6 +44,8 @@ public sealed class BattleTutorialView : MonoBehaviour
     private int frozenFrame;
     private bool attackKeyHeld;
     private Action<bool> heldImpact;
+    private int shownFrame;
+    private bool skipRequested;
 
     internal bool IsShowingTurnStart { get; private set; }
     internal bool BlocksTurnInput => IsShowingTurnStart && turnPrompt == TurnPrompt.None;
@@ -120,7 +122,7 @@ public sealed class BattleTutorialView : MonoBehaviour
             if (string.IsNullOrWhiteSpace(line)) continue;
 
             Show(line);
-            yield return new WaitForSecondsRealtime(displaySeconds);
+            yield return WaitLine(displaySeconds);
         }
         Hide();
     }
@@ -136,7 +138,7 @@ public sealed class BattleTutorialView : MonoBehaviour
         turnPrompt = TurnPrompt.None;
         EndTiming(success: false);
         Show(hints[last]);
-        yield return new WaitForSecondsRealtime(displaySeconds);
+        yield return WaitLine(displaySeconds);
         Hide();
     }
 
@@ -212,12 +214,20 @@ public sealed class BattleTutorialView : MonoBehaviour
 
             Show(hints[i]);
             float seconds = i == beforeCue && timingCue != null ? CueLeadSeconds : displaySeconds;
-            yield return new WaitForSecondsRealtime(seconds);
+            yield return WaitLine(seconds);
         }
 
         if (timingMoment != moment) yield break;
         if (timingCue == null) EndTiming(success: false);
         else Hide();
+    }
+
+    // Waits out a line, or less if J skips it.
+    private IEnumerator WaitLine(float seconds)
+    {
+        float end = Time.unscaledTime + seconds;
+        while (Time.unscaledTime < end && !skipRequested) yield return null;
+        skipRequested = false;
     }
 
     private static int LastLine(IReadOnlyList<string> hints, int limit)
@@ -268,6 +278,8 @@ public sealed class BattleTutorialView : MonoBehaviour
         hintText.text = line;
         if (speechFrames.Length > 0) speech.sprite = speechFrames[0];
         openedAt = Time.unscaledTime;
+        shownFrame = Time.frameCount;
+        skipRequested = false;
         speech.gameObject.SetActive(true);
     }
 
@@ -300,7 +312,13 @@ public sealed class BattleTutorialView : MonoBehaviour
 
         if (speech == null || !speech.gameObject.activeSelf) return;
         float elapsed = Time.unscaledTime - openedAt;
-        if (BlocksTurnInput && elapsed >= displaySeconds)
+        // J skips a plain line. Prompt lines wait for their own input, and a held impact takes J as the timing press.
+        // The frame check keeps one press from skipping the line it just opened.
+        bool skipPressed = heldImpact == null && turnPrompt == TurnPrompt.None && Time.frameCount > shownFrame
+            && Keyboard.current?.jKey.wasPressedThisFrame == true;
+        if (skipPressed && !IsShowingTurnStart) skipRequested = true;
+
+        if (BlocksTurnInput && (elapsed >= displaySeconds || skipPressed))
         {
             ShowNextTurnStart();
             return;

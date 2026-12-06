@@ -1,9 +1,16 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class KTH_Ui : MonoBehaviour
 {
     private SpriteRenderer sr;
+
+    // Raised when this thrown UI is gone (hit, or flown away after a parry), so the pattern knows it is over.
+    public event Action Finished;
+
+    private void OnDestroy() => Finished?.Invoke();
 
     public void Init(KTH_RandomSpriteListSo so, KTH_Boss boss, KTH_AttackBundle bundle, KTH_UiThrowStyle style)
     {
@@ -36,7 +43,12 @@ public class KTH_Ui : MonoBehaviour
             else Destroy(gameObject);
         });
 
-        KTH_Throw.Throw(transform, boss.target, style.flyDuration, hit).SetLink(gameObject);
+        var cue = FinalBossParryTimingView.Begin(boss.target, bundle, this, style.flyDuration, followsProjectile: true);
+        KTH_Throw.Throw(transform, boss.target, style.flyDuration, () =>
+        {
+            cue?.Contact();
+            hit();
+        }, onContactProgress: cue != null ? cue.TrackProjectile : null).SetLink(gameObject);
     }
 
     public void FlyAway(KTH_Boss boss, KTH_UiThrowStyle style)

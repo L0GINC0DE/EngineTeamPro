@@ -33,8 +33,13 @@ public class BattleSetup : MonoBehaviour
         }
         if (enemy != null)
         {
-            if (enemy.TryGetComponent(out KTH_Boss managedBoss))
-                managedBoss.EnableManagedTurns();
+            // Every phase of the boss must follow the turn order, not just the first one.
+            KTH_Boss managedBoss = null;
+            foreach (KTH_Boss phase in enemy.GetComponents<KTH_Boss>())
+            {
+                phase.EnableManagedTurns();
+                managedBoss ??= phase;
+            }
 
             if ((managedBoss != null || enemy.type == UnitType.Boss) && !enemy.TryGetComponent<BossHitShake>(out _))
                 enemy.gameObject.AddComponent<BossHitShake>();

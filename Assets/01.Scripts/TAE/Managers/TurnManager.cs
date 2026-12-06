@@ -123,8 +123,9 @@ namespace _01.Scripts.TAE.Managers
 
                 if (!CheckBattleEnd())
                 {
-                    if (enemy.TryGetComponent(out KTH_Boss boss) && boss.isActiveAndEnabled
-                        && boss.UsesManagedTurns && boss.target != null)
+                    // A boss can carry one KTH_Boss per phase; only the enabled one is the current phase.
+                    KTH_Boss boss = ActiveBoss(enemy);
+                    if (boss != null && boss.UsesManagedTurns && boss.target != null)
                     {
                         if (BeforeEnemyAttack != null) yield return BeforeEnemyAttack();
                         if (!CheckBattleEnd() && boss != null && boss.isActiveAndEnabled && boss.target != null)
@@ -149,5 +150,12 @@ namespace _01.Scripts.TAE.Managers
         }
 
         private static bool IsAlive(BattleUnit unit) => unit != null && unit.IsAlive;
+
+        private static KTH_Boss ActiveBoss(BattleUnit unit)
+        {
+            foreach (KTH_Boss boss in unit.GetComponents<KTH_Boss>())
+                if (boss.isActiveAndEnabled) return boss;
+            return null;
+        }
     }
 }

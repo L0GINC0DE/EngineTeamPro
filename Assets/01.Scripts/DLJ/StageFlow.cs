@@ -8,12 +8,14 @@ using _01.Scripts.TAE.Systems;
 using Bchera;
 using DLJ.SceneTransitions;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public sealed class StageFlow : MonoBehaviour, ISaveable
 {
     [SerializeField] private StageSO[] stages;
     [SerializeField] private PlayableUISO[] startingUI;
     [SerializeField] private List<PlayableUISO> ownedUI = new();
+    [SerializeField] private AudioMixerGroup bgmMixerGroup;
 
     public StageSO CurrentStage { get; private set; }
     internal BattleTutorialView.Progress TutorialProgress { get; private set; }
@@ -27,6 +29,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     private SaveManager saveManager;
     private SceneFade.LoadRequest sceneLoad;
     private bool restoreTimeOnLoad;
+    private StageAmbience ambience;
 
     private static bool continueRequested;
     public UIType EquippedUI { get; private set; } = UIType.HealthBar;
@@ -72,6 +75,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     private IEnumerator Start()
     {
         DontDestroyOnLoad(gameObject);
+        ambience = new StageAmbience(gameObject, bgmMixerGroup);
         saveManager = SaveManager.Instance;
         DontDestroyOnLoad(saveManager.gameObject);
         saveManager.Register(this);
@@ -180,6 +184,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
         while (true)
         {
             yield return LoadScene(CurrentStage.battleScene);
+            ambience.Apply(CurrentStage);
             Player player = FindFirstObjectByType<Player>();
             HealthModule health = player.BattleUnit.HealthCompo;
             if (maxHP == 0) SaveHealth(health);
@@ -230,6 +235,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
         {
             yield return LoadScene(CurrentStage.travelScene, heartViewport);
             heartViewport = null;
+            ambience.StopBgm();
             if (FindFirstObjectByType<RunPlayer>() is RunPlayer runner)
             {
                 PatternManager patterns = FindFirstObjectByType<PatternManager>();

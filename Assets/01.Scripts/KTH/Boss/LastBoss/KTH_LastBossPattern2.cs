@@ -19,9 +19,25 @@ public class KTH_LastBossPattern2 : KTH_BossAction
 
     private readonly List<Sprite> bag = new();
 
-    public override void Execute(KTH_Boss kthBoss)
+    public override void Execute(KTH_Boss kthBoss) => ExecuteTurn(kthBoss, false, null);
+
+    // The turn ends once every UI of every wave is gone.
+    public override void ExecuteTurn(KTH_Boss kthBoss, bool enhanced, Action onComplete)
     {
-        if (kthBoss.target == null || waves.Length == 0) return;
+        int remaining = 0;
+        foreach (int c in waves) remaining += Mathf.Max(0, c);
+        if (kthBoss.target == null || remaining == 0)
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        void Gone(int amount)
+        {
+            if (remaining <= 0) return;
+            remaining -= amount;
+            if (remaining <= 0) onComplete?.Invoke();
+        }
 
         int max = 1;
         foreach (int c in waves) max = Mathf.Max(max, c);
@@ -31,13 +47,17 @@ public class KTH_LastBossPattern2 : KTH_BossAction
         for (int w = 0; w < waves.Length; w++)
         {
             int count = waves[w];
-            DOVirtual.DelayedCall(w * waveInterval, () => Wave(kthBoss, count, step)).SetLink(gameObject);
+            DOVirtual.DelayedCall(w * waveInterval, () => Wave(kthBoss, count, step, Gone)).SetLink(gameObject);
         }
     }
 
-    private void Wave(KTH_Boss kthBoss, int count, float step)
+    private void Wave(KTH_Boss kthBoss, int count, float step, Action<int> gone)
     {
-        if (kthBoss.target == null) return;
+        if (kthBoss.target == null)
+        {
+            gone(count);
+            return;
+        }
 
         Vector3 origin = kthBoss.transform.position;
         Vector2 toTarget = ((Vector2)(kthBoss.target.position - origin)).normalized;
@@ -47,7 +67,9 @@ public class KTH_LastBossPattern2 : KTH_BossAction
         for (int i = 0; i < count; i++)
         {
             Vector2 dir = Quaternion.Euler(0f, 0f, (i - (count - 1) * 0.5f) * step) * toTarget;
-            group.Add(Spawn(origin, dir));
+            KTH_Ui ui = Spawn(origin, dir);
+            ui.Finished += () => gone(1);
+            group.Add(ui);
             bends.Add(dir * curve);
         }
 
@@ -78,6 +100,7 @@ public class KTH_LastBossPattern2 : KTH_BossAction
     {
         List<Tween> tweens = new();
         bool hit = false;
+        var cue = FinalBossParryTimingView.Begin(kthBoss.target, bundle, this, style.flyDuration, followsProjectile: true);
 
         Action judge = KTH_Throw.Judge(kthBoss, bundle, kthBoss.transform.position, waves.Length, r =>
         {
@@ -93,6 +116,7 @@ public class KTH_LastBossPattern2 : KTH_BossAction
         {
             if (hit) return;
             hit = true;
+            cue?.Contact();
             foreach (Tween t in tweens) t.Kill();
             judge();
         }
@@ -101,7 +125,8 @@ public class KTH_LastBossPattern2 : KTH_BossAction
         {
             if (group[i] == null) continue;
             group[i].transform.DOKill();
-            tweens.Add(KTH_Throw.Curve(group[i].transform, kthBoss.target, bends[i], style.flyDuration, OnHit).SetLink(group[i].gameObject));
+            tweens.Add(KTH_Throw.Curve(group[i].transform, kthBoss.target, bends[i], style.flyDuration, OnHit,
+                onContactProgress: cue != null ? cue.TrackProjectile : null).SetLink(group[i].gameObject));
         }
     }
 

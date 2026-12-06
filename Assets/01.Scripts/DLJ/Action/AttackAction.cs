@@ -10,14 +10,20 @@ public class AttackAction : IPlayerAction
     private const float InputBuffer = .08f;
     private const float TimedHitEffectMultiplier = 1.5f;
 
-    public bool PlayAction(Player owner, PlayableUI playerUI, PlayableUI weaponUI)
+    // Raised when the attack motion begins (after any tutorial lead-in), so extra visuals can follow along.
+    public static event Action<Player> AttackMotionStarted;
+
+    public bool PlayAction(Player owner, PlayableUI playerUI, PlayableUI weaponUI) =>
+        PlayAction(owner, weaponUI != null ? weaponUI.UISo : null);
+
+    // Attacks with the weapon data alone, for scenes that have no equipment UI.
+    public bool PlayAction(Player owner, PlayableUISO stats)
     {
         if (owner == null || !owner.CanAct || owner.AttackCompo == null) return false;
-        PlayableUISO stats = weaponUI != null ? weaponUI.UISo : null;
         if (stats == null) return false;
 
         var appearance = owner.GetComponentInChildren<PlayerAppearance>();
-        int weaponDamage = weaponUI.Attack;
+        int weaponDamage = stats.damage;
         float successfulTimingMultiplier = stats.attackTimingMultiplier;
         bool timedHit = false;
 
@@ -72,6 +78,7 @@ public class AttackAction : IPlayerAction
         }
 
         if (appearance != null && appearance.isActiveAndEnabled) appearance.PlayCape();
+        AttackMotionStarted?.Invoke(owner);
         int startFrame = Time.frameCount;
         double startedAt = Time.timeAsDouble;
         double lastPress = double.NegativeInfinity;
