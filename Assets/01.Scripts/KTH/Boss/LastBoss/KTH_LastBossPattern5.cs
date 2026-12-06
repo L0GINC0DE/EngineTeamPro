@@ -5,12 +5,12 @@ using UnityEngine;
 [Serializable]
 public class Pattern5Data
 {
-    [field: SerializeField]public float WindupTime{get; private set;}        // 이동 시작 전 대기
-    [field: SerializeField]public float ApproachDuration{get; private set;}  // 플레이어 앞까지 이동 시간
-    [field: SerializeField]public float Reach{get; private set;}             // 플레이어와 떨어져 멈출 거리
-    [field: SerializeField]public float ReturnDuration{get; private set;}    // 원위치 복귀 시간
-    [field: SerializeField]public float AttackDelayTime{get; private set;}   // 애니 시작 → 타격 프레임까지
-    [field: SerializeField]public float RecoverTime{get; private set;}       // 타격 후 복귀 전 멈춤
+    [field: SerializeField]public float WindupTime{get; private set;}
+    [field: SerializeField]public float ApproachDuration{get; private set;}
+    [field: SerializeField]public float Reach{get; private set;}
+    [field: SerializeField]public float ReturnDuration{get; private set;}
+    [field: SerializeField]public float AttackDelayTime{get; private set;}
+    [field: SerializeField]public float RecoverTime{get; private set;}
 }
 
 public class KTH_LastBossPattern5 : KTH_BossAction
@@ -18,10 +18,8 @@ public class KTH_LastBossPattern5 : KTH_BossAction
     [SerializeField]private KTH_AttackBundle bundle = new() { baseDamage = 10f };
     [SerializeField] private Pattern5Data p5d;
 
-    [Header("애니메이션")]
     [SerializeField] private string scratchTrigger = "IsScratch";
 
-    [Header("패리 당했을 때 튕김")]
     [SerializeField] private float knockbackAngle = 30f;
     [SerializeField] private float knockbackDistance = 2f;
     [SerializeField] private float knockbackDuration = 0.3f;

@@ -75,7 +75,6 @@ public static class KTH_Throw
         return tween;
     }
 
-    // 오브젝트 아래쪽이 dir을 향하게 (위쪽은 뒤를 봄)
     public static Quaternion Facing(Vector2 dir)
     {
         return Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + 90f);

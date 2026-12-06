@@ -7,30 +7,24 @@ using UnityEngine;
 public class Pattern4Data
 {
     public float windupTime = 0.4f;
-    public float stanceDuration = 0f; // 0이면 맞을 때까지 계속 자세 유지
+    public float stanceDuration = 0f;
     public float reflectMultiplier = 1f;
 
-    [Header("연타")]
     [Min(1)] public int requiredPress = 5;
     public float mashTime = 1.5f;
     public float mashShakeForce = 0.2f;
 
-    [Header("연타 성공 시")]
     public bool counterOnSuccess = true;
 }
 
-// 반격 자세 : 자세 잡은 상태에서 맞으면 피해 없던 걸로 하고 받아침
-// 시간 안에 연타하면 막고 못하면 받아친 피해를 맞음
 public class KTH_LastBossPattern4 : KTH_BossAction
 {
     [SerializeField] private HealthModule hm;
     [SerializeField] private Pattern4Data p4d = new();
 
-    [Header("애니메이션")]
     [SerializeField] private string stanceBool = "IsCounter";
     [SerializeField] private string counterTrigger = "IsCounterAttack";
 
-    [Header("파티클")]
     [SerializeField] private GameObject stanceParticle;
     [SerializeField] private Transform particlePoint;
 

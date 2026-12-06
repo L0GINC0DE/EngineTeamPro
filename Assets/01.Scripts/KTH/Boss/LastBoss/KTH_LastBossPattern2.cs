@@ -3,22 +3,18 @@ using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
-// UI를 3 → 2 → 2 웨이브로 부채꼴로 펼쳤다가 휘어지며 플레이어에게 날림. 웨이브 하나 = 패링 1번
-// 스프라이트는 실행할 때마다 섞어서 하나씩 꺼내 씀 (한 번 나온 건 그 실행 동안 다시 안 나옴)
 public class KTH_LastBossPattern2 : KTH_BossAction
 {
     [SerializeField] private KTH_RandomSpriteListSo spriteListSo;
     [SerializeField] private KTH_AttackBundle bundle = new();
     [SerializeField] private KTH_UiThrowStyle style = new();
 
-    [Header("웨이브")]
     [SerializeField] private int[] waves = { 3, 2, 2 };
     [SerializeField] private float waveInterval = 0.7f;
-    [SerializeField] private float spreadAngle = 110f;  // 3개 웨이브 부채꼴 전체 각도, 2개는 그 사이로 나감
+    [SerializeField] private float spreadAngle = 110f;
     [SerializeField] private float spawnDistance = 2.5f;
-    [SerializeField] private float curve = 4f;          // 바깥으로 휘는 정도
+    [SerializeField] private float curve = 4f;
 
-    [Header("애니메이션")]
     [SerializeField] private string throwTrigger = "IsThrow";
 
     private readonly List<Sprite> bag = new();
@@ -86,7 +82,6 @@ public class KTH_LastBossPattern2 : KTH_BossAction
 
     private KTH_Ui Spawn(Vector3 origin, Vector2 dir)
     {
-        // 보스가 뒤집혀도 안 뒤집히게 부모 없이 생성
         GameObject go = new GameObject("UI");
         go.transform.SetPositionAndRotation(origin, KTH_Throw.Facing(dir));
         go.transform.localScale = Vector3.zero;
@@ -147,7 +142,6 @@ public class KTH_LastBossPattern2 : KTH_BossAction
         }
     }
 
-    // 다 쓰면(스프라이트가 모자라면) 다시 섞어서 채움
     private Sprite NextSprite()
     {
         if (bag.Count == 0) RefillBag();

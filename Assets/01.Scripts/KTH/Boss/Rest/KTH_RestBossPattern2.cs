@@ -5,6 +5,7 @@ using UnityEngine;
 public class KTH_RestBossPattern2 : KTH_BossAction
 {
     [SerializeField]private Transform branch;
+    [SerializeField]private Animator bodyAnimator;
     [SerializeField]private float windupTime = 0.4f;
     [SerializeField]private float flyDuration = 0.7f;
     [SerializeField]private bool spin = true;
@@ -18,7 +19,6 @@ public class KTH_RestBossPattern2 : KTH_BossAction
     [SerializeField]private float reflectDistance = 8f;
     [SerializeField]private float reflectDuration = 0.5f;
 
-    [Header("강화: 화차")]
     [SerializeField]private float enhancedWindupTime = 0.5f;
     [SerializeField]private float enhancedFlyDuration = 0.7f;
     [SerializeField]private KTH_AttackBundle enhancedBundle = new() { baseDamage = 20f };
@@ -26,6 +26,7 @@ public class KTH_RestBossPattern2 : KTH_BossAction
     private Animator animator;
     
     private readonly int SpinHash=Animator.StringToHash("IsFireCar");
+    private readonly int ThrowHash=Animator.StringToHash("IsThrow");
     
     private Vector3 restPosition;
     private Quaternion restRotation;
@@ -46,6 +47,7 @@ public class KTH_RestBossPattern2 : KTH_BossAction
 
     public override void ExecuteTurn(KTH_Boss boss, bool enhanced, Action onComplete)
     {
+        if (bodyAnimator != null) bodyAnimator.SetTrigger(ThrowHash);
         if (enhanced)
         {
             BeginEnhanced(boss, onComplete);

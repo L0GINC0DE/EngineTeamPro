@@ -15,24 +15,20 @@ public class KTH_BombStyle
     public GameObject BombFly;
     public GameObject Bomb;
 
-    [Header("폭발 넉백")]
     public float explosionKnockback = 1.5f;
     public float explosionKnockbackTime = 0.5f;
     public bool clampToCamera = true;
     public float cameraEdgeMargin = 1f;
     public Ease explosionKnockbackEase = Ease.OutCubic;
 
-    [Header("폭발 링")]
     public ParticleSystem ring;
     public float ringScale = 2f;
     [Range(0.05f, 2f)] public float ringSpeed = 0.35f;
 
-    [Header("폭발 패널")]
     public CanvasGroup flashPanel;
     public float flashFadeTime = 1.5f;
     public Ease flashFadeEase = Ease.InQuad;
 
-    [Header("연타 카메라")]
     public CinemachineCamera mashCamera;
     public float mashShakeForce = 0.3f;
     public float mashMinSize = 3f;
@@ -40,8 +36,6 @@ public class KTH_BombStyle
     public float zoomRestoreTime = 0.4f;
 }
 
-// 태초의 폭발 : 차지 -> 플레이어 앞까지 날아감 -> 연타
-// 연타 성공하면 보스가 죽고 실패하면 플레이어가 죽음
 public static class KTH_Bomb
 {
     public static void Explosion(KTH_Boss boss, KTH_AttackBundle bundle, KTH_BombStyle style, Action<bool> onDone = null)
@@ -142,7 +136,6 @@ public static class KTH_Bomb
         timeout = DOVirtual.DelayedCall(time, () => End(false));
     }
 
-    // 맞은 쪽을 위아래로 더 밀어냄 (보스는 위, 플레이어는 아래)
     private static void Push(Transform victim, Vector3 from, KTH_BombStyle style)
     {
         if (victim == null || style.explosionKnockback <= 0f) return;
@@ -224,7 +217,7 @@ public static class KTH_Bomb
 
         var main = style.ring.main;
         main.simulationSpeed = style.ringSpeed;
-        main.useUnscaledTime = true; // 히트스탑 중에도 퍼지게
+        main.useUnscaledTime = true;
     }
 
     private static void SetActive(GameObject go, bool active)

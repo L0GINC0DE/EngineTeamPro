@@ -62,7 +62,6 @@ public class KTH_Fire : MonoBehaviour
     {
         if (dir.sqrMagnitude < 0.000001f) return;
 
-        // 스프라이트가 왼쪽(-X)을 향하므로 -X축이 진행 방향을 보도록 회전
         float angle = Mathf.Atan2(-dir.y, -dir.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, angle);
     }

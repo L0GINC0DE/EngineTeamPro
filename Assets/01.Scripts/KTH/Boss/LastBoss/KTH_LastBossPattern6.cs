@@ -15,8 +15,6 @@ public class Pattern6Data
     public LayerMask hitMask = ~0;
 }
 
-// 레이저 : 차지 후 발사, 나가는 동안 패리키를 꾹 누르고 있어야 함
-// 매 프레임 레이캐스트로 맞은 걸 보고 막는 중이면 플레이어 앞에서 끊김
 public class KTH_LastBossPattern6 : KTH_BossAction
 {
     private const float Overreach = 16f;
@@ -39,7 +37,6 @@ public class KTH_LastBossPattern6 : KTH_BossAction
 
     private void Awake()
     {
-        // 보스가 뒤집혀도 빔은 안 뒤집히게 부모 없이 생성
         if (laserPrefab != null) beam = Instantiate(laserPrefab);
     }
 
@@ -79,7 +76,6 @@ public class KTH_LastBossPattern6 : KTH_BossAction
         });
     }
 
-    // 차지 이펙트가 1초짜리라 chargeTime에 맞춰 속도 조절
     private void StartCharge(KTH_Boss kthBoss)
     {
         StopCharge();
@@ -107,7 +103,6 @@ public class KTH_LastBossPattern6 : KTH_BossAction
         target.TryGetComponent(out KTH_ParryModule parry);
         target.TryGetComponent(out HealthModule targetHm);
 
-        // 꾹 누르는 동안 헛친 입력으로 안 잠기게
         parry?.BeginMash();
 
         float elapsed = 0f, safe = 0f, tickTimer = 0f;
@@ -176,7 +171,6 @@ public class KTH_LastBossPattern6 : KTH_BossAction
     {
         if (beam == null) return;
 
-        // 플레이어가 막으면 플레이어 뒤로 갈라져서 끝까지, 다른 거에 막히면 거기서 끊음
         bool parting = hitPlayer && holding;
         bool cut = shot.hit && !hitPlayer;
         beam.Aim(shot.from, shot.dir, cut ? shot.distance : shot.maxDistance);
@@ -197,7 +191,6 @@ public class KTH_LastBossPattern6 : KTH_BossAction
         public float distance;
     }
 
-    // 보스 자기 콜라이더는 건너뜀
     private Shot Cast(KTH_Boss kthBoss, Transform target)
     {
         Shot shot = new Shot { from = muzzle != null ? muzzle.position : kthBoss.transform.position };
@@ -218,7 +211,6 @@ public class KTH_LastBossPattern6 : KTH_BossAction
             break;
         }
 
-        // 플레이어 콜라이더 없으면 그냥 플레이어 위치에서 맞은 걸로
         if (target.GetComponentInChildren<Collider2D>() == null && (!shot.hit || shot.distance > dist))
         {
             shot.hit = true;

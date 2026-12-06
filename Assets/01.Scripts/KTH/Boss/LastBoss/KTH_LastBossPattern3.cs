@@ -14,8 +14,6 @@ public class KTH_RestInterruptedException : Exception
     }
 }
 
-// 휴식 : 판정 결과만큼 회복
-// 플레이어가 휴식을 끊으면 예외 던지고 catch에서 발악 패턴을 다음 턴에 강화로 예약
 public class KTH_LastBossPattern3 : KTH_BossAction
 {
     [SerializeField]private HealthModule hm;
@@ -25,17 +23,14 @@ public class KTH_LastBossPattern3 : KTH_BossAction
     [SerializeField]private float maxHealReduction = 0.7f;
     [SerializeField]private KTH_AttackBundle bundle = new() { baseDamage = 0f };
 
-    [Header("발악")]
     [Range(0, 1)]
     [SerializeField] private float interruptThreshold = 0.5f;
     [SerializeField] private List<KTH_BossAction> desperatePatterns = new();
     [SerializeField] private bool noRepeatDesperate = true;
 
-    [Header("애니메이션")]
     [SerializeField] private string restBool = "IsRest";
-    [SerializeField] private float restHoldTime = 1.2f; // 회복하고 나서 쉬는 모션 유지 시간
+    [SerializeField] private float restHoldTime = 1.2f;
 
-    [Header("파티클")]
     [SerializeField] private GameObject restParticle;
     [SerializeField] private Transform particlePoint;
 
@@ -80,7 +75,6 @@ public class KTH_LastBossPattern3 : KTH_BossAction
         restFx = Instantiate(restParticle, at.position, Quaternion.identity, at);
     }
 
-    // 바로 지우면 모이던 불빛이 끊겨서 생성만 멈추고 조금 있다 삭제
     private void StopRestFx()
     {
         if (restFx == null) return;

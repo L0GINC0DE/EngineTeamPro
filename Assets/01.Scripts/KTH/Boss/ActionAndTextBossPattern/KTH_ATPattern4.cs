@@ -2,7 +2,6 @@ using System;
 using _01.Scripts.TAE.Agents;
 using UnityEngine;
 
-// 레인 3개 리듬 미니게임. 전부 퍼펙트면 데미지 없음
 public class KTH_ATPattern4 : KTH_BossAction
 {
     [SerializeField] private KTH_RhythmGame game;
@@ -15,7 +14,6 @@ public class KTH_ATPattern4 : KTH_BossAction
     {
         game.Play(noteCount, (perfect, good, miss) =>
         {
-            // 굿은 반만, 미스는 전부
             int total = Mathf.Max(1, perfect + good + miss);
             int d = Mathf.RoundToInt(damage * (good * 0.5f + miss) / total);
 

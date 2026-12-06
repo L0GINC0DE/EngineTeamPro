@@ -5,8 +5,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 레인 3개 리듬게임. 노트가 박자마다 한 칸씩 부드럽게 내려옴
-// Tap : 한 번 / Double : 맞으면 2칸 튕겨 올라갔다가 다시 옴 / Shift : 내려오다 옆 레인으로 / Hold : 꾹 누르기
 public class KTH_RhythmGame : MonoBehaviour
 {
     private enum NoteType { Tap, Double, Shift, Hold }
@@ -34,21 +32,21 @@ public class KTH_RhythmGame : MonoBehaviour
     [SerializeField] private TMP_Text judgeText;
     [SerializeField] private KeyCode[] keys = { KeyCode.LeftArrow, KeyCode.DownArrow, KeyCode.RightArrow };
 
-    [Header("박자")]
     [SerializeField] private float bpm = 120f;
     [SerializeField] private int fallBeats = 6;
     [SerializeField] private float startDelay = 0.5f;
-    [SerializeField, Range(0.05f, 1f)] private float hopTime = 0.4f; // 한 칸 내려오는 데 쓰는 박자 비율 (1이면 쉬지 않고 계속 흐름)
+    [SerializeField, Range(0.05f, 1f)] private float hopTime = 0.4f;
 
-    [Header("판정")]
     [SerializeField] private float perfectWindow = 0.08f;
     [SerializeField] private float goodWindow = 0.18f;
 
-    [Header("노트 색")]
     [SerializeField] private Color tapColor = Color.white;
     [SerializeField] private Color doubleColor = new(0.55f, 0.55f, 0.55f);
     [SerializeField] private Color shiftColor = new(0.8f, 0.8f, 0.8f);
     [SerializeField] private Color holdColor = new(1f, 1f, 1f, 0.7f);
+
+    [SerializeField] private float introTime = 0.35f;
+    [SerializeField] private float laneDelay = 0.08f;
 
     private readonly List<Note> notes = new();
     private Action<int, int, int> onEnd;
@@ -58,14 +56,30 @@ public class KTH_RhythmGame : MonoBehaviour
     private int perfect, good, miss, combo;
     private bool playing;
 
+    private CanvasGroup group;
+    private CanvasGroup[] laneGroups;
+    private Vector3 panelScale;
+    private Vector3 judgeScale;
+    private Sequence seq;
+
     private void Awake()
     {
+        group = panel.TryGetComponent(out CanvasGroup g) ? g : panel.AddComponent<CanvasGroup>();
+        panelScale = panel.transform.localScale;
+        judgeScale = judgeLine.localScale;
+
+        laneGroups = new CanvasGroup[lanes.Length];
+        for (int i = 0; i < lanes.Length; i++)
+        {
+            GameObject l = lanes[i].gameObject;
+            laneGroups[i] = l.TryGetComponent(out CanvasGroup lg) ? lg : l.AddComponent<CanvasGroup>();
+        }
+
         panel.SetActive(false);
         for (int i = 0; i < lanes.Length && i < keys.Length; i++)
             MakeKeyLabel(lanes[i], keys[i]);
     }
 
-    // 판정선 아래에 눌러야 하는 키 표시
     private void MakeKeyLabel(RectTransform lane, KeyCode key)
     {
         GameObject go = new GameObject("Key", typeof(RectTransform));
@@ -111,8 +125,29 @@ public class KTH_RhythmGame : MonoBehaviour
         MakeChart(count);
 
         if (judgeText != null) judgeText.text = "";
-        panel.SetActive(true);
-        playing = true;
+        for (Transform t = panel.transform; t != null && !t.gameObject.activeInHierarchy; t = t.parent)
+            t.gameObject.SetActive(true);
+        playing = false;
+
+        seq?.Kill();
+        judgeLine.DOKill();
+        group.alpha = 0f;
+        panel.transform.localScale = panelScale * 0.9f;
+        judgeLine.localScale = new Vector3(0f, judgeScale.y, judgeScale.z);
+
+        seq = DOTween.Sequence().SetLink(panel).SetUpdate(true);
+        seq.Append(group.DOFade(1f, introTime));
+        seq.Join(panel.transform.DOScale(panelScale, introTime).SetEase(Ease.OutBack));
+
+        for (int i = 0; i < laneGroups.Length; i++)
+        {
+            laneGroups[i].alpha = 0f;
+            seq.Insert(introTime * 0.5f + i * laneDelay, laneGroups[i].DOFade(1f, 0.2f));
+        }
+
+        float lineAt = introTime * 0.5f + laneGroups.Length * laneDelay;
+        seq.Insert(lineAt, judgeLine.DOScale(judgeScale, 0.25f).SetEase(Ease.OutCubic));
+        seq.OnComplete(() => playing = true);
     }
 
     private void MakeChart(int count)
@@ -210,7 +245,6 @@ public class KTH_RhythmGame : MonoBehaviour
 
             if (n.type == NoteType.Shift && !n.shifted && left <= 2f)
             {
-                // 옆 레인으로 옮기고, 원래 레인 위치에서 미끄러져 오게 출발 x를 기억
                 n.shifted = true;
                 n.shiftStart = timer;
                 n.shiftFromX = lanes[n.shiftTo].InverseTransformPoint(lanes[n.lane].position).x;
@@ -221,7 +255,6 @@ public class KTH_RhythmGame : MonoBehaviour
             if (n.holding) Hold(n);
             else if (timer > n.time + goodWindow)
             {
-                // 남은 판정 전부 미스
                 int left2 = n.type == NoteType.Hold ? 2 : n.hp;
                 for (int k = 0; k < left2; k++) Grade(n.lane, 2);
                 Finish(n);
@@ -259,7 +292,6 @@ public class KTH_RhythmGame : MonoBehaviour
             return;
         }
 
-        // 레인 바꾼 직후엔 원래 레인에서 옆으로 미끄러져 옴
         float x = 0f;
         if (n.shifted)
         {
@@ -269,7 +301,6 @@ public class KTH_RhythmGame : MonoBehaviour
         n.rt.localPosition = new Vector3(x, head, 0);
     }
 
-    // 남은 박자 수를 칸으로 바꿈. 박자 직전 hopTime 동안 부드럽게(천천히 출발해서 살살 멈춤) 내려와서 정박에 딱 칸에 닿음
     private float Y(int lane, float beatsLeft)
     {
         float f = Mathf.Floor(beatsLeft);
@@ -283,7 +314,6 @@ public class KTH_RhythmGame : MonoBehaviour
         return Mathf.LerpUnclamped(line, top, step / fallBeats);
     }
 
-    // 0~1 이징 (처음과 끝이 느림)
     private static float Smooth(float t)
     {
         t = Mathf.Clamp01(t);
@@ -308,7 +338,7 @@ public class KTH_RhythmGame : MonoBehaviour
         {
             case NoteType.Double:
                 target.hp--;
-                if (target.hp > 0) target.time += 2f * beatLen; // 2칸 튕겨 올라감
+                if (target.hp > 0) target.time += 2f * beatLen;
                 else Finish(target);
                 break;
             case NoteType.Hold:
@@ -336,7 +366,6 @@ public class KTH_RhythmGame : MonoBehaviour
         }
     }
 
-    // 0 퍼펙트, 1 굿, 2 미스
     private void Grade(int lane, int grade)
     {
         if (grade == 0) perfect++;
@@ -380,7 +409,16 @@ public class KTH_RhythmGame : MonoBehaviour
     private void End()
     {
         playing = false;
-        panel.SetActive(false);
-        onEnd?.Invoke(perfect, good, miss);
+
+        seq?.Kill();
+        seq = DOTween.Sequence().SetLink(panel).SetUpdate(true)
+            .Append(group.DOFade(0f, introTime))
+            .Join(panel.transform.DOScale(panelScale * 1.05f, introTime).SetEase(Ease.InQuad))
+            .OnComplete(() =>
+            {
+                panel.SetActive(false);
+                panel.transform.localScale = panelScale;
+                onEnd?.Invoke(perfect, good, miss);
+            });
     }
 }

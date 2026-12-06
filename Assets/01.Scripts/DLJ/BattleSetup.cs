@@ -7,6 +7,7 @@ public class BattleSetup : MonoBehaviour
     private TurnManager TurnManager => TurnManager.Instance;
     [SerializeField] private BattleUnit enemy;
     [SerializeField] private BattleTutorialView tutorialView;
+    [SerializeField] private EnemyHealthBar enemyHealthBar;
 
     private void Start()
     {
@@ -49,6 +50,7 @@ public class BattleSetup : MonoBehaviour
             TurnManager.BeforeEnemyAttack = tutorialView.PlayParryLeadIn;
             TurnManager.AfterEnemyTurn = tutorialView.PlayFirstTurnEnd;
         }
+        if (enemy != null && enemyHealthBar != null) enemyHealthBar.Bind(enemy.HealthCompo);
         TurnManager.AddTurn(enemy);
         TurnManager.StartTurn();
     }

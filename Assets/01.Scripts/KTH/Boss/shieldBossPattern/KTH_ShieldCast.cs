@@ -9,10 +9,12 @@ public class KTH_ShieldCast : MonoBehaviour
     private Animator animator;
 
     private SpriteRenderer sr;
+
+    [SerializeField] private float hitPause = 0.22f;
     
-    private readonly int ThrowHash = Animator.StringToHash("IsThrow");
-    private readonly int HitHash = Animator.StringToHash("IsThrowHit");
-    private readonly int HitEnd = Animator.StringToHash("IsEnd");
+    private static readonly int IdleState = Animator.StringToHash("Idle");
+    private static readonly int ThrowStartState = Animator.StringToHash("Throw_Start");
+    private static readonly int ThrowHitState = Animator.StringToHash("Throw_Hit");
     
     private void Awake()
     {
@@ -22,20 +24,17 @@ public class KTH_ShieldCast : MonoBehaviour
     }
     
     public void Throw(KTH_Boss boss, KTH_AttackBundle bundle, float flyDuration, float returnDuration,
-        int count, Action onComplete = null)
+        int count, Action onComplete = null, Action onEachThrow = null)
     {
-        animator.ResetTrigger(HitEnd);
-        animator.SetTrigger(ThrowHash);
-        ThrowOnce(boss, bundle, flyDuration, returnDuration, count, count, onComplete);
+        ThrowOnce(boss, bundle, flyDuration, returnDuration, count, count, onComplete, onEachThrow);
     }
 
     private void ThrowOnce(KTH_Boss boss, KTH_AttackBundle bundle, float flyDuration, float returnDuration,
-        int total, int remaining, Action onComplete)
+        int total, int remaining, Action onComplete, Action onEachThrow)
     {
         sr.flipX = false;
         if (remaining <= 0)
         {
-            animator.SetTrigger(HitEnd);
             onComplete?.Invoke();
             return;
         }
@@ -47,7 +46,7 @@ public class KTH_ShieldCast : MonoBehaviour
             if (!returned || !parried.HasValue) return;
 
             int nextRemaining = parried.Value ? remaining - 1 : 0;
-            ThrowOnce(boss, bundle, flyDuration, returnDuration, total, nextRemaining, onComplete);
+            ThrowOnce(boss, bundle, flyDuration, returnDuration, total, nextRemaining, onComplete, onEachThrow);
         }
 
         Action hit = KTH_Throw.Judge(boss, bundle, transform.position, total, result =>
@@ -56,16 +55,20 @@ public class KTH_ShieldCast : MonoBehaviour
             NextIfReady();
         });
 
+        animator.Play(ThrowStartState, 0, 0f);
+        onEachThrow?.Invoke();
+
         tween?.Kill();
         tween = KTH_Throw.Throw(transform, boss.target, flyDuration, () =>
         {
-            animator.SetTrigger(HitHash);
+            animator.Play(ThrowHitState, 0, 0f);
             hit();
-            Return(returnDuration, () =>
+            tween = DOVirtual.DelayedCall(hitPause, () => Return(returnDuration, () =>
             {
+                animator.Play(IdleState, 0, 0f);
                 returned = true;
                 NextIfReady();
-            });
+            }), false).SetLink(gameObject);
         }).SetLink(gameObject);
     }
 

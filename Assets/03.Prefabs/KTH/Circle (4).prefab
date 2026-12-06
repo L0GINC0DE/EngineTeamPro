@@ -21,14 +21,14 @@ GameObject:
   - component: {fileID: 2210414511909956384}
   - component: {fileID: 7578050043615036124}
   - component: {fileID: 3663983259573380044}
-  - component: {fileID: 4076992370853100337}
+  - component: {fileID: 5725484486794556938}
   m_Layer: 0
   m_Name: Circle (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8564328580235768619
 Transform:
   m_ObjectHideFlags: 0
@@ -119,6 +119,7 @@ MonoBehaviour:
   OnHitEvent:
     m_PersistentCalls:
       m_Calls: []
+  runningHitInvulnerabilitySeconds: 1
   maxHealth: 50
   currentHealth: 0
   hitEffect: {fileID: 11400000, guid: b7a909b72b8073a4d9707441e680441d, type: 2}
@@ -142,6 +143,13 @@ MonoBehaviour:
   useManagedTurns: 0
   randomOrder: 1
   noRepeat: 1
+  absorbOnDeath: 0
+  deathOrbColor: {r: 1, g: 1, b: 1, a: 1}
+  deathOrbSize: 1.2
+  morphDuration: 0.45
+  jumpPower: 3
+  jumpDuration: 0.7
+  absorbDuration: 0.2
 --- !u!114 &1534210141160394350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,6 +172,13 @@ MonoBehaviour:
   useManagedTurns: 0
   randomOrder: 1
   noRepeat: 1
+  absorbOnDeath: 0
+  deathOrbColor: {r: 1, g: 1, b: 1, a: 1}
+  deathOrbSize: 1.2
+  morphDuration: 0.45
+  jumpPower: 3
+  jumpDuration: 0.7
+  absorbDuration: 0.2
 --- !u!114 &4705234747338858172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -379,7 +394,7 @@ MonoBehaviour:
     hitMask:
       serializedVersion: 2
       m_Bits: 4294967295
---- !u!95 &4076992370853100337
+--- !u!95 &5725484486794556938
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
