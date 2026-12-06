@@ -20,15 +20,15 @@ public abstract class PlayableUI : MonoBehaviour
 
     private static Sprite[] crackSprites;
     private Image crackOverlay;
-    private CooldownLockView_DLJ cooldownOverlay;
+    private CooldownLockView cooldownOverlay;
     private readonly Dictionary<Graphic, Color> colorsBeforeCooldown = new();
     private int cooldownStartsOnTurn;
     private int cooldownUntilTurn;
     private bool showingCooldown;
     private bool hasShownCooldown;
     private bool originalCooldownInteractable;
-    private PlayerUIFocusOutline_DLJ focusOutline;
-    private PlayerUIFocusOutline_DLJ additionalFocusOutline;
+    private PlayerUIFocusOutline focusOutline;
+    private PlayerUIFocusOutline additionalFocusOutline;
     private CanvasGroup selectionGroup;
     private float? originalSelectionAlpha;
     private Navigation? originalNavigation;
@@ -55,7 +55,7 @@ public abstract class PlayableUI : MonoBehaviour
         }
 
         if (show && cooldownOverlay == null && transform is RectTransform target)
-            cooldownOverlay = CooldownLockView_DLJ.Create(target);
+            cooldownOverlay = CooldownLockView.Create(target);
 
         if (cooldownOverlay != null)
         {
@@ -99,7 +99,7 @@ public abstract class PlayableUI : MonoBehaviour
         UpdateFocusOutline(ref additionalFocusOutline, additionalFocusGraphic, color, material);
     }
 
-    private static void UpdateFocusOutline(ref PlayerUIFocusOutline_DLJ outline, Graphic graphic, Color? color, Material material)
+    private static void UpdateFocusOutline(ref PlayerUIFocusOutline outline, Graphic graphic, Color? color, Material material)
     {
         if (!color.HasValue)
         {
@@ -110,7 +110,7 @@ public abstract class PlayableUI : MonoBehaviour
         if (outline == null)
         {
             if (graphic == null) return;
-            outline = graphic.gameObject.AddComponent<PlayerUIFocusOutline_DLJ>();
+            outline = graphic.gameObject.AddComponent<PlayerUIFocusOutline>();
             outline.effectDistance = new Vector2(3f, 3f);
         }
 
@@ -155,7 +155,7 @@ public abstract class PlayableUI : MonoBehaviour
 
         if (crackSprites == null)
         {
-            crackSprites = Resources.LoadAll<Sprite>("DestructionCracks_DLJ");
+            crackSprites = Resources.LoadAll<Sprite>("DestructionCracks");
             Array.Sort(crackSprites, (a, b) => string.CompareOrdinal(a.name, b.name));
         }
         if (crackSprites.Length == 0) return;

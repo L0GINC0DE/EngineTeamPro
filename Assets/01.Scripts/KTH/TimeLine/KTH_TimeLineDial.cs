@@ -4,9 +4,9 @@ using UnityEngine.Playables;
 
 public class KTH_TimeLineDial : MonoBehaviour
 {
-    [SerializeField]private RPGDialogueSO_DLJ dialogue;
+    [SerializeField]private RPGDialogueSO dialogue;
 
-    [SerializeField]private RPGDialogueView_DLJ  view;
+    [SerializeField]private RPGDialogueView  view;
     [SerializeField]private GameObject dialogueWindow;
     private PlayableDirector pd;
 
@@ -22,7 +22,7 @@ public class KTH_TimeLineDial : MonoBehaviour
         ShowDialogue(dialogue);
     }
     
-    public void ShowDialogue(RPGDialogueSO_DLJ so)
+    public void ShowDialogue(RPGDialogueSO so)
     {
         if (!view.TryBeginDialogue(so))
         {

@@ -53,7 +53,7 @@ public class Parry : MonoBehaviour
         var appearance = player.GetComponentInChildren<PlayerAppearance>();
         if (appearance != null && appearance.Weapon != null &&
             appearance.Weapon.TryGetComponent(out SpriteRenderer weapon))
-            ParrySuccessOrb_DLJ.Spawn(weapon);
+            ParrySuccessOrb.Spawn(weapon);
     }
 
     protected virtual void Update()

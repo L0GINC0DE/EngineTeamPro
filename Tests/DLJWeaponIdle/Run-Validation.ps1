@@ -21,7 +21,7 @@ if ($Mode -eq 'ImportSheet') {
     $originalSword = Join-Path $repoPath 'Assets/02.Sprites/DLJ/Weapon/SwordAnimation.aseprite'
     Copy-Item -LiteralPath $originalSword,"$originalSword.meta" -Destination $spritePath -Force
 }
-foreach ($name in @('SwordIdle_DLJ.anim','PlayerWeapon_DLJ.controller')) {
+foreach ($name in @('SwordIdle.anim','PlayerWeapon.controller')) {
     $assetPath = Join-Path $repoPath "Assets/02.Sprites/DLJ/Weapon/$name"
     Copy-Item -LiteralPath $assetPath,"$assetPath.meta" -Destination $weaponPath -Force
 }

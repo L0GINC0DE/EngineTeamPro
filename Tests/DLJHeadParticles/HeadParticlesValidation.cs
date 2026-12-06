@@ -118,7 +118,7 @@ public static class HeadParticlesValidation
                 AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sprite, out string guid, out long id);
                 return "  - {fileID: " + id + ", guid: " + guid + ", type: 3}";
             }));
-            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/Sprites/Player/PlayerBody_DLJ.controller");
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/Sprites/Player/PlayerBody.controller");
             Check(controller != null, "Body Animator Controller is missing");
             var states = controller.layers[0].stateMachine.states;
             var binding = EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite");

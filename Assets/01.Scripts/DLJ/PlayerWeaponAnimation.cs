@@ -24,7 +24,7 @@ public sealed class PlayerWeaponAnimation : MonoBehaviour
     [SerializeField] private Animator swordSlashEffect;
     [SerializeField] private Transform hammerAttackPos;
     [SerializeField] private Animator hammerCrackEffect;
-    [SerializeField] private ActVoiceEffect_DLJ actVoiceEffect;
+    [SerializeField] private ActVoiceEffect actVoiceEffect;
     [SerializeField] private Animator restFlameEffect;
     [SerializeField] private UnityEvent onAttackShake = new();
     [SerializeField] private UnityEvent onAttackImpact = new();

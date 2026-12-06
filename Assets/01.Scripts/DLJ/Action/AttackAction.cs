@@ -43,8 +43,8 @@ public class AttackAction : IPlayerAction
     {
         if (target != null)
         {
-            if (!target.TryGetComponent(out BossHitShake_DLJ shake))
-                shake = target.gameObject.AddComponent<BossHitShake_DLJ>();
+            if (!target.TryGetComponent(out BossHitShake shake))
+                shake = target.gameObject.AddComponent<BossHitShake>();
             shake.StrengthenHit(TimedHitEffectMultiplier);
         }
 
@@ -60,7 +60,7 @@ public class AttackAction : IPlayerAction
     {
         if (!IsAttackActive(owner, target)) yield break;
 
-        owner.TryGetComponent(out BattleTutorialView_DLJ tutorial);
+        owner.TryGetComponent(out BattleTutorialView tutorial);
         if (tutorial != null && tutorial.HasTutorial)
         {
             yield return tutorial.PlayAttackLeadIn();
@@ -88,7 +88,7 @@ public class AttackAction : IPlayerAction
                 lastPress = Time.timeAsDouble;
         }
 
-        using (var ring = new AttackTimingRing_DLJ(target.transform))
+        using (var ring = new AttackTimingRing(target.transform))
         {
             bool ResolveImpact()
             {

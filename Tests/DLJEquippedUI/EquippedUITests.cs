@@ -252,7 +252,7 @@ public class EquippedUITests
         var enemyVisual = Make("Enemy visual", typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
         enemyVisual.transform.SetParent(enemy.transform, false);
         enemyVisual.transform.localPosition = Vector3.up * .6f;
-        var shake = enemy.gameObject.AddComponent<BossHitShake_DLJ>();
+        var shake = enemy.gameObject.AddComponent<BossHitShake>();
         var hitEffect = Make("Enemy hit effect", typeof(ParticleSystem));
         var ring = Make("Ring", typeof(SpriteRenderer));
         ring.transform.SetParent(hitEffect.transform, false);
@@ -335,12 +335,12 @@ public class EquippedUITests
             Assert.That(hitRing.color, Is.EqualTo(timedHit ? new Color(1f, 1f, 0f) : Color.white));
 
             Set(shake, "hitTime", Time.unscaledTimeAsDouble - .35d);
-            typeof(BossHitShake_DLJ).GetMethod("LateUpdate", Private).Invoke(shake, null);
+            typeof(BossHitShake).GetMethod("LateUpdate", Private).Invoke(shake, null);
             if (timedHit)
             {
                 Assert.That(Mathf.Abs(enemyVisual.transform.localPosition.x), Is.GreaterThan(.01f));
                 Set(shake, "hitTime", Time.unscaledTimeAsDouble - .46d);
-                typeof(BossHitShake_DLJ).GetMethod("LateUpdate", Private).Invoke(shake, null);
+                typeof(BossHitShake).GetMethod("LateUpdate", Private).Invoke(shake, null);
             }
             Assert.That(enemyVisual.transform.localPosition.x, Is.EqualTo(0f).Within(.001f));
         }
@@ -893,14 +893,14 @@ public class EquippedUITests
         Set(boss, "_target", player.transform);
         boss.EnableManagedTurns();
 
-        var tutorial = player.gameObject.AddComponent<BattleTutorialView_DLJ>();
+        var tutorial = player.gameObject.AddComponent<BattleTutorialView>();
         var speech = Make("Tutorial speech", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
         var label = Make("Tutorial text", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
         Set(tutorial, "speech", speech);
         Set(tutorial, "hintText", label);
         Set(tutorial, "displaySeconds", .15f);
 
-        var source = UnityEditor.AssetDatabase.LoadAssetAtPath<BattleTutorialSO_DLJ>("Assets/TutorialSO.asset");
+        var source = UnityEditor.AssetDatabase.LoadAssetAtPath<BattleTutorialSO>("Assets/TutorialSO.asset");
         Assert.That(source, Is.Not.Null);
         var fixture = Object.Instantiate(source);
         owned.Add(fixture);
@@ -910,7 +910,7 @@ public class EquippedUITests
         const string cautionHint = "그러니 더더욱 신중히 선택하자";
         Set(fixture, "attackTimingHints", new List<string> { attackHint });
         Set(fixture, "parryTimingHints", new List<string> { parryHint });
-        var tutorialType = typeof(BattleTutorialView_DLJ);
+        var tutorialType = typeof(BattleTutorialView);
         var progress = Activator.CreateInstance(tutorialType.GetNestedType("Progress", BindingFlags.NonPublic), true);
         Set(progress, "NextTurnStartHint", 16);
         tutorialType.GetMethod("SetTutorial", Private).Invoke(tutorial, new[] { fixture, progress });
@@ -1031,9 +1031,9 @@ public class EquippedUITests
 
         var panel = Make("Player Stats", typeof(RectTransform), typeof(CanvasGroup));
         var canvasGroup = panel.GetComponent<CanvasGroup>();
-        var stats = panel.AddComponent<PlayerStatsView_DLJ>();
+        var stats = panel.AddComponent<PlayerStatsView>();
         panel.SetActive(false);
-        var showStats = typeof(PlayerStatsView_DLJ).GetMethod("SetVisible", Private);
+        var showStats = typeof(PlayerStatsView).GetMethod("SetVisible", Private);
         var showBody = typeof(PlayerAppearance).GetMethod("ShowFocusedBody", Private);
 
         showStats.Invoke(stats, new object[] { true });
@@ -1097,7 +1097,7 @@ public class EquippedUITests
         Set(manager, "player", player);
         Set(manager, "buttonGroup", palette.GetComponent<CanvasGroup>());
         Set(manager, "firstSelectedButton", body.GetComponent<Button>());
-        var view = panel.AddComponent<PlayerStatsView_DLJ>();
+        var view = panel.AddComponent<PlayerStatsView>();
         Set(view, "attackValue", attack);
         Set(view, "defenseValue", defense);
         Set(view, "utilityValue", utility);
@@ -1555,7 +1555,7 @@ public class EquippedUITests
         Set(manager, "buttonGroup", row.GetComponent<CanvasGroup>());
         Set(manager, "firstSelectedButton", attack.GetComponent<Button>());
         Set(manager, "focusOutlineMaterial", outlineMaterial);
-        var focusUIShader = Shader.Find("UI/DLJ/UIFocusOutlineCanvas_DLJ");
+        var focusUIShader = Shader.Find("UI/DLJ/UIFocusOutlineCanvas");
         Assert.That(focusUIShader, Is.Not.Null);
         Set(manager, "focusUIShader", focusUIShader);
         var attackImage = attack.GetComponent<Image>();

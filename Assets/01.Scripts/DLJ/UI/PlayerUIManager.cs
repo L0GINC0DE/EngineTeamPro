@@ -29,7 +29,7 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private Selectable firstSelectedButton;
     [SerializeField] private Material focusOutlineMaterial;
     [SerializeField] private Shader focusUIShader;
-    [SerializeField] private PlayerStatsView_DLJ statsView;
+    [SerializeField] private PlayerStatsView statsView;
 
     [Header("전투 대사")]
     [SerializeField] private TextBarUI dialogue;
@@ -51,9 +51,9 @@ public class PlayerUIManager : MonoBehaviour
     private Material focusUIMaterial;
 
     private PlayerAppearance playerAppearance;
-    private BattleTutorialView_DLJ tutorial;
-    private PlayerSelectionArrow_DLJ focusArrow;
-    private PlayerSelectionArrow_DLJ selectionArrow;
+    private BattleTutorialView tutorial;
+    private PlayerSelectionArrow focusArrow;
+    private PlayerSelectionArrow selectionArrow;
     private readonly List<SpriteRenderer> enemySprites = new();
 
     private bool CanSelect => isActiveAndEnabled && player != null && player.CanAct
@@ -213,7 +213,7 @@ public class PlayerUIManager : MonoBehaviour
 
         if (focusArrow != null && (preview == null || focusArrow.Target != preview)) RemoveArrow(ref focusArrow);
         if (focusArrow == null && preview != null && ui != null)
-            focusArrow = PlayerSelectionArrow_DLJ.Create(ui, preview, actionColor,
+            focusArrow = PlayerSelectionArrow.Create(ui, preview, actionColor,
                 targetsEnemy ? player.transform : null, playerAppearance != null ? playerAppearance.BodyRenderer : null);
     }
 
@@ -240,7 +240,7 @@ public class PlayerUIManager : MonoBehaviour
         UpdateSelectionAppearance();
     }
 
-    private static void RemoveArrow(ref PlayerSelectionArrow_DLJ arrow)
+    private static void RemoveArrow(ref PlayerSelectionArrow arrow)
     {
         if (arrow == null) return;
         arrow.gameObject.SetActive(false);
@@ -306,7 +306,7 @@ public class PlayerUIManager : MonoBehaviour
             {
                 playerAppearance.ShowBody(ui.UISo.uiType);
                 playerAppearance.PlayBodyConfirmPulse();
-                selectionArrow = PlayerSelectionArrow_DLJ.Create(ui, playerAppearance.BodyRenderer);
+                selectionArrow = PlayerSelectionArrow.Create(ui, playerAppearance.BodyRenderer);
             }
             CurrentStep = SelectionStep.Weapon;
         }

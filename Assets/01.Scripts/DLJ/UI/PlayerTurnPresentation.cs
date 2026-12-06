@@ -37,7 +37,7 @@ public class PlayerTurnPresentation : MonoBehaviour
     private bool equipmentEntranceStarted;
     private TextBarUI dialogue;
     private Button dialogueButton;
-    private BattleTutorialView_DLJ openingTutorial;
+    private BattleTutorialView openingTutorial;
     private bool TextBarInPlace => textBar != null && textBar.parent == originalTextBarParent;
 
     private bool IsOpeningAnimation => isActiveAndEnabled && !openingComplete
@@ -63,7 +63,7 @@ public class PlayerTurnPresentation : MonoBehaviour
         if (buttonGroup == null) return;
         var canvas = buttonGroup.GetComponentInParent<Canvas>();
         if (canvas != null && canvas.rootCanvas.transform is RectTransform viewport)
-            equipmentEntrance = PlayerTurnUIEntrance_DLJ.Play(viewport, equipment, () => equipmentEntrance = null);
+            equipmentEntrance = PlayerTurnUIEntrance.Play(viewport, equipment, () => equipmentEntrance = null);
 
         if (IsEquipmentEntering && dialogue != null)
         {

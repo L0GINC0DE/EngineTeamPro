@@ -16,7 +16,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     [SerializeField] private List<PlayableUISO> ownedUI = new();
 
     public StageSO CurrentStage { get; private set; }
-    internal BattleTutorialView_DLJ.Progress TutorialProgress { get; private set; }
+    internal BattleTutorialView.Progress TutorialProgress { get; private set; }
     public bool IsUIUnlocked(UIType type) => ownedUI.Exists(ui => ui != null && ui.uiType == type);
 
     private int entryHP;
@@ -25,6 +25,8 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     private bool resumeTravel;
     private readonly Dictionary<PlayableUISO, int> owned = new();
     private SaveManager saveManager;
+    private AsyncOperation sceneLoad;
+    private bool restoreTimeOnLoad;
 
     private static bool continueRequested;
     public UIType EquippedUI { get; private set; } = UIType.HealthBar;
@@ -49,6 +51,24 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
         saveManager.Save();
     }
 
+#if UNITY_EDITOR
+    public bool CanSkipCurrentStage => Application.isPlaying && isActiveAndEnabled
+        && CurrentStage != null && sceneLoad != null && sceneLoad.isDone;
+
+    public void SkipCurrentStage()
+    {
+        if (!CanSkipCurrentStage) return;
+
+        StopAllCoroutines();
+        if (!resumeTravel) UnlockStageRewards(CurrentStage);
+        AdvanceStage();
+
+        Time.timeScale = 1f;
+        restoreTimeOnLoad = true;
+        StartCoroutine(RunStages());
+    }
+#endif
+
     private IEnumerator Start()
     {
         DontDestroyOnLoad(gameObject);
@@ -63,26 +83,53 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
         else saveManager.ResetData();
         continueRequested = false;
 
+        yield return RunStages();
+    }
+
+    private IEnumerator RunStages()
+    {
         for (; stageIndex < stages.Length;)
         {
             StageSO stage = stages[stageIndex];
             CurrentStage = stage;
             if (!resumeTravel)
             {
-                TutorialProgress = stage.Tutorial != null ? new BattleTutorialView_DLJ.Progress() : null;
+                TutorialProgress = stage.Tutorial != null ? new BattleTutorialView.Progress() : null;
                 yield return Battle(owned);
-                foreach (PlayableUISO reward in stage.rewards)
-                    if (reward != null && owned.TryAdd(reward, 0)) ownedUI.Add(reward);
+                UnlockStageRewards(stage);
                 resumeTravel = true;
                 saveManager.Save();
             }
             if (!string.IsNullOrEmpty(stage.travelScene))
                 yield return Travel();
-            resumeTravel = false;
-            stageIndex++;
-            saveManager.Save();
+            AdvanceStage();
         }
+        CurrentStage = null;
         Destroy(gameObject);
+    }
+
+    private void UnlockStageRewards(StageSO stage)
+    {
+        foreach (PlayableUISO reward in stage.rewards)
+            if (reward != null && owned.TryAdd(reward, 0)) ownedUI.Add(reward);
+    }
+
+    private void AdvanceStage()
+    {
+        resumeTravel = false;
+        stageIndex++;
+        saveManager.Save();
+    }
+
+    private IEnumerator LoadScene(string sceneName)
+    {
+        sceneLoad = SceneManager.LoadSceneAsync(sceneName);
+        yield return sceneLoad;
+        if (restoreTimeOnLoad)
+        {
+            restoreTimeOnLoad = false;
+            Time.timeScale = 1f;
+        }
     }
 
     public void Save(SaveData data)
@@ -110,8 +157,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
         if (stacks == null) return;
 
         for (int i = 0; i < stageIndex + (resumeTravel && stageIndex < stages.Length ? 1 : 0); i++)
-            foreach (PlayableUISO reward in stages[i].rewards)
-                if (reward != null && owned.TryAdd(reward, 0)) ownedUI.Add(reward);
+            UnlockStageRewards(stages[i]);
 
         foreach (PlayableUISO ui in ownedUI)
             if (stacks.TryGetValue(ui.uiType, out int count)) owned[ui] = count;
@@ -126,7 +172,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     {
         while (true)
         {
-            yield return SceneManager.LoadSceneAsync(CurrentStage.battleScene);
+            yield return LoadScene(CurrentStage.battleScene);
             Player player = FindFirstObjectByType<Player>();
             HealthModule health = player.BattleUnit.HealthCompo;
             if (maxHP == 0) SaveHealth(health);
@@ -144,7 +190,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
             while (!turns.BattleEnded);
             if (!health.IsDead)
             {
-                if (player.TryGetComponent(out BattleTutorialView_DLJ tutorial) && tutorial.HasTutorial)
+                if (player.TryGetComponent(out BattleTutorialView tutorial) && tutorial.HasTutorial)
                     yield return tutorial.PlayVictory();
                 SaveHealth(health);
                 foreach (PlayableUI ui in battleUI)
@@ -159,7 +205,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     {
         while (true)
         {
-            yield return SceneManager.LoadSceneAsync(CurrentStage.travelScene);
+            yield return LoadScene(CurrentStage.travelScene);
             if (FindFirstObjectByType<RunPlayer>() is RunPlayer runner)
             {
                 PatternManager patterns = FindFirstObjectByType<PatternManager>();

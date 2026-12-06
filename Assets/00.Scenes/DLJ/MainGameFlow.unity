@@ -172,6 +172,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8b037d5f06af6e64a897aea217b5779b, type: 2}
   - {fileID: 11400000, guid: 25dc064a85d9fac4c873bb385949ce45, type: 2}
   - {fileID: 11400000, guid: 5cf6a582a54c00d4fbd39ef645bd6d6c, type: 2}
+  ownedUI: []
 --- !u!1 &746472916
 GameObject:
   m_ObjectHideFlags: 0

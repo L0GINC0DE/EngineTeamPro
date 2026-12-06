@@ -1735,7 +1735,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0e90b183b1844375bc728970bd874689, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsView_DLJ
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsView
   attackValue: {fileID: 64767933}
   defenseValue: {fileID: 35461453}
   utilityValue: {fileID: 1276548997}
@@ -4949,7 +4949,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 324ef4812ef848e480ec4d23ec0d9141, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BattleTutorialView_DLJ
+  m_EditorClassIdentifier: Assembly-CSharp::BattleTutorialView
   speech: {fileID: 810000000000000703}
   hintText: {fileID: 810000000000000707}
   speechFrames:

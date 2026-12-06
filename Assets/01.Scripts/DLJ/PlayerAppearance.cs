@@ -317,7 +317,7 @@ public class PlayerAppearance : MonoBehaviour
     private bool PrepareContourMaterial()
     {
         if (pulseMaterial != null) return true;
-        var shader = Resources.Load<Shader>("PlayerConfirmPulse_DLJ");
+        var shader = Resources.Load<Shader>("PlayerConfirmPulse");
         if (shader == null) return false;
         pulseMaterial = new Material(shader);
         return true;

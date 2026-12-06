@@ -13,7 +13,7 @@ public static class DLJ_SwordIdleValidation
     const string Sheet = "Assets/02.Sprites/DLJ/SwordIdle_DLJ_RedParticles.png";
     const string Library = "Assets/02.Sprites/DLJ/PlayerBodyLibrary.asset";
     const string Work = ".utmp/DLJ_SwordIdleIntegration";
-    const string IdleClip = "Assets/02.Sprites/DLJ/Weapon/SwordIdle_DLJ.anim";
+    const string IdleClip = "Assets/02.Sprites/DLJ/Weapon/SwordIdle.anim";
     const string OriginalSwordGuid = "fb2360a96ab93e14f9a8b62ad114b226";
 
     static void Check(bool value, string message) { if (!value) throw new Exception(message); }

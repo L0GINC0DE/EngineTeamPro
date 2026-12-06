@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 77d08ec2e36c4126a7223fdea62ad06d, type: 3}
   m_Name: TutorialSO
-  m_EditorClassIdentifier: Assembly-CSharp::BattleTutorialSO_DLJ
+  m_EditorClassIdentifier: Assembly-CSharp::BattleTutorialSO
   turnStartHints:
   - "\uC5EC\uAE34 \uC5B4\uB514\uC9C0?\n\uC6D0\uB798 \uC788\uB358 \uCC28\uC6D0\uC740
     \uC544\uB2CC\uAC83 \uAC19\uC740\uB370..."

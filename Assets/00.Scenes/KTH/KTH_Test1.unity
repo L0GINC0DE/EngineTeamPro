@@ -436,6 +436,7 @@ MonoBehaviour:
   OnHitEvent:
     m_PersistentCalls:
       m_Calls: []
+  runningHitInvulnerabilitySeconds: 1
   maxHealth: 50
   currentHealth: 0
   hitEffect: {fileID: 11400000, guid: b7a909b72b8073a4d9707441e680441d, type: 2}
@@ -627,10 +628,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6901f47fc5d3a3e47b6a27d82740f8c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTH_PlayerTurnAttack
-  boss: {fileID: 1861913616}
-  attackKey: 113
-  damage: 40
-  endTurnAfterAttack: 1
 --- !u!1 &1204945006
 GameObject:
   m_ObjectHideFlags: 0
@@ -708,18 +705,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Circle (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 2943675990633634669, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541428142897615676, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.186
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541428142897615676, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.768
-      objectReference: {fileID: 0}
     - target: {fileID: 4936837781155003418, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6
@@ -760,10 +745,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5410965498571914575, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 287005816931530472, guid: a4341a3b1baf430aaaead35fcc66d49b, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -774,17 +755,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1551209110663627426, guid: 313977a48ab108b4792f8572c2865128, type: 3}
   m_PrefabInstance: {fileID: 1493481498933894140}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1861913616 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3326089356166625264, guid: 313977a48ab108b4792f8572c2865128, type: 3}
-  m_PrefabInstance: {fileID: 1493481498933894140}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1858035599}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6341fe838c84f744b65236e0a481d3f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KTH_Boss
 --- !u!114 &1861913625 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4705234747338858172, guid: 313977a48ab108b4792f8572c2865128, type: 3}

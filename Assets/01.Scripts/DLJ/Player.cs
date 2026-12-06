@@ -17,7 +17,7 @@ public class Player : MonoBehaviour
     public PlayableUI WeaponUI { get; private set; }
     private TurnManager turnManager;
     private HealthModule health;
-    private BossHitShake_DLJ hitShake;
+    private BossHitShake hitShake;
     private float baseParryWindowScale;
     private bool IsDamagingParry => TryGetComponent(out KTH_ParryModule parry) && parry.IsResolvingDamagingParry;
     internal bool IsOwnTurn => turnManager != null && turnManager.IsPlayerTurn && turnManager.CurrentUnit == BattleUnit;
@@ -34,7 +34,7 @@ public class Player : MonoBehaviour
         baseParryWindowScale = DefenseStats.timingWindowScale;
         turnManager = TurnManager.Instance;
         health = GetComponent<HealthModule>();
-        if (!TryGetComponent(out hitShake)) hitShake = gameObject.AddComponent<BossHitShake_DLJ>();
+        if (!TryGetComponent(out hitShake)) hitShake = gameObject.AddComponent<BossHitShake>();
     }
 
     private void OnEnable() => health.OnHitEvent.AddListener(PlayDamageRing);

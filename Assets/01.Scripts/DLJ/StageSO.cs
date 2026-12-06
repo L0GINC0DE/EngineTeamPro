@@ -10,7 +10,7 @@ public sealed class StageSO : ScriptableObject
 
     public string travelScene = string.Empty;
 
-    [SerializeField] private BattleTutorialSO_DLJ tutorial;
+    [SerializeField] private BattleTutorialSO tutorial;
 
-    public BattleTutorialSO_DLJ Tutorial => tutorial;
+    public BattleTutorialSO Tutorial => tutorial;
 }

@@ -14,3 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Sounds:
   - {fileID: 11400000, guid: a0e4c673edf39b54f8fbbe34a7333852, type: 2}
+  - {fileID: 11400000, guid: 8b52ec70824e5a04e91b689d92654933, type: 2}
+  - {fileID: 11400000, guid: 87d2d59713b077146b674143be68583b, type: 2}
+  - {fileID: 11400000, guid: afcd50225901a4d4d98aeed3c51fc899, type: 2}
+  - {fileID: 11400000, guid: 38ab6f01b5ba24c4ca1d61531a74bc78, type: 2}
+  - {fileID: 11400000, guid: 2c9a2461b55542d44813f256cdfc9149, type: 2}

@@ -6,7 +6,7 @@ public class BattleSetup : MonoBehaviour
 {
     private TurnManager TurnManager => TurnManager.Instance;
     [SerializeField] private BattleUnit enemy;
-    [SerializeField] private BattleTutorialView_DLJ tutorialView;
+    [SerializeField] private BattleTutorialView tutorialView;
 
     private void Start()
     {
@@ -35,8 +35,8 @@ public class BattleSetup : MonoBehaviour
             if (enemy.TryGetComponent(out KTH_Boss managedBoss))
                 managedBoss.EnableManagedTurns();
 
-            if ((managedBoss != null || enemy.type == UnitType.Boss) && !enemy.TryGetComponent<BossHitShake_DLJ>(out _))
-                enemy.gameObject.AddComponent<BossHitShake_DLJ>();
+            if ((managedBoss != null || enemy.type == UnitType.Boss) && !enemy.TryGetComponent<BossHitShake>(out _))
+                enemy.gameObject.AddComponent<BossHitShake>();
         }
         if (tutorialView != null && stage != null && stage.Tutorial != null)
         {
