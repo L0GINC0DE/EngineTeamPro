@@ -22,6 +22,8 @@ namespace _01.Scripts.TAE.Combat.Patterns
         [SerializeField, Range(0.5f, 1f)] private float wallSpeedMultiplier = 0.75f;
         [SerializeField, Min(2)] private int multiFireballTargets = 3;
         [SerializeField] private bool enhancedExplosion;
+        [SerializeField] private Sprite[] beamBody;
+        [SerializeField] private Sprite[] beamTip;
 
         public override IEnumerator Execute(PatternRunner runner)
         {
@@ -97,7 +99,15 @@ namespace _01.Scripts.TAE.Combat.Patterns
             Bullet projectile = runner.SpawnBullet(fire, origin, target - origin);
             projectile?.OnTravelComplete(Vector2.Distance(origin, target), point =>
             {
-                runner.SpawnBullet(explosion, point);
+                Bullet blast = runner.SpawnBullet(explosion, point);
+                if (blast != null)
+                {
+                    foreach (ParticleSystem effect in blast.GetComponentsInChildren<ParticleSystem>())
+                    {
+                        effect.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+                        effect.Play(false);
+                    }
+                }
                 if (!enhancedExplosion) return;
 
                 for (int i = 0; i < 8; i++)
@@ -107,22 +117,71 @@ namespace _01.Scripts.TAE.Combat.Patterns
 
         private IEnumerator RunPillar(PatternRunner runner)
         {
+            if (beamBody == null || beamBody.Length == 0 || beamTip == null || beamTip.Length != beamBody.Length)
+                yield break;
+
+            const float beamWidth = 0.50f;
             float viewportX = Random.Range(0.15f, 0.85f);
             Vector2 bottom = runner.ViewportPoint(viewportX, 0.15f);
             Vector2 top = runner.ViewportPoint(viewportX, 0.85f);
             SpriteRenderer warning = runner.CreateMarker((top + bottom) * 0.5f,
-                new Vector2(0.33f, top.y - bottom.y), new Color(1f, 0.4f, 0.1f, 0.4f));
+                new Vector2(beamWidth, top.y - bottom.y), new Color(1f, 0.4f, 0.1f, 0.28f));
             yield return new WaitForSeconds(0.55f);
             Destroy(warning.gameObject);
 
             bool fromTop = Random.value < 0.5f;
             Vector2 origin = fromTop ? top : bottom;
-            Vector2 direction = fromTop ? Vector2.down : Vector2.up;
-            for (int i = 0; i < 6 && runner.CanSpawn; i++)
+            Vector2 end = fromTop ? bottom : top;
+            const float trailTime = 0.18f;
+            float duration = 2.7f * pillarStepInterval;
+
+            var beam = new GameObject("Fire Pillar Beam");
+            beam.transform.SetParent(runner.transform, false);
+            Destroy(beam, duration + trailTime + 0.1f);
+            beam.transform.rotation = Quaternion.Euler(0f, 0f, fromTop ? -90f : 90f);
+            SpriteRenderer body = CreateBeamSprite(beam.transform, "Beam Body", 2);
+            SpriteRenderer tip = CreateBeamSprite(beam.transform, "Beam Sparks", 3);
+            tip.transform.localScale = Vector3.one * 0.55f;
+            RunPlayer player = FindFirstObjectByType<RunPlayer>();
+            CircleCollider2D hurtbox = player != null ? player.GetComponentInChildren<CircleCollider2D>() : null;
+            float start = Time.time;
+
+            while (runner.CanSpawn)
             {
-                runner.SpawnBullet(explosion, origin + direction * ((top.y - bottom.y) * i / 5f));
-                yield return new WaitForSeconds(pillarStepInterval);
+                float elapsed = Time.time - start;
+                if (elapsed >= duration + trailTime) break;
+                Vector2 head = Vector2.Lerp(origin, end, elapsed / duration);
+                Vector2 tail = Vector2.Lerp(origin, end, (elapsed - trailTime) / duration);
+                Vector2 center = (head + tail) * 0.5f;
+                float length = Mathf.Abs(head.y - tail.y);
+                int frame = (int)(elapsed * 20f) % beamBody.Length;
+                body.sprite = beamBody[frame];
+                body.transform.position = center;
+                body.transform.localScale = new Vector3(length / body.sprite.bounds.size.x, beamWidth / body.sprite.bounds.size.y, 1f);
+                tip.sprite = beamTip[frame];
+                tip.transform.position = head;
+                tip.color = new Color(1f, 1f, 1f, Mathf.Clamp01(length / beamWidth));
+
+                if (length > 0f && hurtbox != null && hurtbox.isActiveAndEnabled)
+                {
+                    Bounds bounds = hurtbox.bounds;
+                    Vector2 closest = new(
+                        Mathf.Clamp(bounds.center.x, center.x - beamWidth * 0.5f, center.x + beamWidth * 0.5f),
+                        Mathf.Clamp(bounds.center.y, center.y - length * 0.5f, center.y + length * 0.5f));
+                    if (((Vector2)bounds.center - closest).sqrMagnitude <= bounds.extents.x * bounds.extents.x)
+                        player.ApplyDamage(1, Vector2.zero);
+                }
+                yield return null;
             }
+            Destroy(beam);
+        }
+
+        private static SpriteRenderer CreateBeamSprite(Transform parent, string name, int order)
+        {
+            var sprite = new GameObject(name).AddComponent<SpriteRenderer>();
+            sprite.transform.SetParent(parent, false);
+            sprite.sortingOrder = order;
+            return sprite;
         }
 
         private IEnumerator RunBranches(PatternRunner runner)

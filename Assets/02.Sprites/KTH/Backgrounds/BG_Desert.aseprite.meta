@@ -36,7 +36,7 @@ ScriptedImporter:
     spriteMeshType: 1
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
-    spritePixelsToUnits: 16
+    spritePixelsToUnits: 32
     spriteBorder: {x: 0, y: 0, z: 0, w: 0}
     spriteGenerateFallbackPhysicsShape: 0
     generateCubemap: 6
@@ -74,7 +74,7 @@ ScriptedImporter:
   previousAsepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
-    layerImportMode: 1
+    layerImportMode: 0
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
@@ -89,7 +89,7 @@ ScriptedImporter:
   asepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
-    layerImportMode: 1
+    layerImportMode: 0
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
@@ -106,7 +106,7 @@ ScriptedImporter:
   textureAssetName: 
   singleSpriteImportData: []
   animatedSpriteImportData:
-  - name: BG_Desert
+  - name: Dusk Sky
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -116,9 +116,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 192
-      height: 108
-    spriteID: e112a6e79a5dbae4592013eb96abf1af
+      width: 384
+      height: 216
+    spriteID: 8c09fd05a242d324b9636b5731996582
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -127,30 +127,122 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
+  - name: Mesa Silhouettes
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 228
+      width: 384
+      height: 122
+    spriteID: 72809d78e199a9a489b54dcbc26f49d4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 228}
+  - name: Dunes and Cacti
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 358
+      width: 384
+      height: 58
+    spriteID: 7fb99a48c6de81b41a1f263a23c9aa81
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 358}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 3445846991
+      value0: 465965326
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: BG_Desert
-    layerFlags: 0
+    name: Dusk Sky
+    layerFlags: 3
     layerType: 0
     blendMode: 0
     cells:
-    - name: BG_Desert
+    - name: Dusk Sky
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 192
-        height: 108
-      spriteId: e112a6e79a5dbae4592013eb96abf1af
+        width: 384
+        height: 216
+      spriteId: 8c09fd05a242d324b9636b5731996582
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 1
+    uuid:
+      value0: 1263352861
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Mesa Silhouettes
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Mesa Silhouettes
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 72809d78e199a9a489b54dcbc26f49d4
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 2
+    uuid:
+      value0: 1253156630
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Dunes and Cacti
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Dunes and Cacti
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      spriteId: 7fb99a48c6de81b41a1f263a23c9aa81
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -160,5 +252,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 192, y: 108}
-  previousTextureSize: {x: 256, y: 128}
+  canvasSize: {x: 384, y: 216}
+  previousTextureSize: {x: 512, y: 512}

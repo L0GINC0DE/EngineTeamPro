@@ -39,6 +39,7 @@ namespace _01.Scripts.TAE.Players
         }
 
         public bool IsCharging => chargingSkill != null;
+        public bool IsReady => ParryCharge == MaxCharge && !IsLocked && selectedSkill != null;
         public bool IsSustaining => onStopSustained != null;
         public bool IsUsingSkill => IsCharging || IsSustaining;
         public float ChargeProgress => IsCharging

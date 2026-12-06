@@ -12,6 +12,7 @@ namespace _01.Scripts.TAE.Combat
         [SerializeField, Min(1)] protected int damage = 1;
         [SerializeField, Min(0.1f)] private float lifetime = 5f;
         [SerializeField] private Sprite[] flightFrames = Array.Empty<Sprite>();
+        [SerializeField] private bool showEntryTrail;
 
         [Header("Optional vertical growth")]
         [SerializeField, Min(0f)] private float growthSeconds;
@@ -19,6 +20,7 @@ namespace _01.Scripts.TAE.Combat
 
         private Vector3 startingScale;
         private SpriteRenderer flightRenderer;
+        private TrailRenderer entryTrail;
 
         public GameObject GameObject => gameObject;
         public bool IsParryable => CanParry && !spent;
@@ -44,6 +46,11 @@ namespace _01.Scripts.TAE.Combat
             onArrival = null;
             impactOnly = false;
             lifeTimer = lifetime;
+            if (entryTrail != null)
+            {
+                entryTrail.emitting = false;
+                entryTrail.Clear();
+            }
             if (flightFrames.Length > 0)
             {
                 if (flightRenderer == null) flightRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -134,7 +141,15 @@ namespace _01.Scripts.TAE.Combat
                 transform.localScale = scale;
             }
 
-            Vector2 displacement = GetVelocity() * Time.fixedDeltaTime;
+            const float easeTime = 0.55f;
+            float step = Time.fixedDeltaTime;
+            float elapsed = lifetime - lifeTimer;
+            float t = Mathf.Clamp01(elapsed / easeTime);
+            float previous = Mathf.Clamp01((elapsed - step) / easeTime);
+            float launch = Mathf.Sqrt(t * (2f - t)) - Mathf.Sqrt(previous * (2f - previous));
+            Vector2 displacement = GetVelocity() * (step * 1.12f + launch * easeTime * 0.22f);
+            if (showEntryTrail)
+                UpdateEntryTrail(elapsed < 0.19f);
             if (onArrival != null)
                 displacement = Vector2.ClampMagnitude(displacement, travelRemaining);
             if (!impactOnly && damageCaster != null && damageCaster.CastProjectileDamage(displacement, damage))
@@ -154,6 +169,22 @@ namespace _01.Scripts.TAE.Combat
             impactOnly = false;
             arrived(transform.position);
             Consume();
+        }
+
+        private void UpdateEntryTrail(bool emitting)
+        {
+            if (entryTrail == null)
+            {
+                entryTrail = gameObject.AddComponent<TrailRenderer>();
+                entryTrail.sharedMaterial = GetComponentInChildren<SpriteRenderer>().sharedMaterial;
+                entryTrail.time = 0.075f;
+                entryTrail.minVertexDistance = 0.05f;
+                entryTrail.startWidth = 0.075f;
+                entryTrail.endWidth = 0f;
+                entryTrail.startColor = new Color(0.75f, 0.88f, 1f, 0.55f);
+                entryTrail.endColor = Color.clear;
+            }
+            entryTrail.emitting = emitting;
         }
     }
 }

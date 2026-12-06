@@ -111,6 +111,7 @@ MonoBehaviour:
   speed: 6.498333
   damage: 1
   lifetime: 5
+  showEntryTrail: 1
   destructible: 1
 --- !u!114 &100003
 MonoBehaviour:

@@ -106,14 +106,15 @@ namespace _01.Scripts.TAE.Players
             if (HealthCompo.IsDead || SkillCompo.IsUsingSkill || now < nextParryAt)
                 return;
 
-            bool success = attackHitBox.TryParry(transform.position);
+            bool success = attackHitBox.TryParry(transform.position, out Vector2 contact);
             nextParryAt = now + (success ? 0.20f : 0.35f);
             if (!success) return;
 
+            int previousCharge = SkillCompo.ParryCharge;
             SkillCompo.AddParryCharge();
             MoveCompo.SetTopDownBoostSpeed(boostedMoveSpeed);
             boostEndsAt = now + 1.5f;
-            playerAnimator?.PlayParrySwing();
+            playerAnimator?.PlayParrySwing(contact, SkillCompo.IsReady && previousCharge != SkillCompo.ParryCharge);
         }
 
         private void EndParryBoost()
