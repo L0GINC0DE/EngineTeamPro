@@ -601,7 +601,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -751,10 +751,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "CREDITS\n\n\uC81C\uC791\n\uC81C\uC791\uC9C4 \uC774\uB984\n\n\uAE30\uD68D\n\uB2F4\uB2F9\uC790
-    \uC774\uB984\n\n\uD504\uB85C\uADF8\uB798\uBC0D\n\uB2F4\uB2F9\uC790 \uC774\uB984\n\n\uC544\uD2B8
-    \xB7 \uC0AC\uC6B4\uB4DC\n\uB2F4\uB2F9\uC790 \uC774\uB984\n\n\uD568\uAED8\uD574
-    \uC8FC\uC2E0 \uBAA8\uB4E0 \uBD84\uB4E4"
+  m_text: "CREDITS\n\n\uAE30\uD68D\n\uB2F4\uB2F9\uC790 \uC774\uB984\n\uC774\uC0AC\uBB34\uC5D8,
+    \uC8FC\uB2E4\uB9BC\n\n\uD504\uB85C\uADF8\uB798\uBC0D\n\uB2F4\uB2F9\uC790 \uC774\uB984\n\uAD8C\uD0DC\uD604,
+    \uC8FC\uB2E4\uB9BC, \uAE40\uD0DC\uD638, \uC774\uC0AC\uBB34\uC5D8\n\n\uC544\uD2B8
+    \xB7 \uC0AC\uC6B4\uB4DC\n\uB2F4\uB2F9\uC790 \uC774\uB984\n\uC8FC\uB2E4\uB9BC,
+    \uAE40\uD0DC\uD638\n\n\uD568\uAED8\uD574 \uC8FC\uC2E0 \uBAA8\uB4E0 \uBD84\uB4E4"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1dac20f0d619a8b4fa11dde2e79ad8c4, type: 2}
   m_sharedMaterial: {fileID: -4095828540704574587, guid: 1dac20f0d619a8b4fa11dde2e79ad8c4, type: 2}
@@ -776,7 +777,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
