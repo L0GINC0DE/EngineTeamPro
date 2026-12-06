@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/00.Scenes/TAE/RunningRest.unity
     guid: 57a547f553ef4c3d913de84a8ae7df69
+  - enabled: 1
+    path: Assets/00.Scenes/KTH/RPGScene.unity
+    guid: 7d3e5b5511c864f46a41d103f73fec8d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -178060,8 +178060,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86b0b635eba998e8b9c1f706e24cadf3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTH_NextSceneSignal
-  _nextScene: {fileID: 102900000, guid: 1035a6846b06a184891c4f3232182f2f, type: 3}
-  _sceneName: KTH_Test1
+  _nextScene: {fileID: 102900000, guid: c0a07c56a39e42d4bd0f7be2538b2383, type: 3}
+  _sceneName: MainGameFlow
 --- !u!1 &917393414
 GameObject:
   m_ObjectHideFlags: 0

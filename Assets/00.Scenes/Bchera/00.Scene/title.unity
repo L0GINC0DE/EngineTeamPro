@@ -343,7 +343,8 @@ MonoBehaviour:
   settings: {fileID: 1398958862}
   continueButton: {fileID: 1527342469}
   font: {fileID: 11400000, guid: 1dac20f0d619a8b4fa11dde2e79ad8c4, type: 2}
-  newGameScene: MainGameFlow
+  newGameScene: Assets/00.Scenes/KTH/RPGScene.unity
+  continueScene: Assets/00.Scenes/DLJ/MainGameFlow.unity
   continueAvailable: 0
   newGameRequested:
     m_PersistentCalls:

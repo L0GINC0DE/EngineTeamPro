@@ -19,7 +19,9 @@ namespace Bchera.Editor
     {
         public const string SceneFolder = "Assets/00.Scenes/Bchera/00.Scene/";
         public const string PrefabPath = "Assets/03.Prefabs/Bchera/SettingsPanel.prefab";
-        private const string GameplayScene = "Assets/00.Scenes/DLJ/PlayerTest.unity";
+        private const string IntroScene = "Assets/00.Scenes/KTH/RPGScene.unity";
+        private const string GameplayScene = "Assets/00.Scenes/DLJ/MainGameFlow.unity";
+        private const string FirstBattleScene = "Assets/00.Scenes/DLJ/PlayerTest.unity";
         private static TMP_FontAsset Font => AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/02.Sprites/DLJ/Dialogue/Galmuri11 SDF.asset");
         private static readonly Color Background = new Color(.08f, .09f, .12f);
         private static readonly Color Surface = new Color(.18f, .20f, .25f);
@@ -116,7 +118,8 @@ namespace Bchera.Editor
             Set(title, "settings", settings);
             Set(title, "continueButton", resume);
             Set(title, "font", Font);
-            Set(title, "newGameScene", GameplayScene);
+            Set(title, "newGameScene", IntroScene);
+            Set(title, "continueScene", GameplayScene);
             UnityEventTools.AddPersistentListener(newGame.onClick, title.NewGame);
             UnityEventTools.AddPersistentListener(resume.onClick, title.ContinueGame);
             UnityEventTools.AddPersistentListener(settingsButton.onClick, title.OpenSettings);
@@ -337,7 +340,16 @@ namespace Bchera.Editor
         private static void RegisterScenes()
         {
             var scenes = EditorBuildSettings.scenes.ToList();
-            foreach (string path in new[] { SceneFolder + "title.unity", SceneFolder + "setting.unity", SceneFolder + "ending.unity", GameplayScene })
+            string[] requiredScenes =
+            {
+                SceneFolder + "title.unity",
+                SceneFolder + "setting.unity",
+                SceneFolder + "ending.unity",
+                FirstBattleScene,
+                IntroScene,
+                GameplayScene
+            };
+            foreach (string path in requiredScenes)
             {
                 EditorBuildSettingsScene existing = scenes.FirstOrDefault(scene => scene.path == path);
                 if (existing != null) existing.enabled = true;
