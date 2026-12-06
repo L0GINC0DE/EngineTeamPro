@@ -1,11 +1,8 @@
 using UnityEngine;
 
-// 레이저 프리팹에 붙음. 모양은 프리팹 파티클에서 바꾸고 여기선 위치, 방향, 길이, 굵기만 맞춤
-// root(시작 쪽 가늘어지는 부분), body, tip(둥근 끝)은 파티클 1개씩이고 트랜스폼 스케일로 늘린다
-// body는 KTH_LaserSplit 셰이더 그래프 머티리얼을 씀 : 원뿔로 넓어지고, 막으면 가운데가 삼각형으로 갈라짐
 public class KTH_LaserBeam : MonoBehaviour
 {
-    private const float BaseWidth = 1.2f; // 프리팹 파티클 크기를 맞춘 굵기
+    private const float BaseWidth = 1.2f;
     private static readonly int ShapeId = Shader.PropertyToID("_Shape");
     private static readonly int SplitId = Shader.PropertyToID("_Split");
     private static readonly int ExtraId = Shader.PropertyToID("_Extra");
@@ -17,15 +14,13 @@ public class KTH_LaserBeam : MonoBehaviour
     [SerializeField] private ParticleSystem impact;
     [SerializeField] private float rootLength = 2f;
 
-    [Header("원뿔")]
-    [SerializeField, Range(0.05f, 1f)] private float startRatio = 0.35f; // 보스 쪽 굵기 비율
-    [SerializeField] private float flareLength = 10f;                    // 이 거리까지 가면 최대 굵기
+    [SerializeField, Range(0.05f, 1f)] private float startRatio = 0.35f;
+    [SerializeField] private float flareLength = 10f;
 
-    [Header("갈라짐")]
-    [SerializeField] private float splitOffset = 0.25f;  // 막는 지점에서 이만큼 뒤에서 갈라짐
-    [SerializeField] private float splitStartGap = 0f;   // 갈라지는 순간 틈 반폭 (0이면 뾰족한 꼭짓점)
-    [SerializeField] private float splitAngle = 16f;     // 틈 한쪽이 벌어지는 각도
-    [SerializeField] private float openSpeed = 6f;       // 열리고 닫히는 속도
+    [SerializeField] private float splitOffset = 0.25f;
+    [SerializeField] private float splitStartGap = 0f;
+    [SerializeField] private float splitAngle = 16f;
+    [SerializeField] private float openSpeed = 6f;
 
     private ParticleSystem[] pieces;
     private float tiles = 1f;
@@ -45,7 +40,6 @@ public class KTH_LaserBeam : MonoBehaviour
         pieces = new[] { root.GetComponent<ParticleSystem>(), body.GetComponent<ParticleSystem>(), tip.GetComponent<ParticleSystem>() };
         bodyRenderer = body.GetComponent<ParticleSystemRenderer>();
         block = new MaterialPropertyBlock();
-        // body는 Texture Sheet Animation(세로 칸)을 써서 셰이더가 칸 안 좌표로 계산해야 함
         var sheet = body.GetComponent<ParticleSystem>().textureSheetAnimation;
         tiles = sheet.enabled ? sheet.numTilesY : 1;
         sparkRate = sparks.emission.rateOverTimeMultiplier;
@@ -82,7 +76,6 @@ public class KTH_LaserBeam : MonoBehaviour
         Refresh();
     }
 
-    // 막는 지점 거리. 음수면 닫힘
     public void SetSplit(float distance)
     {
         splitOn = distance >= 0f;
@@ -126,12 +119,10 @@ public class KTH_LaserBeam : MonoBehaviour
         float bodyLen = Mathf.Max(0.01f, length - tipLen - rootLen);
         bool splitting = open > 0f;
 
-        // 셰이더 값은 body 시작 기준 월드 거리
         float ease = Mathf.SmoothStep(0f, 1f, open);
         float splitX = splitDistance + splitOffset - rootLen;
         float slope = Mathf.Tan(splitAngle * Mathf.Deg2Rad);
 
-        // root 끝 굵기 = body 시작 굵기, tip 굵기 = body 끝 굵기 (가운데가 파이는 중엔 tip 숨김)
         Place(root, 0f, rootLen, width * Ratio(rootLen));
         Place(body, rootLen, bodyLen, width);
         Place(tip, rootLen + bodyLen, tipLen, splitting ? 0f : width * Ratio(length));
@@ -141,7 +132,6 @@ public class KTH_LaserBeam : MonoBehaviour
         block.SetVector(ExtraId, new Vector4(tiles, width, 0f, 0f));
         bodyRenderer.SetPropertyBlock(block);
 
-        // 굵기에 맞춰 도트 크기랑 속도도 같이 키움
         var sMain = sparks.main;
         sMain.startSize = Scaled(sparkSize, scale);
         sMain.startSpeed = Scaled(sparkSpeed, scale);

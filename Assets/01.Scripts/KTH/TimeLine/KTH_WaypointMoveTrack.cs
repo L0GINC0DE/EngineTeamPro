@@ -7,7 +7,6 @@ using UnityEngine.Timeline;
 [TrackClipType(typeof(KTH_WaypointMoveClip))]
 public class KTH_WaypointMoveTrack : TrackAsset
 {
-    // 타임라인 미리보기 끝나면 위치/회전 원래대로 되돌림
     public override void GatherProperties(PlayableDirector director, IPropertyCollector driver)
     {
         Transform target = director.GetGenericBinding(this) as Transform;

@@ -18,7 +18,6 @@ public class KTH_ShoutStyle
 public class KTH_Speaker : MonoBehaviour
 {
     private const float SingWindupTime = 0.11f;
-    // The original recovery starts 305 ms into the clip, after the 110 ms windup.
     private const float SingReleaseDelay = 0.195f;
 
     [SerializeField] private float rotateTime = 0.25f;

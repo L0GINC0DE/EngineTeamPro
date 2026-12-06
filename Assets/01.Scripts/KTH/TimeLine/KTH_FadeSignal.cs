@@ -4,12 +4,10 @@ using UnityEngine.UI;
 
 public class KTH_FadeSignal : MonoBehaviour
 {
-    [SerializeField] private Image _fadeImage; // 화면 전체를 덮는 검은 이미지
+    [SerializeField] private Image _fadeImage;
     [SerializeField] private float _duration = 0.5f;
     [SerializeField, Range(0f, 1f)] private float _darkAlpha = 0.7f;
 
-    [Header("Circle")]
-    [Tooltip("넣으면 FadeOut 때 이 위치(문)에서 검은 원이 커지면서 화면을 덮음")]
     [SerializeField] private Transform _circleOrigin;
     [SerializeField] private float _circleDuration = 0.8f;
     [SerializeField] private Ease _circleEase = Ease.InQuad;
@@ -26,7 +24,6 @@ public class KTH_FadeSignal : MonoBehaviour
         SetAlpha(0f);
     }
 
-    // 시그널 리시버에서 호출
     public void FadeOut()
     {
         if (_circleOrigin != null)
@@ -42,7 +39,6 @@ public class KTH_FadeSignal : MonoBehaviour
         FadeTo(0f);
     }
 
-    // 시그널마다 다른 밝기로 쓸 때 (0 = 원래 화면, 1 = 완전 검정)
     public void FadeTo(float alpha)
     {
         _fadeImage.DOKill();
@@ -56,7 +52,6 @@ public class KTH_FadeSignal : MonoBehaviour
         });
     }
 
-    // 문 위치에서 검은 원이 0 → 화면 전체 크기로 커짐. 다 덮으면 원래 전체화면 이미지로 되돌림
     private void CircleOut()
     {
         RectTransform rect = _fadeImage.rectTransform;
@@ -65,18 +60,15 @@ public class KTH_FadeSignal : MonoBehaviour
         Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         Camera worldCamera = canvas.worldCamera != null ? canvas.worldCamera : Camera.main;
 
-        // 전체화면 설정 저장
         Vector2 anchorMin = rect.anchorMin;
         Vector2 anchorMax = rect.anchorMax;
         Vector2 sizeDelta = rect.sizeDelta;
         Vector2 anchoredPosition = rect.anchoredPosition;
         Sprite sprite = _fadeImage.sprite;
 
-        // 문 월드 위치 → 캔버스 위치
         Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(worldCamera, _circleOrigin.position);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenPoint, uiCamera, out Vector2 local);
 
-        // 문에서 제일 먼 화면 모서리까지 덮는 반지름
         Rect area = parent.rect;
         float radius = 0f;
         radius = Mathf.Max(radius, Vector2.Distance(local, new Vector2(area.xMin, area.yMin)));
@@ -104,7 +96,6 @@ public class KTH_FadeSignal : MonoBehaviour
         });
     }
 
-    // 동그라미 스프라이트를 코드로 만듦 (가장자리 1px 부드럽게)
     private static Sprite GetCircleSprite()
     {
         if (_circleSprite != null)

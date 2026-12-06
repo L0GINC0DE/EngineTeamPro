@@ -7,7 +7,6 @@ public class KTH_UiThrowStyle
     public float windup = 0.4f;
     public float flyDuration = 0.6f;
 
-    [Header("패링 시 날아가기")]
     public float flyAwayAngle = 45f;
     public float flyAwayDistance = 12f;
     public float flyAwayDuration = 0.6f;

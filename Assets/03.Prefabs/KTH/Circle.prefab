@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 1056229758221303873}
   - component: {fileID: 3083778433368719433}
   - component: {fileID: 3083778433368719434}
-  - component: {fileID: 7461958203117462951}
   - component: {fileID: 7563127858744379197}
   m_Layer: 0
   m_Name: Circle
@@ -150,7 +149,6 @@ MonoBehaviour:
     parryWindow: 0.08
   parryOvershoot: 3
   overshootDuration: 0.3
-  swingDelay: 0.55
 --- !u!114 &3083778433368719434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175,28 +173,6 @@ MonoBehaviour:
     inputCount: 1
     parryWindow: 0.08
   count: 5
---- !u!95 &7461958203117462951
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2943675990633634669}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 2d9764c8e6354b81a1d1de9d9e0fb37b, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &7563127858744379197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,9 +187,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Agents.HealthModule
   OnHitEvent:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7461958203117462951}
+        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+        m_MethodName: SetTrigger
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Hit
+          m_BoolArgument: 0
+        m_CallState: 2
   runningHitInvulnerabilitySeconds: 1
-  maxHealth: 50
+  maxHealth: 300
   currentHealth: 0
   hitEffect: {fileID: 11400000, guid: b7a909b72b8073a4d9707441e680441d, type: 2}
   <TemporaryHealth>k__BackingField: 0
@@ -228,6 +216,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7222945883129364934}
   - component: {fileID: 7395252554885437822}
+  - component: {fileID: 7461958203117462951}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -309,6 +298,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &7461958203117462951
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4631292833176722466}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2d9764c8e6354b81a1d1de9d9e0fb37b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6311784286147674967
 GameObject:
   m_ObjectHideFlags: 0
@@ -438,6 +449,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2320d0026c150d7488382511c43b7176, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTH_Shield
+  hitPause: 0.22
 --- !u!61 &3333862954845258589
 BoxCollider2D:
   m_ObjectHideFlags: 0

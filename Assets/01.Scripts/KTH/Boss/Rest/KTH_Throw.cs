@@ -35,7 +35,6 @@ public static class KTH_Throw
         return tween;
     }
 
-    // 2차 베지어 곡선으로 날림. bend 방향으로 휘었다가 타겟(현재 위치)으로 꺾여 들어감
     public static Tween Curve(Transform obj, Transform target, Vector3 bend, float duration, Action onHit, bool alignToPath = true)
     {
         Vector3 start = obj.position;
@@ -66,7 +65,6 @@ public static class KTH_Throw
         return tween;
     }
 
-    // 오브젝트 아래쪽이 dir을 향하게 (위쪽은 뒤를 봄)
     public static Quaternion Facing(Vector2 dir)
     {
         return Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + 90f);
