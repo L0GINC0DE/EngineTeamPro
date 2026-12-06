@@ -24,7 +24,7 @@ public sealed class DialogueActionMenu : MonoBehaviour
     private int openedFrame;
 
     public bool IsOpen => selectedChoice >= 0;
-    internal bool CanOpen => !IsOpen && isActiveAndEnabled && dialogue != null && !dialogue.IsDestroyed
+    internal bool CanOpen => !IsOpen && isActiveAndEnabled && dialogue != null && dialogue.IsAvailable
         && choices.Length > 0;
     internal bool ChoiceInputEnabled { get; set; } = true;
 

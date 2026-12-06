@@ -86,6 +86,18 @@ public class PlayerUIManager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        StageFlow stageFlow = FindFirstObjectByType<StageFlow>();
+        if (stageFlow != null && stageFlow.IsUIUnlocked(UIType.Act) && stageFlow.IsUIUnlocked(UIType.TextBar))
+            return;
+
+        if (dialogue != null) dialogue.gameObject.SetActive(false);
+        if (playableUI == null) return;
+        foreach (PlayableUI ui in playableUI)
+            if (ui != null && ui is ActUI) ui.gameObject.SetActive(false);
+    }
+
     private void OnEnable() => SetInputEnabled(false);
 
     private void OnDisable()

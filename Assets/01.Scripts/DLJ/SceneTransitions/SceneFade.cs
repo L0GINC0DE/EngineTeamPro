@@ -9,9 +9,10 @@ namespace DLJ.SceneTransitions
     public sealed class SceneFade : MonoBehaviour
     {
         private const string PrefabResource = "SceneFade_DLJ";
+        private const float MaxRevealStepSeconds = 1f / 15f;
 
         [SerializeField, Min(0f)] private float fadeOutSeconds = 0.35f;
-        [SerializeField, Min(0f)] private float fadeInSeconds = 0.45f;
+        [SerializeField, Min(0f)] private float fadeInSeconds = 0.8f;
 
         private static SceneFade instance;
         private readonly Queue<LoadRequest> pending = new();
@@ -102,18 +103,20 @@ namespace DLJ.SceneTransitions
             if (current == null && pending.Count > 0) current = pending.Dequeue();
             if (current != null)
             {
-                if (FadeTo(1f, current.FadeSeconds ?? fadeOutSeconds)) BeginLoad();
+                if (FadeTo(1f, current.FadeSeconds ?? fadeOutSeconds, Time.unscaledDeltaTime)) BeginLoad();
                 return;
             }
 
-            if (FadeTo(0f, revealSeconds)) overlay.blocksRaycasts = false;
+            // A slow frame after loading must not consume most of the visible reveal.
+            float revealStep = Mathf.Min(Time.unscaledDeltaTime, MaxRevealStepSeconds);
+            if (FadeTo(0f, revealSeconds, revealStep)) overlay.blocksRaycasts = false;
         }
 
-        private bool FadeTo(float target, float seconds)
+        private bool FadeTo(float target, float seconds, float stepSeconds)
         {
             overlay.alpha = seconds <= 0f
                 ? target
-                : Mathf.MoveTowards(overlay.alpha, target, Time.unscaledDeltaTime / seconds);
+                : Mathf.MoveTowards(overlay.alpha, target, stepSeconds / seconds);
             return overlay.alpha == target;
         }
 

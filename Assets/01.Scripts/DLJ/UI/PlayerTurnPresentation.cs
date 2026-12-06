@@ -39,11 +39,11 @@ public class PlayerTurnPresentation : MonoBehaviour
     private Button dialogueButton;
     private BattleTutorialView openingTutorial;
     private bool TextBarInPlace => textBar != null && textBar.parent == originalTextBarParent;
+    private bool HasDialogue => dialogue != null && dialogue.IsAvailable && TextBarInPlace;
 
-    private bool IsOpeningAnimation => isActiveAndEnabled && !openingComplete
-        && turnButtons != null && dialogue != null && TextBarInPlace;
+    private bool IsOpeningPending => isActiveAndEnabled && !openingComplete && turnButtons != null;
 
-    internal bool IsOpening => IsOpeningAnimation
+    internal bool IsOpening => IsOpeningPending
         || (isActiveAndEnabled && openingTutorial != null && openingTutorial.BlocksTurnInput);
 
     internal bool IsEquipmentEntering => equipmentEntrance != null;
@@ -57,7 +57,7 @@ public class PlayerTurnPresentation : MonoBehaviour
         if (!isActiveAndEnabled || equipmentEntranceStarted) return;
 
         equipmentEntranceStarted = true;
-        if (IsOpeningAnimation)
+        if (IsOpeningPending)
             turnButtons.anchoredPosition = new Vector2(originalTurnButtonsPosition.x, turnButtonsTargetY);
 
         if (buttonGroup == null) return;
@@ -65,7 +65,7 @@ public class PlayerTurnPresentation : MonoBehaviour
         if (canvas != null && canvas.rootCanvas.transform is RectTransform viewport)
             equipmentEntrance = PlayerTurnUIEntrance.Play(viewport, equipment, () => equipmentEntrance = null);
 
-        if (IsEquipmentEntering && dialogue != null)
+        if (IsEquipmentEntering && HasDialogue)
         {
             dialogue.EndTurn();
             dialogue.Text = string.Empty;
@@ -99,15 +99,18 @@ public class PlayerTurnPresentation : MonoBehaviour
             MoveToTurnPosition(isPlayerTurn);
         }
 
-        if (isPlayerTurn && IsOpeningAnimation && equipmentEntranceStarted
+        if (isPlayerTurn && IsOpeningPending && equipmentEntranceStarted
             && !IsEquipmentEntering && openingTransition == null)
-            PlayOpening(turnManager);
+        {
+            if (HasDialogue) PlayOpening(turnManager);
+            else FinishOpening(turnManager);
+        }
 
         // J also submits a selection, so handle it after the EventSystem processes input.
         if (isPlayerTurn && openingTransition != null && Keyboard.current?.jKey.wasPressedThisFrame == true)
             AdvanceOpening(turnManager);
 
-        if (!isPlayerTurn || !openingComplete || !TextBarInPlace || turnButtons == null) return;
+        if (!isPlayerTurn || !openingComplete || !HasDialogue || turnButtons == null) return;
 
         bool menuOpen = actionMenu != null && actionMenu.IsOpen;
         if (menuOpen != showingActionMenu)
@@ -120,7 +123,7 @@ public class PlayerTurnPresentation : MonoBehaviour
 
         if (BlocksTurnButtons) return;
 
-        bool dialogueFocused = dialogueButton != null && !dialogue.IsDestroyed &&
+        bool dialogueFocused = dialogueButton != null &&
             dialogue.transform.IsChildOf(textBar) && dialogueButton.IsActive() && dialogueButton.IsInteractable() &&
             EventSystem.current?.currentSelectedGameObject == dialogue.gameObject;
         if (SetDialogueFocus(dialogueFocused)) MoveDialogueFocus(dialogueFocused);
@@ -198,17 +201,19 @@ public class PlayerTurnPresentation : MonoBehaviour
             .Append(DOVirtual.Float(0f, 1f, typingDuration, dialogue.SetOpeningTextProgress).SetEase(Ease.Linear))
             .AppendInterval(dialogue.AttackPreviewSeconds - typingDuration)
             .Append(textBar.DOAnchorPos(originalTextBarPosition, transitionDuration).SetEase(Ease.OutQuart))
-            .OnComplete(() =>
-            {
-                openingComplete = true;
-                if (turnManager.IsPlayerTurn && turnManager.CurrentUnit.TryGetComponent(out openingTutorial))
-                    openingTutorial.ShowTurnStart();
-            })
+            .OnComplete(() => FinishOpening(turnManager))
             .OnKill(() =>
             {
                 openingTransition = null;
                 if (dialogue != null) dialogue.SetOpeningTextProgress(1f);
             });
+    }
+
+    private void FinishOpening(TurnManager turnManager)
+    {
+        openingComplete = true;
+        if (turnManager.IsPlayerTurn && turnManager.CurrentUnit.TryGetComponent(out openingTutorial))
+            openingTutorial.ShowTurnStart();
     }
 
     private void AdvanceOpening(TurnManager turnManager)
@@ -236,7 +241,7 @@ public class PlayerTurnPresentation : MonoBehaviour
         if (!isPlayerTurn && !openingComplete && turnButtons != null)
             turnButtons.anchoredPosition = originalTurnButtonsPosition;
 
-        if (TextBarInPlace && (!isPlayerTurn || !IsOpening))
+        if (HasDialogue && (!isPlayerTurn || !IsOpening))
         {
             Vector2 target = isPlayerTurn && turnButtons == null ? textBarTargetPosition : originalTextBarPosition;
             if (openingComplete && turnButtons != null && !Mathf.Approximately(turnButtons.anchoredPosition.y, turnButtonsTargetY))
