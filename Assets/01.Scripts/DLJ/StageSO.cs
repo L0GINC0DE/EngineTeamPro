@@ -9,4 +9,8 @@ public sealed class StageSO : ScriptableObject
     public PlayableUISO[] rewards;
 
     public string travelScene = string.Empty;
+
+    [SerializeField] private BattleTutorialSO tutorial;
+
+    public BattleTutorialSO Tutorial => tutorial;
 }

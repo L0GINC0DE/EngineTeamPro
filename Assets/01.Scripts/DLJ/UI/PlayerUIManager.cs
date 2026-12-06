@@ -29,7 +29,7 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private Selectable firstSelectedButton;
     [SerializeField] private Material focusOutlineMaterial;
     [SerializeField] private Shader focusUIShader;
-    [SerializeField] private PlayerStatsView_DLJ statsView;
+    [SerializeField] private PlayerStatsView statsView;
 
     [Header("전투 대사")]
     [SerializeField] private TextBarUI dialogue;
@@ -43,6 +43,7 @@ public class PlayerUIManager : MonoBehaviour
     private PlayableUI selectedPlayer;
     private PlayableUI selectedWeapon;
     private PlayableUI focusedUI;
+    private SelectionStep focusedStep;
     private PlayableUI[] playableUI;
     private Button[] navigationButtons;
     private TurnManager turns;
@@ -50,12 +51,13 @@ public class PlayerUIManager : MonoBehaviour
     private Material focusUIMaterial;
 
     private PlayerAppearance playerAppearance;
-    private PlayerSelectionArrow_DLJ focusArrow;
-    private PlayerSelectionArrow_DLJ selectionArrow;
+    private BattleTutorialView tutorial;
+    private PlayerSelectionArrow focusArrow;
+    private PlayerSelectionArrow selectionArrow;
+    private readonly List<SpriteRenderer> enemySprites = new();
 
-    // 현재 턴을 가진 플레이어만 UI를 선택할 수 있음
     private bool CanSelect => isActiveAndEnabled && player != null && player.CanAct
-        && (turnPresentation == null || !turnPresentation.IsOpening);
+        && (turnPresentation == null || (!turnPresentation.IsOpening && !turnPresentation.IsEquipmentEntering));
     private bool IsActionMenuOpen => actionMenu != null && actionMenu.IsOpen;
     private bool CanUseTurnButtons => !IsActionMenuOpen
         && (turnPresentation == null || !turnPresentation.BlocksTurnButtons);
@@ -74,6 +76,7 @@ public class PlayerUIManager : MonoBehaviour
         {
             turns = TurnManager.Instance;
             playerAppearance = player.GetComponentInChildren<PlayerAppearance>(true);
+            player.TryGetComponent(out tutorial);
         }
 
         if (buttonGroup != null)
@@ -83,10 +86,23 @@ public class PlayerUIManager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        StageFlow stageFlow = FindFirstObjectByType<StageFlow>();
+        if (stageFlow != null && stageFlow.IsUIUnlocked(UIType.Act) && stageFlow.IsUIUnlocked(UIType.TextBar))
+            return;
+
+        if (dialogue != null) dialogue.gameObject.SetActive(false);
+        if (playableUI == null) return;
+        foreach (PlayableUI ui in playableUI)
+            if (ui != null && ui is ActUI) ui.gameObject.SetActive(false);
+    }
+
     private void OnEnable() => SetInputEnabled(false);
 
     private void OnDisable()
     {
+        if (turnPresentation != null) turnPresentation.StopEquipmentEntrance();
         ResetSelection();
         SetInputEnabled(false);
     }
@@ -99,17 +115,45 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Update()
     {
+        if (player != null && player.CanAct && CanUseTurnButtons && turns != null && turnPresentation != null)
+            turnPresentation.BeginEquipmentEntrance(buttonGroup, playableUI);
+
         bool canSelect = CanSelect;
-        if (canSelect && !inputEnabled)
+        if (tutorial == null || !tutorial.IsShowingTurnStart)
         {
-            ResetSelection();
-            if (playerAppearance != null) playerAppearance.HideSelection();
+            if (canSelect && !inputEnabled)
+            {
+                ResetSelection();
+                if (playerAppearance != null) playerAppearance.HideSelection();
+            }
+            else if (!canSelect) ResetSelection();
         }
-        else if (!canSelect) ResetSelection();
 
         if (canSelect && CanUseTurnButtons && Keyboard.current?.kKey.wasPressedThisFrame == true)
             CancelSelection();
         SetInputEnabled(canSelect);
+        if (canSelect && CanUseTurnButtons) SkipTurnIfNoAction();
+    }
+
+    private void SkipTurnIfNoAction()
+    {
+        if (turns == null || playableUI == null || (tutorial != null && tutorial.IsShowingTurnStart)) return;
+
+        foreach (PlayableUI ui in playableUI)
+        {
+            if (ui == null || ui is not ActionUI button || !button.isActiveAndEnabled ||
+                button.AvailableTurnAction is not { } action) continue;
+
+            if (action is AttackAction && player.AttackCompo == null) continue;
+            if (!button.TryGetComponent(out Selectable selectable) || selectable.IsInteractable()) return;
+        }
+
+        player.Equip(null, null);
+        player.DefenseStats.isDefending = false;
+        ResetSelection();
+        if (playerAppearance != null) playerAppearance.HideSelection();
+        turns.EndTurn();
+        SetInputEnabled(false);
     }
 
     private void LateUpdate()
@@ -140,20 +184,23 @@ public class PlayerUIManager : MonoBehaviour
 
     private void SetFocusedUI(PlayableUI ui)
     {
-        if (focusedUI != ui)
+        bool selectingAction = CurrentStep == SelectionStep.Action;
+        Color? actionColor = selectingAction ? ui?.UISo?.selectionArrowColor : null;
+        if (focusedUI != ui || focusedStep != CurrentStep)
         {
             RemoveArrow(ref focusArrow);
             if (focusedUI != null) focusedUI.SetFocusOutline(null);
             focusedUI = ui;
+            focusedStep = CurrentStep;
             if (focusedUI != null)
             {
-                Color color = focusOutlineMaterial != null && focusOutlineMaterial.HasProperty(OutlineColor)
-                    ? focusOutlineMaterial.GetColor(OutlineColor) : Color.white;
+                Color color = actionColor ?? (focusOutlineMaterial != null && focusOutlineMaterial.HasProperty(OutlineColor)
+                    ? focusOutlineMaterial.GetColor(OutlineColor) : Color.white);
                 focusedUI.SetFocusOutline(color, focusUIMaterial);
             }
         }
 
-        PlayableUI candidate = CurrentStep != SelectionStep.Action && ui != null && ui.CanEquip ? ui : null;
+        PlayableUI candidate = !selectingAction && ui != null && ui.CanEquip ? ui : null;
         UIType? type = candidate != null ? candidate.UISo?.uiType : null;
         bool focusingBody = type.HasValue && CurrentStep == SelectionStep.Player && HasOtherEquipment(candidate);
         if (statsView != null && statsView.isActiveAndEnabled)
@@ -166,8 +213,33 @@ public class PlayerUIManager : MonoBehaviour
             playerAppearance.ShowFocusedWeapon(focusingBody ? null : type, focusOutlineMaterial);
             preview = playerAppearance.FocusedBodyRenderer ?? playerAppearance.FocusedWeaponRenderer;
         }
-        if (preview == null) RemoveArrow(ref focusArrow);
-        else if (focusArrow == null && ui != null) focusArrow = PlayerSelectionArrow_DLJ.Create(ui, preview);
+        bool canPreviewAction = selectingAction && ui != null && ui.CanEquip;
+        bool targetsEnemy = canPreviewAction && (ui is AttackUI or ActUI);
+        bool targetsPlayer = canPreviewAction && (ui is DefendUI or HealUI);
+        SpriteRenderer enemyTarget = targetsEnemy ? FindEnemySprite() : null;
+        if (playerAppearance != null)
+            playerAppearance.ShowActionTarget(targetsPlayer ? playerAppearance.BodyRenderer : enemyTarget,
+                actionColor ?? Color.white,
+                targetsPlayer ? ui.UISo?.uiType : null);
+        if (selectingAction) preview = enemyTarget;
+
+        if (focusArrow != null && (preview == null || focusArrow.Target != preview)) RemoveArrow(ref focusArrow);
+        if (focusArrow == null && preview != null && ui != null)
+            focusArrow = PlayerSelectionArrow.Create(ui, preview, actionColor,
+                targetsEnemy ? player.transform : null, playerAppearance != null ? playerAppearance.BodyRenderer : null);
+    }
+
+    private SpriteRenderer FindEnemySprite()
+    {
+        var enemy = turns != null ? turns.GetFirstLivingEnemy() : null;
+        if (enemy == null) return null;
+
+        enemy.GetComponentsInChildren(false, enemySprites);
+        foreach (SpriteRenderer renderer in enemySprites)
+            if (renderer.enabled && !renderer.forceRenderingOff && renderer.sprite != null && renderer.color.a > 0f &&
+                (playerAppearance == null || renderer != playerAppearance.ActionOutlineRenderer))
+                return renderer;
+        return null;
     }
 
     private void ResetSelection()
@@ -180,7 +252,7 @@ public class PlayerUIManager : MonoBehaviour
         UpdateSelectionAppearance();
     }
 
-    private static void RemoveArrow(ref PlayerSelectionArrow_DLJ arrow)
+    private static void RemoveArrow(ref PlayerSelectionArrow arrow)
     {
         if (arrow == null) return;
         arrow.gameObject.SetActive(false);
@@ -237,6 +309,7 @@ public class PlayerUIManager : MonoBehaviour
         if (!CanSelect || !CanUseTurnButtons || ui == null || !ui.CanEquip || CurrentStep == SelectionStep.Action
             || ui == selectedPlayer || ui == selectedWeapon) return;
 
+        SelectionStep previousStep = CurrentStep;
         if (CurrentStep == SelectionStep.Player && HasOtherEquipment(ui))
         {
             RemoveArrow(ref focusArrow);
@@ -244,7 +317,8 @@ public class PlayerUIManager : MonoBehaviour
             if (ui.UISo != null && playerAppearance != null)
             {
                 playerAppearance.ShowBody(ui.UISo.uiType);
-                selectionArrow = PlayerSelectionArrow_DLJ.Create(ui, playerAppearance.BodyRenderer);
+                playerAppearance.PlayBodyConfirmPulse();
+                selectionArrow = PlayerSelectionArrow.Create(ui, playerAppearance.BodyRenderer);
             }
             CurrentStep = SelectionStep.Weapon;
         }
@@ -254,7 +328,11 @@ public class PlayerUIManager : MonoBehaviour
             if (playerAppearance != null)
             {
                 playerAppearance.ShowFocusedWeapon(null);
-                if (ui.UISo != null) playerAppearance.ShowWeapon(ui.UISo.uiType);
+                if (ui.UISo != null)
+                {
+                    playerAppearance.ShowWeapon(ui.UISo.uiType);
+                    playerAppearance.PlayWeaponConfirmPulse();
+                }
             }
             CurrentStep = SelectionStep.Action;
         }
@@ -262,6 +340,7 @@ public class PlayerUIManager : MonoBehaviour
         UpdateSelectionAppearance();
         SetInputEnabled(CanSelect);
         EventSystem.current?.SetSelectedGameObject(FindNextFocus(ui.GetComponent<Selectable>())?.gameObject);
+        if (tutorial != null && ui.UISo != null) tutorial.OnEquipmentSelected(previousStep, ui.UISo.uiType);
     }
 
     private bool HasOtherEquipment(PlayableUI ui) => playableUI == null || Array.Exists(playableUI,
@@ -284,6 +363,7 @@ public class PlayerUIManager : MonoBehaviour
     public void UseAction(IPlayerAction action)
     {
         if (action == null || player == null) return;
+        if (tutorial != null && !tutorial.AllowsAction(action)) return;
         if (player.CanAct) player.DefenseStats.isDefending = false;
         if (action.PlayAction(player, player.BodyUI, player.WeaponUI)) CompleteAction();
         else SetInputEnabled(CanSelect);
@@ -336,7 +416,7 @@ public class PlayerUIManager : MonoBehaviour
         if (turns != null && playableUI != null)
         {
             foreach (PlayableUI ui in playableUI)
-                if (ui != null) ui.RefreshCooldown(turns.PlayerTurnNumber, enabled, choosingEquipment);
+                if (ui != null) ui.RefreshCooldown(turns.PlayerTurnNumber, enabled, mainButtonsEnabled);
         }
 
         if (statsView != null) statsView.SetVisible(choosingEquipment);

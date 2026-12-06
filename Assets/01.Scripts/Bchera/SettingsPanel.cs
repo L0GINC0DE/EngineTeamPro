@@ -57,7 +57,7 @@ namespace Bchera
             // AudioMixer는 Awake 대신 Start부터 변경한다.
             InitializeVolume();
             SetDestroyed(isDestroyed);
-            if (openOnStart) Open();
+            if (openOnStart) ShowPanel();
         }
 
         private void Update()
@@ -99,7 +99,13 @@ namespace Bchera
 
         public void Open()
         {
-            if (IsOpen || EndingUI.IsTransitioning) return;
+            if (EndingUI.IsTransitioning) return;
+            ShowPanel();
+        }
+
+        private void ShowPanel()
+        {
+            if (IsOpen) return;
             InitializeVolume();
             previousSelection = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);

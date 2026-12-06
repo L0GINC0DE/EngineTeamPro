@@ -9954,10 +9954,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
+  - {fileID: 587712650046273054}
   - {fileID: 1016572051059985299}
   - {fileID: 7656249817003124498}
   - {fileID: 7459636705364128589}
-  - {fileID: 587712650046273054}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5625393187345020068
@@ -9975,6 +9975,7 @@ MonoBehaviour:
   OnHitEvent:
     m_PersistentCalls:
       m_Calls: []
+  runningHitInvulnerabilitySeconds: 1
   maxHealth: 500
   currentHealth: 0
   hitEffect: {fileID: 11400000, guid: 3658bf1799ac4600b618234e1543d4e2, type: 2}
@@ -10076,7 +10077,6 @@ MonoBehaviour:
   reflectDuration: 0.5
   enhancedWindupTime: 0.3
   enhancedFlyDuration: 0.5
-  enhancedSpin: 1
   enhancedBundle:
     baseDamage: 20
     damageCoefficient: 1

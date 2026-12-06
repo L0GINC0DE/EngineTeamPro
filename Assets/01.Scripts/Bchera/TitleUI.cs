@@ -1,4 +1,5 @@
 using TMPro;
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -16,14 +17,23 @@ namespace Bchera
         [Header("게임 시작 연결")]
         [Tooltip("비워두면 아래 newGameRequested 이벤트만 호출합니다.")]
         [SerializeField] private string newGameScene;
+        [Tooltip("비워두면 새 게임 씬을 사용합니다.")]
+        [SerializeField] private string continueScene;
         [Tooltip("저장 시스템이 SetContinueAvailable(bool)로 갱신합니다.")]
         [SerializeField] private bool continueAvailable;
         public UnityEvent newGameRequested = new UnityEvent();
         public UnityEvent continueRequested = new UnityEvent();
+        public static Func<bool> CheckContinueAvailable { private get; set; }
+        public static Action<bool> SelectContinueMode { private get; set; }
 
         private bool startingGame;
 
-        private void Awake() => ApplyFont();
+        private void Awake()
+        {
+            ApplyFont();
+            if (CheckContinueAvailable != null)
+                continueAvailable = CheckContinueAvailable();
+        }
         private void OnEnable()
         {
             if (settings != null)
@@ -60,22 +70,30 @@ namespace Bchera
         public void NewGame()
         {
             if (!CanUseMenu) return;
-            // 기존 저장 데이터는 여기서 삭제하지 않는다.
+            SelectContinueMode?.Invoke(false);
             newGameRequested.Invoke();
-            if (string.IsNullOrWhiteSpace(newGameScene)) return;
-            if (!BcheraUI.CanLoad(newGameScene))
+            StartFlow(newGameScene);
+        }
+
+        private void StartFlow(string scene)
+        {
+            if (string.IsNullOrWhiteSpace(scene)) return;
+            if (!BcheraUI.CanLoad(scene))
             {
-                Debug.LogWarning($"새 게임 씬을 Scene List에 등록해주세요: {newGameScene}", this);
+                Debug.LogWarning($"씬을 Scene List에 등록해주세요: {scene}", this);
                 return;
             }
             startingGame = true;
             RefreshMenu();
-            BcheraUI.LoadScene(newGameScene);
+            BcheraUI.LoadScene(scene);
         }
 
         public void ContinueGame()
         {
-            if (CanUseMenu && continueAvailable) continueRequested.Invoke();
+            if (!CanUseMenu || !continueAvailable) return;
+            SelectContinueMode?.Invoke(true);
+            continueRequested.Invoke();
+            StartFlow(string.IsNullOrWhiteSpace(continueScene) ? newGameScene : continueScene);
         }
 
         public void OpenSettings()

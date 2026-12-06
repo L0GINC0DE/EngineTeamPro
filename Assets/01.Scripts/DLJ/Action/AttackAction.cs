@@ -43,8 +43,8 @@ public class AttackAction : IPlayerAction
     {
         if (target != null)
         {
-            if (!target.TryGetComponent(out BossHitShake_DLJ shake))
-                shake = target.gameObject.AddComponent<BossHitShake_DLJ>();
+            if (!target.TryGetComponent(out BossHitShake shake))
+                shake = target.gameObject.AddComponent<BossHitShake>();
             shake.StrengthenHit(TimedHitEffectMultiplier);
         }
 
@@ -60,12 +60,25 @@ public class AttackAction : IPlayerAction
     {
         if (!IsAttackActive(owner, target)) yield break;
 
+        owner.TryGetComponent(out BattleTutorialView tutorial);
+        if (tutorial != null && tutorial.HasTutorial)
+        {
+            yield return tutorial.PlayAttackLeadIn();
+            if (!IsAttackActive(owner, target))
+            {
+                tutorial.CancelAttackTiming();
+                yield break;
+            }
+        }
+
         if (appearance != null && appearance.isActiveAndEnabled) appearance.PlayCape();
         int startFrame = Time.frameCount;
         double startedAt = Time.timeAsDouble;
         double lastPress = double.NegativeInfinity;
         float expectedWindup = MinimumWindup;
         bool hitResolved = false;
+        bool impactQueued = false;
+        bool practiceSucceeded = false;
         var weapon = appearance != null && appearance.isActiveAndEnabled ? appearance.Weapon : null;
         bool usesWeapon = weapon != null && weapon.isActiveAndEnabled;
 
@@ -75,7 +88,7 @@ public class AttackAction : IPlayerAction
                 lastPress = Time.timeAsDouble;
         }
 
-        using (var ring = new AttackTimingRing_DLJ(target.transform))
+        using (var ring = new AttackTimingRing(target.transform))
         {
             bool ResolveImpact()
             {
@@ -83,21 +96,39 @@ public class AttackAction : IPlayerAction
                 hitResolved = true;
                 SampleInput();
                 ring.Draw(1f);
-                setTimingResult(Time.timeAsDouble - lastPress <= InputBuffer);
+                setTimingResult(practiceSucceeded || Time.timeAsDouble - lastPress <= InputBuffer);
                 return applyHit();
+            }
+
+            void ScheduleImpact(Action impact)
+            {
+                if (impactQueued) return;
+                impactQueued = true;
+                if (tutorial != null && tutorial.TryHoldAttackImpact(succeeded =>
+                {
+                    if (!succeeded) return;
+                    practiceSucceeded = true;
+                    impact();
+                })) return;
+
+                impact();
             }
 
             ring.Draw(0f);
             if (usesWeapon)
-                weapon.PlayAttack(type, target.transform, ResolveImpact, MinimumWindup, windup => expectedWindup = windup);
+                weapon.PlayAttack(type, target.transform, ResolveImpact, MinimumWindup, windup => expectedWindup = windup,
+                    ScheduleImpact);
+            if (tutorial != null) tutorial.BeginAttackMotion(expectedWindup);
 
-            while (!hitResolved && IsAttackActive(owner, target) && (!usesWeapon || (weapon != null && weapon.IsPlaying)))
+            while (!hitResolved && IsAttackActive(owner, target)
+                && (tutorial?.IsHoldingAttackImpact == true
+                    || (usesWeapon ? weapon != null && weapon.IsPlaying : !impactQueued)))
             {
                 float elapsed = (float)(Time.timeAsDouble - startedAt);
-                if (!usesWeapon && elapsed >= MinimumWindup && Time.timeScale > 0f)
+                if (!usesWeapon && !impactQueued && elapsed >= MinimumWindup && Time.timeScale > 0f)
                 {
-                    ResolveImpact();
-                    break;
+                    ScheduleImpact(() => ResolveImpact());
+                    if (hitResolved) break;
                 }
 
                 SampleInput();
@@ -110,6 +141,7 @@ public class AttackAction : IPlayerAction
             else if (usesWeapon && weapon != null) weapon.CancelAttack();
         }
 
+        if (tutorial != null) tutorial.CancelAttackTiming();
         while ((appearance != null && appearance.IsCapePlaying) || (weapon != null && weapon.IsPlaying) || Time.timeScale == 0f)
             yield return null;
     }

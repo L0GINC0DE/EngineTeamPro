@@ -20,3 +20,29 @@ MonoBehaviour:
   shots: 3
   interval: 0.85
   enhancedExplosion: 0
+  beamBody:
+  - {fileID: 21300000, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300004, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300008, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300012, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300016, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300020, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300024, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300028, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300032, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300036, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300040, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300044, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  beamTip:
+  - {fileID: 21300002, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300006, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300010, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300014, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300018, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300022, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300026, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300030, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300034, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300038, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300042, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}
+  - {fileID: 21300046, guid: ccb7f223dc2a454bbf3b3c24c3ba3e28, type: 3}

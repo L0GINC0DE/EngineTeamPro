@@ -6,15 +6,16 @@ public class BattleSetup : MonoBehaviour
 {
     private TurnManager TurnManager => TurnManager.Instance;
     [SerializeField] private BattleUnit enemy;
+    [SerializeField] private BattleTutorialView tutorialView;
 
     private void Start()
     {
         if (TurnManager == null) return;
 
         var flow = FindFirstObjectByType<StageFlow>();
-        if (flow != null)
+        StageSO stage = flow != null ? flow.CurrentStage : null;
+        if (stage != null)
         {
-            StageSO stage = flow.CurrentStage;
             if (stage.bossPrefab != null)
             {
                 var spawn = enemy.transform;
@@ -34,8 +35,14 @@ public class BattleSetup : MonoBehaviour
             if (enemy.TryGetComponent(out KTH_Boss managedBoss))
                 managedBoss.EnableManagedTurns();
 
-            if ((managedBoss != null || enemy.type == UnitType.Boss) && !enemy.TryGetComponent<BossHitShake_DLJ>(out _))
-                enemy.gameObject.AddComponent<BossHitShake_DLJ>();
+            if ((managedBoss != null || enemy.type == UnitType.Boss) && !enemy.TryGetComponent<BossHitShake>(out _))
+                enemy.gameObject.AddComponent<BossHitShake>();
+        }
+        if (tutorialView != null && stage != null && stage.Tutorial != null)
+        {
+            tutorialView.SetTutorial(stage.Tutorial, flow.TutorialProgress);
+            TurnManager.BeforeEnemyAttack = tutorialView.PlayParryLeadIn;
+            TurnManager.AfterEnemyTurn = tutorialView.PlayFirstTurnEnd;
         }
         TurnManager.AddTurn(enemy);
         TurnManager.StartTurn();

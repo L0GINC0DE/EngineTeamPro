@@ -20,7 +20,10 @@ public class TextBarUI : DisplayActionUI
     private (BattleUnit enemy, string text) attackOverride;
     private Image icon;
 
+    internal bool IsAvailable => isActiveAndEnabled && !IsDestroyed;
     internal float AttackPreviewSeconds => attackPreviewSeconds;
+    internal RectTransform EntranceFrame => frameVisibility != null && frameVisibility.transform.parent == transform.parent
+        ? frameVisibility.transform as RectTransform : null;
 
     internal string Text
     {
@@ -62,12 +65,19 @@ public class TextBarUI : DisplayActionUI
     {
         icon = GetComponent<Image>();
         SetFocusPreview(false);
-        UpdateFrameVisibility();
     }
+
+    private void OnEnable()
+    {
+        UpdateFrameVisibility();
+        Show();
+    }
+
+    private void OnDisable() => UpdateFrameVisibility();
 
     public void Refresh(BattleUnit nextEnemy)
     {
-        if (IsDestroyed || dialogueText == null) return;
+        if (!IsAvailable || dialogueText == null) return;
 
         Show();
         var attack = (enemy: nextEnemy, name: nextEnemy != null ? nextEnemy.name : string.Empty,
@@ -96,16 +106,17 @@ public class TextBarUI : DisplayActionUI
     private void UpdateFrameVisibility()
     {
         bool equipped = frameVisibility != null && transform.parent != frameVisibility.transform.parent;
-        bool showEquipped = equipped && equippedFrame != null && !IsDestroyed;
-        if (frameVisibility != null) frameVisibility.alpha = showEquipped ? 0f : 1f;
+        bool showEquipped = equipped && equippedFrame != null && IsAvailable;
+        if (frameVisibility != null) frameVisibility.alpha = isActiveAndEnabled && !showEquipped ? 1f : 0f;
         if (equippedFrame != null && equippedFrame.activeSelf != showEquipped)
             equippedFrame.SetActive(showEquipped);
-        if (icon != null) icon.enabled = !IsDestroyed && !showEquipped;
+        if (icon != null) icon.enabled = IsAvailable && !showEquipped;
         FitDestructionCrack();
     }
 
     public void Show()
     {
+        if (!isActiveAndEnabled) return;
         bool visible = !IsDestroyed;
         if (content != null && content.activeSelf != visible) content.SetActive(visible);
     }

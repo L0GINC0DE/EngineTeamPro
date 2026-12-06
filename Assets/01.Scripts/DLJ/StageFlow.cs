@@ -4,44 +4,181 @@ using _01.Scripts.TAE.Agents;
 using _01.Scripts.TAE.Combat.Patterns;
 using _01.Scripts.TAE.Managers;
 using _01.Scripts.TAE.Players;
+using _01.Scripts.TAE.Systems;
+using Bchera;
+using DLJ.SceneTransitions;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-public sealed class StageFlow : MonoBehaviour
+public sealed class StageFlow : MonoBehaviour, ISaveable
 {
     [SerializeField] private StageSO[] stages;
     [SerializeField] private PlayableUISO[] startingUI;
     [SerializeField] private List<PlayableUISO> ownedUI = new();
 
     public StageSO CurrentStage { get; private set; }
+    internal BattleTutorialView.Progress TutorialProgress { get; private set; }
     public bool IsUIUnlocked(UIType type) => ownedUI.Exists(ui => ui != null && ui.uiType == type);
 
     private int entryHP;
     private int maxHP;
+    private int stageIndex;
+    private bool resumeTravel;
+    private readonly Dictionary<PlayableUISO, int> owned = new();
+    private SaveManager saveManager;
+    private SceneFade.LoadRequest sceneLoad;
+    private bool restoreTimeOnLoad;
+
+    private static bool continueRequested;
+    public UIType EquippedUI { get; private set; } = UIType.HealthBar;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void ConnectTitle()
+    {
+        continueRequested = false;
+        TitleUI.CheckContinueAvailable = () =>
+        {
+            SaveManager manager = SaveManager.Instance;
+            manager.ResetData();
+            manager.Load();
+            return manager.CurrentData.Has("stageIndex") && !manager.CurrentData.Get("flowComplete", false);
+        };
+        TitleUI.SelectContinueMode = value => continueRequested = value;
+    }
+
+    public void SelectUI(UIType type)
+    {
+        EquippedUI = type;
+        saveManager.Save();
+    }
+
+#if UNITY_EDITOR
+    public bool CanSkipCurrentStage => Application.isPlaying && isActiveAndEnabled
+        && CurrentStage != null && sceneLoad != null && sceneLoad.Succeeded;
+
+    public void SkipCurrentStage()
+    {
+        if (!CanSkipCurrentStage) return;
+
+        StopAllCoroutines();
+        if (!resumeTravel) UnlockStageRewards(CurrentStage);
+        AdvanceStage();
+
+        Time.timeScale = 1f;
+        restoreTimeOnLoad = true;
+        StartCoroutine(RunStages());
+    }
+#endif
 
     private IEnumerator Start()
     {
         DontDestroyOnLoad(gameObject);
-        var owned = new Dictionary<PlayableUISO, int>();
+        saveManager = SaveManager.Instance;
+        DontDestroyOnLoad(saveManager.gameObject);
+        saveManager.Register(this);
         ownedUI.Clear();
         foreach (PlayableUISO ui in startingUI)
             if (ui != null && owned.TryAdd(ui, 0)) ownedUI.Add(ui);
-        foreach (StageSO stage in stages)
+
+        if (continueRequested) saveManager.Load();
+        else saveManager.ResetData();
+        continueRequested = false;
+
+        yield return RunStages();
+    }
+
+    private IEnumerator RunStages()
+    {
+        for (; stageIndex < stages.Length;)
         {
+            StageSO stage = stages[stageIndex];
             CurrentStage = stage;
-            yield return Battle(owned);
-            foreach (PlayableUISO reward in stage.rewards)
-                if (reward != null && owned.TryAdd(reward, 0)) ownedUI.Add(reward);
+            if (!resumeTravel)
+            {
+                TutorialProgress = stage.Tutorial != null ? new BattleTutorialView.Progress() : null;
+                yield return Battle(owned);
+                UnlockStageRewards(stage);
+                resumeTravel = true;
+                saveManager.Save();
+            }
             if (!string.IsNullOrEmpty(stage.travelScene))
                 yield return Travel();
+            AdvanceStage();
         }
+        CurrentStage = null;
+        Destroy(gameObject);
+    }
+
+    private void UnlockStageRewards(StageSO stage)
+    {
+        foreach (PlayableUISO reward in stage.rewards)
+            if (reward != null && owned.TryAdd(reward, 0)) ownedUI.Add(reward);
+    }
+
+    private void AdvanceStage()
+    {
+        resumeTravel = false;
+        stageIndex++;
+        saveManager.Save();
+    }
+
+    private IEnumerator LoadScene(string sceneName)
+    {
+        sceneLoad = SceneFade.LoadScene(sceneName);
+        yield return sceneLoad;
+        if (!sceneLoad.Succeeded)
+        {
+            CurrentStage = null;
+            StopAllCoroutines();
+            yield break;
+        }
+        if (restoreTimeOnLoad)
+        {
+            restoreTimeOnLoad = false;
+            Time.timeScale = 1f;
+        }
+    }
+
+    public void Save(SaveData data)
+    {
+        data.Set("stageIndex", stageIndex);
+        data.Set("resumeTravel", resumeTravel);
+        data.Set("entryHP", entryHP);
+        data.Set("maxHP", maxHP);
+        data.Set("equippedUI", EquippedUI);
+        data.Set("flowComplete", stageIndex >= stages.Length);
+        var stacks = new Dictionary<UIType, int>();
+        foreach (var item in owned)
+            stacks[item.Key.uiType] = item.Value;
+        data.Set("ownedUI", stacks);
+    }
+
+    public void Load(SaveData data)
+    {
+        stageIndex = Mathf.Clamp(data.Get("stageIndex", 0), 0, stages.Length);
+        resumeTravel = data.Get("resumeTravel", false);
+        entryHP = data.Get("entryHP", 0);
+        maxHP = data.Get("maxHP", 0);
+        EquippedUI = data.Get("equippedUI", UIType.HealthBar);
+        var stacks = data.Get<Dictionary<UIType, int>>("ownedUI");
+        if (stacks == null) return;
+
+        for (int i = 0; i < stageIndex + (resumeTravel && stageIndex < stages.Length ? 1 : 0); i++)
+            UnlockStageRewards(stages[i]);
+
+        foreach (PlayableUISO ui in ownedUI)
+            if (stacks.TryGetValue(ui.uiType, out int count)) owned[ui] = count;
+    }
+
+    private void OnDestroy()
+    {
+        if (saveManager != null) saveManager.Unregister(this);
     }
 
     private IEnumerator Battle(Dictionary<PlayableUISO, int> owned)
     {
         while (true)
         {
-            yield return SceneManager.LoadSceneAsync(CurrentStage.battleScene);
+            yield return LoadScene(CurrentStage.battleScene);
             Player player = FindFirstObjectByType<Player>();
             HealthModule health = player.BattleUnit.HealthCompo;
             if (maxHP == 0) SaveHealth(health);
@@ -62,6 +199,8 @@ public sealed class StageFlow : MonoBehaviour
             while (dyingBoss != null && dyingBoss.IsDying) yield return null;
             if (!health.IsDead)
             {
+                if (player.TryGetComponent(out BattleTutorialView tutorial) && tutorial.HasTutorial)
+                    yield return tutorial.PlayVictory();
                 SaveHealth(health);
                 foreach (PlayableUI ui in battleUI)
                     if (ui != null && ui.UISo != null && owned.ContainsKey(ui.UISo))
@@ -75,7 +214,7 @@ public sealed class StageFlow : MonoBehaviour
     {
         while (true)
         {
-            yield return SceneManager.LoadSceneAsync(CurrentStage.travelScene);
+            yield return LoadScene(CurrentStage.travelScene);
             if (FindFirstObjectByType<RunPlayer>() is RunPlayer runner)
             {
                 PatternManager patterns = FindFirstObjectByType<PatternManager>();

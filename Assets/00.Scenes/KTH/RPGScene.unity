@@ -178105,8 +178105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86b0b635eba998e8b9c1f706e24cadf3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTH_NextSceneSignal
-  _nextScene: {fileID: 102900000, guid: 1035a6846b06a184891c4f3232182f2f, type: 3}
-  _sceneName: KTH_Test1
+  _nextScene: {fileID: 102900000, guid: c0a07c56a39e42d4bd0f7be2538b2383, type: 3}
+  _sceneName: MainGameFlow
 --- !u!1 &917393414
 GameObject:
   m_ObjectHideFlags: 0
@@ -178566,7 +178566,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0683d6630337ce44a3ba1cbbc2b3f83, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RPGDialogueView_DLJ
+  m_EditorClassIdentifier: Assembly-CSharp::RPGDialogueView
   dialogue: {fileID: 11400000, guid: 6b56e53943e6b8a4b8b8d0a1eceab1ea, type: 2}
   portrait: {fileID: 588437318}
   speakerText: {fileID: 634955858}
@@ -179215,7 +179215,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b664e2e3522296d48b2c6d87acf6aff0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RPGKnightAnimation_DLJ
+  m_EditorClassIdentifier: Assembly-CSharp::RPGKnightAnimation
 --- !u!95 &1684002490
 Animator:
   serializedVersion: 7
@@ -179249,7 +179249,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a1cf8ad8943dcb34aa2d221186e75722, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RPGBoundaryReaction_DLJ
+  m_EditorClassIdentifier: Assembly-CSharp::RPGBoundaryReaction
   dialogueView: {fileID: 1075427337}
   boundaryDialogue: {fileID: 11400000, guid: 3d6435634bd76534eabb829b100d0a3d, type: 2}
   mapBoundaries:

@@ -66,7 +66,7 @@ public class KTH_Boss : KTH_Enemy
         IsDying = true;
 
         // 흔들림/애니메이터가 크기·위치를 덮어쓰지 않게 끔
-        if (TryGetComponent(out BossHitShake_DLJ shake)) shake.enabled = false;
+        if (TryGetComponent(out BossHitShake shake)) shake.enabled = false;
         foreach (Animator animator in GetComponentsInChildren<Animator>()) animator.enabled = false;
 
         SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>();

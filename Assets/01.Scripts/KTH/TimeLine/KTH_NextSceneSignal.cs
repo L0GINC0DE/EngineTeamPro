@@ -1,4 +1,5 @@
 using DG.Tweening;
+using DLJ.SceneTransitions;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
@@ -37,9 +38,12 @@ public class KTH_NextSceneSignal : MonoBehaviour
             }
             DontDestroyOnLoad(transform.root.gameObject);
             SceneManager.sceneLoaded += OnSceneLoaded;
+            // 컷씬이 직접 화면을 걷어내므로 SceneFade 없이 바로 로드
+            SceneManager.LoadScene(_sceneName);
+            return;
         }
 
-        SceneManager.LoadScene(_sceneName);
+        SceneFade.LoadScene(_sceneName);
     }
 
     // 새 씬 카메라에 캔버스 다시 붙이고 → 컷씬 화면 서서히 걷어냄 → 삭제

@@ -18,4 +18,5 @@ MonoBehaviour:
   rewards:
   - {fileID: 11400000, guid: 832165f0d0fa29847aa68220baebcc4a, type: 2}
   - {fileID: 11400000, guid: 9032bb86141a8ba459d77b963962173c, type: 2}
-  travelScene: RunningActionDialogue
+  travelScene: RunningRest
+  tutorial: {fileID: 0}

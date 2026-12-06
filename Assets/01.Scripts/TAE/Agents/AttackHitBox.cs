@@ -20,7 +20,7 @@ namespace _01.Scripts.TAE.Agents
             _hitCol.enabled = false;
         }
 
-        public bool TryParry(Vector2 playerPosition)
+        public bool TryParry(Vector2 playerPosition, out Vector2 contact)
         {
             var (center, size, angle) = Utility.GetWorldBox(_hitCol);
             Physics2D.OverlapBox(center, size, angle, parryFilter, parryHits);
@@ -41,6 +41,7 @@ namespace _01.Scripts.TAE.Agents
                 closestDistance = distance;
             }
 
+            contact = closest != null ? (Vector2)closest.transform.position : playerPosition;
             return closest != null && closest.TryParry();
         }
 

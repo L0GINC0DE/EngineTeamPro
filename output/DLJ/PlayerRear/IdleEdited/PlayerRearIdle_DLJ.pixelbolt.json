@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "name": "PlayerRearIdle_DLJ",
+  "width": 64,
+  "height": 77,
+  "palette": {
+    "a": "#0b080e",
+    "b": "#1e1326",
+    "c": "#341c43",
+    "d": "#514a8d",
+    "e": "#7d7c9e",
+    "f": "#8c9ce0",
+    "g": "#cddaec",
+    "h": "#cf004e",
+    "i": "#dfecff",
+    "j": "#e78990",
+    "k": "#f5fffe",
+    "l": "#ff0066",
+    "m": "#ffd2d5"
+  },
+  "anchor": [32, 77],
+  "symbols": {
+    "body": [
+      "......................jj........................................",
+      ".....................jmmj................jj.....................",
+      ".....................jmmj...............jmmj....................",
+      ".....................jmmj...............jmmj....................",
+      ".....................jmmmjj............jmmmj....................",
+      "......................jmmmmjj..........jmmj.....................",
+      "......................jjmmmmmj.........jmmj.....................",
+      "..................jjjj..jmmmmmj.......jmmmj.....................",
+      "..................jmmmjjjjmmmmmj....jjjmmj......................",
+      "..................jmmmmmmmmmmmmj....jmmmj.......................",
+      "...................jmmmmmmmmmjj......jmmjj......................",
+      "....................jjmmmmmmmj.......jmmmmj.....................",
+      "......................jjjmmmj...bbb..jmmmj......................",
+      ".......................jmmmmjbbbeeebbjmmmjj.....................",
+      ".....................jjmmmmmmeeeeeeeeemjmmmj....................",
+      "....................jmmmmjmmeeeeeeefeefbjjj.....................",
+      ".....................jjjjjjbdeeeeeeffffb........................",
+      "...........................bdeeeeeeefffb........................",
+      "...........................bdeeeddddeefb........................",
+      "...........................bdddddddddddb........................",
+      "...........................bdddddddddddb........................",
+      "...........................bdddddddddddb........................",
+      "............................bdddcccddcb.........................",
+      ".............................bcckkkccb..........................",
+      "...........................bbllllhllllbb........................",
+      "............................bllhhlhhllb.........................",
+      ".........................bbbbbahlhlhabbbbb......................",
+      "........................bddeeebahhhaabeeffb.....................",
+      ".......................bdeeddeblllllbbefffdb....................",
+      "........................bddeedbllllhbbddeedb....................",
+      ".......................bbddcaallllhhlaacddb.....................",
+      "......................bbddeeallllhhhladeeebb....................",
+      "........................aaallllllhhlllaaaa......................",
+      ".......................accalllllhhllllacca......................",
+      "......................bfcallllllhlllllaacab.....................",
+      "......................bfealllllhllllllaaaffb....................",
+      ".....................bfeblllllhllllhlla.befb....................",
+      ".....................beeallllllllllhlla.beeb....................",
+      ".....................beallllllllllhhlla.beeb....................",
+      "......................allllllllllhhlla..beeb....................",
+      ".....................lllllllllllhhhlla..bbbb....................",
+      "...................llllllllllllhhhllla..bfefb...................",
+      ".................llllllllllllhhhhhllldb.beefb...................",
+      "...............lllllllllllllhhhhhlllleb.bbcb....................",
+      "..............lllllllllllllhhhlhllllladb.acb.eee................",
+      "..............lllllllllllhhlllllllllada..acbegge................",
+      ".............llllhhlllllhlllllllllllaaaeeebgggge................",
+      ".............llh..hllllllllllllllllaaa.eggfggee.................",
+      "............ll....hllllllllllllhlllaca..eggccb..................",
+      "............l....hlllllllllllllhhlaaca...eebdb..................",
+      ".................llllllhhlllllhhclacca.....bdbb.................",
+      "................llllll...hlllla..lacc.......bdb.................",
+      "...............llllllh...llllaa..aaaaa......bcbb................",
+      "...............lllh....hlllaadaa.aaffb......bbdbb...............",
+      "...............lll.....ll.aeeffb.beeefb......bcgbb..............",
+      "...............ll.....ll..aeeefb.beeefb......bgigb..............",
+      "...............lh.....l....beeb...beeb.......bbgbb..............",
+      "..............................................bccb..............",
+      "...............................................bcb..............",
+      "................................................b..............."
+    ],
+    "boots": [
+      "..bedb...beeb....",
+      ".bbedb...befb....",
+      "bdddfb...bdefb...",
+      "bddddfb.beeeeeb..",
+      "bbbbbbb.bbbbbbb.."
+    ],
+    "shins": ["..bedb...beeb...."]
+  },
+  "frames": [
+    {
+      "name": "idle-01",
+      "duration": 200,
+      "layers": [
+        { "name": "body", "ops": [{ "op": "stamp", "symbol": "body", "x": 0, "y": 15 }] },
+        { "name": "boots", "ops": [{ "op": "stamp", "symbol": "boots", "x": 25, "y": 72 }] }
+      ]
+    },
+    {
+      "name": "idle-02",
+      "duration": 150,
+      "layers": [
+        { "name": "body", "ops": [{ "op": "stamp", "symbol": "body", "x": 0, "y": 15 }] },
+        { "name": "boots", "ops": [{ "op": "stamp", "symbol": "boots", "x": 25, "y": 72 }] }
+      ]
+    },
+    {
+      "name": "idle-03",
+      "duration": 150,
+      "layers": [
+        { "name": "body", "ops": [{ "op": "stamp", "symbol": "body", "x": 0, "y": 14 }] },
+        { "name": "boots", "ops": [{ "op": "stamp", "symbol": "boots", "x": 25, "y": 72 }] },
+        { "name": "shins", "ops": [{ "op": "stamp", "symbol": "shins", "x": 25, "y": 71 }] }
+      ]
+    },
+    {
+      "name": "idle-04",
+      "duration": 170,
+      "layers": [
+        { "name": "body", "ops": [{ "op": "stamp", "symbol": "body", "x": 0, "y": 14 }] },
+        { "name": "boots", "ops": [{ "op": "stamp", "symbol": "boots", "x": 25, "y": 72 }] },
+        { "name": "shins", "ops": [{ "op": "stamp", "symbol": "shins", "x": 25, "y": 71 }] }
+      ]
+    },
+    {
+      "name": "idle-05",
+      "duration": 160,
+      "layers": [
+        { "name": "body", "ops": [{ "op": "stamp", "symbol": "body", "x": 0, "y": 14 }] },
+        { "name": "boots", "ops": [{ "op": "stamp", "symbol": "boots", "x": 25, "y": 72 }] },
+        { "name": "shins", "ops": [{ "op": "stamp", "symbol": "shins", "x": 25, "y": 71 }] }
+      ]
+    },
+    {
+      "name": "idle-06",
+      "duration": 150,
+      "layers": [
+        { "name": "body", "ops": [{ "op": "stamp", "symbol": "body", "x": 0, "y": 15 }] },
+        { "name": "boots", "ops": [{ "op": "stamp", "symbol": "boots", "x": 25, "y": 72 }] }
+      ]
+    },
+    {
+      "name": "idle-07",
+      "duration": 150,
+      "layers": [
+        { "name": "body", "ops": [{ "op": "stamp", "symbol": "body", "x": 0, "y": 15 }] },
+        { "name": "boots", "ops": [{ "op": "stamp", "symbol": "boots", "x": 25, "y": 72 }] }
+      ]
+    },
+    {
+      "name": "idle-08",
+      "duration": 150,
+      "layers": [
+        { "name": "body", "ops": [{ "op": "stamp", "symbol": "body", "x": 0, "y": 15 }] },
+        { "name": "boots", "ops": [{ "op": "stamp", "symbol": "boots", "x": 25, "y": 72 }] }
+      ]
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": ["idle-01", "idle-02", "idle-03", "idle-04", "idle-05", "idle-06", "idle-07", "idle-08"],
+      "loop": true
+    }
+  },
+  "sheet": { "trim": false, "padding": 0, "columns": 4 }
+}

@@ -85,8 +85,15 @@ public class BcheraUITests
     public IEnumerator TitleUsesRealCanvasButtonsAndReusableModal()
     {
         yield return Load("title");
+        yield return new WaitUntil(() => !EndingUI.IsTransitioning, System.TimeSpan.FromSeconds(5),
+            () => Assert.Fail("The title fade never finished."));
         TitleUI title = Find<TitleUI>();
-        Assert.That(Application.CanStreamedLevelBeLoaded(Get<string>(title, "newGameScene")), Is.True);
+        const string introScene = "Assets/00.Scenes/KTH/RPGScene.unity";
+        const string continueScene = "Assets/00.Scenes/DLJ/MainGameFlow.unity";
+        Assert.That(Get<string>(title, "newGameScene"), Is.EqualTo(introScene));
+        Assert.That(Get<string>(title, "continueScene"), Is.EqualTo(continueScene));
+        Assert.That(Application.CanStreamedLevelBeLoaded(introScene), Is.True);
+        Assert.That(Application.CanStreamedLevelBeLoaded(continueScene), Is.True);
         CanvasGroup menu = Get<CanvasGroup>(title, "menu");
         Assert.That(menu.GetComponentsInChildren<Button>(true).Length, Is.EqualTo(4));
         SettingsPanel settings = Find<SettingsPanel>();
@@ -98,6 +105,7 @@ public class BcheraUITests
         int starts = 0;
         title.newGameRequested.AddListener(() => starts++);
         Set(title, "newGameScene", "");
+        Set(title, "continueScene", "");
         title.NewGame();
         Assert.That(starts, Is.Zero, "Settings must block the title behind it.");
         settings.transform.Find("Panel/Window/Close").GetComponent<Button>().onClick.Invoke();

@@ -26,6 +26,19 @@ namespace _01.Scripts.TAE.Combat.Patterns
         private bool finaleStarted;
 
         public bool IsComplete => pageIndex >= pages.Length;
+        public float RemainingSeconds
+        {
+            get
+            {
+                float remaining = 0f;
+                for (int i = Mathf.Max(0, pageIndex); i < pages.Length; i++)
+                {
+                    if (pages[i].duration <= 0f) return float.PositiveInfinity;
+                    remaining += pages[i].duration;
+                }
+                return Mathf.Max(0f, remaining - elapsed);
+            }
+        }
 
         private void Start()
         {
@@ -95,11 +108,11 @@ namespace _01.Scripts.TAE.Combat.Patterns
 
             Page page = pages[pageIndex];
             foreach (PatternRunner runner in page.runners)
-                runner.StopCycle();
+                if (runner != null) runner.StopCycle();
 
             if (!finaleStarted) return;
             foreach (PatternRunner runner in page.finaleRunners)
-                runner.StopCycle();
+                if (runner != null) runner.StopCycle();
         }
     }
 }

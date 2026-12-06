@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/00.Scenes/Bchera/00.Scene/title.unity
+    guid: 6b27d6d1caa59d54bad153ca3bd79181
+  - enabled: 1
     path: Assets/00.Scenes/DLJ/MainGameFlow.unity
     guid: c0a07c56a39e42d4bd0f7be2538b2383
   - enabled: 1
@@ -29,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/00.Scenes/KTH/KTH_Test1.unity
     guid: 1035a6846b06a184891c4f3232182f2f
+  - enabled: 1
+    path: Assets/00.Scenes/KTH/RPGScene.unity
+    guid: 7d3e5b5511c864f46a41d103f73fec8d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

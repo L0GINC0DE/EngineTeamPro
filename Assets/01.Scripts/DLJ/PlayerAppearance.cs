@@ -8,7 +8,12 @@ using UnityEngine.U2D.Animation;
 public class PlayerAppearance : MonoBehaviour
 {
     private const int FocusPadding = 4;
+    private const int ConfirmPulsePadding = 9;
+    private const float ConfirmPulseDuration = .34f;
     private static readonly int OutlineThickness = Shader.PropertyToID("_OutlineThickness");
+    private static readonly int PulseProgress = Shader.PropertyToID("_Progress");
+    private static readonly int PulsePixelUVSize = Shader.PropertyToID("_PixelUVSize");
+    private static readonly int TargetOutlineColor = Shader.PropertyToID("_TargetOutlineColor");
 
     [SerializeField] private SpriteRenderer bodyRenderer;
     [SerializeField] private PlayerWeaponAnimation weapon;
@@ -35,10 +40,16 @@ public class PlayerAppearance : MonoBehaviour
     private SpriteRenderer weaponFocusSource;
     private SpriteRenderer weaponFocusRenderer;
     private bool weaponWasHidden;
-    private readonly Dictionary<(Sprite source, bool isolateFrame), Sprite> focusSprites = new();
+    private readonly Dictionary<(Sprite source, int padding, bool isolateFrame), Sprite> paddedSprites = new();
+    private SpriteRenderer bodyPulse;
+    private SpriteRenderer weaponPulse;
+    private Material pulseMaterial;
+    private SpriteRenderer actionOutline;
+    private MaterialPropertyBlock actionOutlineProperties;
     private string capeState;
     public PlayerWeaponAnimation Weapon => weapon;
     internal SpriteRenderer BodyRenderer => bodyRenderer;
+    internal SpriteRenderer ActionOutlineRenderer => actionOutline;
     internal SpriteRenderer FocusedBodyRenderer => focusRenderer != null && focusRenderer.enabled ? focusRenderer : null;
     internal SpriteRenderer FocusedWeaponRenderer => weaponFocusRenderer != null && weaponFocusRenderer.enabled
         ? weaponFocusRenderer : weaponFocusSource;
@@ -84,7 +95,7 @@ public class PlayerAppearance : MonoBehaviour
         if (source == null) return;
         if (focusRenderer == null) CreateFocusPreview();
 
-        ConfigureFocusRenderer(focusRenderer, bodyRenderer, material);
+        ConfigureOverlayRenderer(focusRenderer, bodyRenderer, material);
         SpriteAnimation.ShowSprite(focusAnimationSource, focusAnimator, source);
         SpriteAnimation.PlayState(focusAnimator, BodyState(type.Value));
         SyncFocusFrame(focusRenderer, focusAnimationSource.sprite);
@@ -116,17 +127,22 @@ public class PlayerAppearance : MonoBehaviour
 
     private static SpriteRenderer CreateFocusRenderer(SpriteRenderer source, string name)
     {
-        var preview = new GameObject(name, typeof(SpriteRenderer));
-        preview.layer = source.gameObject.layer;
-        preview.transform.SetParent(source.transform, false);
-        var renderer = preview.GetComponent<SpriteRenderer>();
+        var renderer = CreateOverlayRenderer(source, name);
         var properties = new MaterialPropertyBlock();
         properties.SetFloat(OutlineThickness, 1f);
         renderer.SetPropertyBlock(properties);
         return renderer;
     }
 
-    private static void ConfigureFocusRenderer(SpriteRenderer renderer, SpriteRenderer source, Material material)
+    private static SpriteRenderer CreateOverlayRenderer(SpriteRenderer source, string name)
+    {
+        var overlay = new GameObject(name, typeof(SpriteRenderer));
+        overlay.layer = source.gameObject.layer;
+        overlay.transform.SetParent(source.transform, false);
+        return overlay.GetComponent<SpriteRenderer>();
+    }
+
+    private static void ConfigureOverlayRenderer(SpriteRenderer renderer, SpriteRenderer source, Material material)
     {
         renderer.sharedMaterial = material;
         renderer.sortingLayerID = source.sortingLayerID;
@@ -139,14 +155,14 @@ public class PlayerAppearance : MonoBehaviour
 
     private void SyncFocusFrame(SpriteRenderer renderer, Sprite source, bool isolateFrame = false)
     {
-        Sprite sprite = source != null && !source.packed ? GetFocusFrame(source, isolateFrame) : source;
+        Sprite sprite = source != null && !source.packed ? GetPaddedFrame(source, FocusPadding, isolateFrame) : source;
         if (renderer.sprite != sprite) renderer.sprite = sprite;
     }
 
-    private Sprite GetFocusFrame(Sprite source, bool isolateFrame)
+    private Sprite GetPaddedFrame(Sprite source, int padding, bool isolateFrame)
     {
-        var key = (source, isolateFrame);
-        if (focusSprites.TryGetValue(key, out Sprite sprite)) return sprite;
+        var key = (source, padding, isolateFrame);
+        if (paddedSprites.TryGetValue(key, out Sprite sprite)) return sprite;
 
         Rect rect = source.rect;
         Texture2D texture = source.texture;
@@ -154,30 +170,29 @@ public class PlayerAppearance : MonoBehaviour
         Vector2 pivot;
         if (isolateFrame)
         {
-            texture = CreatePaddedWeaponTexture(texture, rect);
+            texture = CreatePaddedTexture(texture, rect, padding);
             padded = new Rect(0f, 0f, texture.width, texture.height);
-            pivot = source.pivot + Vector2.one * FocusPadding;
+            pivot = source.pivot + Vector2.one * padding;
         }
         else
         {
-            padded = Rect.MinMaxRect(Mathf.Max(0f, rect.xMin - FocusPadding),
-                Mathf.Max(0f, rect.yMin - FocusPadding), Mathf.Min(texture.width, rect.xMax + FocusPadding),
-                Mathf.Min(texture.height, rect.yMax + FocusPadding));
+            padded = Rect.MinMaxRect(Mathf.Max(0f, rect.xMin - padding),
+                Mathf.Max(0f, rect.yMin - padding), Mathf.Min(texture.width, rect.xMax + padding),
+                Mathf.Min(texture.height, rect.yMax + padding));
             pivot = rect.position + source.pivot - padded.position;
         }
         sprite = Sprite.Create(texture, padded, new Vector2(pivot.x / padded.width, pivot.y / padded.height),
             source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
-        focusSprites.Add(key, sprite);
+        paddedSprites.Add(key, sprite);
         return sprite;
     }
 
-    private static Texture2D CreatePaddedWeaponTexture(Texture2D source, Rect rect)
+    private static Texture2D CreatePaddedTexture(Texture2D source, Rect rect, int padding)
     {
         int x = Mathf.RoundToInt(rect.x);
         int y = Mathf.RoundToInt(rect.y);
         int width = Mathf.RoundToInt(rect.width);
         int height = Mathf.RoundToInt(rect.height);
-        int padding = FocusPadding;
         bool linear = !GraphicsFormatUtility.IsSRGBFormat(source.graphicsFormat);
         var padded = new Texture2D(width + 2 * padding, height + 2 * padding, TextureFormat.RGBA32, false, linear)
         {
@@ -223,6 +238,91 @@ public class PlayerAppearance : MonoBehaviour
         return padded;
     }
 
+    internal void PlayBodyConfirmPulse() =>
+        PlayConfirmPulse(bodyRenderer, ref bodyPulse, "Body Confirm Pulse (DLJ)");
+
+    internal void PlayWeaponConfirmPulse()
+    {
+        if (weapon != null && weapon.TryGetComponent(out SpriteRenderer renderer))
+            PlayConfirmPulse(renderer, ref weaponPulse, "Weapon Confirm Pulse (DLJ)");
+    }
+
+    private void PlayConfirmPulse(SpriteRenderer source, ref SpriteRenderer overlay, string name)
+    {
+        if (!isActiveAndEnabled || source == null || !source.enabled || !source.gameObject.activeInHierarchy ||
+            source.sprite == null || source.sprite.packed) return;
+
+        if (!PrepareContourMaterial()) return;
+
+        if (overlay == null) overlay = CreateOverlayRenderer(source, name);
+        SpriteRenderer renderer = overlay;
+        DOTween.Kill(renderer);
+        ConfigureOverlayRenderer(renderer, source, pulseMaterial);
+        renderer.sortingOrder = source.sortingOrder + 1;
+        renderer.sprite = GetPaddedFrame(source.sprite, ConfirmPulsePadding, isolateFrame: true);
+
+        var properties = new MaterialPropertyBlock();
+        properties.SetVector(PulsePixelUVSize, renderer.sprite.texture.texelSize);
+        void SetProgress(float progress)
+        {
+            properties.SetFloat(PulseProgress, progress);
+            renderer.SetPropertyBlock(properties);
+        }
+
+        SetProgress(0f);
+        renderer.enabled = true;
+        DOVirtual.Float(0f, 1f, ConfirmPulseDuration, SetProgress)
+            .SetTarget(renderer).SetUpdate(UpdateType.Late, true).SetEase(Ease.Linear).SetAutoKill(true)
+            .OnKill(() =>
+            {
+                if (renderer == null) return;
+                renderer.enabled = false;
+                renderer.sprite = null;
+            });
+    }
+
+    internal void ShowActionTarget(SpriteRenderer target, Color color, UIType? fallbackBody = null)
+    {
+        Sprite sprite = target != null ? target.sprite : null;
+        if (sprite == null && fallbackBody.HasValue) sprite = GetBodySprite(fallbackBody.Value);
+        if (!isActiveAndEnabled || target == null || !target.enabled || !target.gameObject.activeInHierarchy ||
+            sprite == null || !PrepareContourMaterial())
+        {
+            if (actionOutline != null && actionOutline.enabled)
+            {
+                actionOutline.enabled = false;
+                actionOutline.sprite = null;
+            }
+            return;
+        }
+
+        if (actionOutline == null)
+        {
+            actionOutline = CreateOverlayRenderer(target, "Action Target Outline (DLJ)");
+            actionOutlineProperties = new MaterialPropertyBlock();
+        }
+        if (actionOutline.transform.parent != target.transform)
+            actionOutline.transform.SetParent(target.transform, false);
+        actionOutline.gameObject.layer = target.gameObject.layer;
+        ConfigureOverlayRenderer(actionOutline, target, pulseMaterial);
+        actionOutline.sortingOrder = target.sortingOrder + 1;
+        SyncFocusFrame(actionOutline, sprite, isolateFrame: true);
+        actionOutlineProperties.SetVector(PulsePixelUVSize, actionOutline.sprite.texture.texelSize);
+        color.a = 1f;
+        actionOutlineProperties.SetColor(TargetOutlineColor, color);
+        actionOutline.SetPropertyBlock(actionOutlineProperties);
+        actionOutline.enabled = true;
+    }
+
+    private bool PrepareContourMaterial()
+    {
+        if (pulseMaterial != null) return true;
+        var shader = Resources.Load<Shader>("PlayerConfirmPulse");
+        if (shader == null) return false;
+        pulseMaterial = new Material(shader);
+        return true;
+    }
+
     public void ShowWeapon(UIType type)
     {
         if (Weapon == null) return;
@@ -258,7 +358,7 @@ public class PlayerAppearance : MonoBehaviour
         if (material == null) return;
 
         if (weaponFocusRenderer == null) weaponFocusRenderer = CreateFocusRenderer(source, "Weapon Focus Preview (DLJ)");
-        ConfigureFocusRenderer(weaponFocusRenderer, source, material);
+        ConfigureOverlayRenderer(weaponFocusRenderer, source, material);
         weaponFocusRenderer.color = source.color;
         // Isolate the frame so the outline samples transparent pixels past the weapon's edges.
         SyncFocusFrame(weaponFocusRenderer, source.sprite, isolateFrame: true);
@@ -363,6 +463,9 @@ public class PlayerAppearance : MonoBehaviour
 
     private void OnDisable()
     {
+        ShowActionTarget(null, Color.clear);
+        if (bodyPulse != null) DOTween.Kill(bodyPulse);
+        if (weaponPulse != null) DOTween.Kill(weaponPulse);
         ShowFocusedBody(null, null);
         ShowFocusedWeapon(null);
         ResetBodyReveal();
@@ -373,12 +476,16 @@ public class PlayerAppearance : MonoBehaviour
 
     private void OnDestroy()
     {
-        foreach (var frame in focusSprites)
+        foreach (var frame in paddedSprites)
         {
             if (frame.Key.isolateFrame) Destroy(frame.Value.texture);
             Destroy(frame.Value);
         }
         if (focusRenderer != null) Destroy(focusRenderer.gameObject);
         if (weaponFocusRenderer != null) Destroy(weaponFocusRenderer.gameObject);
+        if (bodyPulse != null) Destroy(bodyPulse.gameObject);
+        if (weaponPulse != null) Destroy(weaponPulse.gameObject);
+        if (actionOutline != null) Destroy(actionOutline.gameObject);
+        if (pulseMaterial != null) Destroy(pulseMaterial);
     }
 }

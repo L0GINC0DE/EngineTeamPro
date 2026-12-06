@@ -19,6 +19,8 @@ namespace _01.Scripts.TAE.Managers
         public bool BattleEnded { get; private set; }
         public bool IsPlayerTurn => CurrentUnit != null && CurrentUnit == player;
         public bool CanPlayerAct => IsPlayerTurn && !isProcessing;
+        internal Func<IEnumerator> BeforeEnemyAttack { private get; set; }
+        internal Func<IEnumerator> AfterEnemyTurn { private get; set; }
 
         private void LateUpdate()
         {
@@ -124,10 +126,14 @@ namespace _01.Scripts.TAE.Managers
                     if (enemy.TryGetComponent(out KTH_Boss boss) && boss.isActiveAndEnabled
                         && boss.UsesManagedTurns && boss.target != null)
                     {
-                        bool completed = false;
-                        boss.TakeTurn(() => completed = true);
-                        while (!completed && IsAlive(player) && IsAlive(enemy) && boss != null && boss.isActiveAndEnabled)
-                            yield return null;
+                        if (BeforeEnemyAttack != null) yield return BeforeEnemyAttack();
+                        if (!CheckBattleEnd() && boss != null && boss.isActiveAndEnabled && boss.target != null)
+                        {
+                            bool completed = false;
+                            boss.TakeTurn(() => completed = true);
+                            while (!completed && IsAlive(player) && IsAlive(enemy) && boss != null && boss.isActiveAndEnabled)
+                                yield return null;
+                        }
                     }
                     else if (new AttackCommand(enemy, player).Execute())
                     {
@@ -135,6 +141,8 @@ namespace _01.Scripts.TAE.Managers
                     }
                 }
             }
+
+            if (AfterEnemyTurn != null && !CheckBattleEnd()) yield return AfterEnemyTurn();
 
             isProcessing = false;
             BeginPlayerTurn();
