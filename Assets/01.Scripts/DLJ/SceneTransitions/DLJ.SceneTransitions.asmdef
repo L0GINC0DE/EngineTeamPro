@@ -1,4 +1,5 @@
 {
     "name": "DLJ.SceneTransitions",
-    "rootNamespace": "DLJ.SceneTransitions"
+    "rootNamespace": "DLJ.SceneTransitions",
+    "references": ["Unity.ugui"]
 }

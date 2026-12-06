@@ -118,12 +118,13 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     {
         resumeTravel = false;
         stageIndex++;
+        entryHP = maxHP;
         saveManager.Save();
     }
 
-    private IEnumerator LoadScene(string sceneName)
+    private IEnumerator LoadScene(string sceneName, Vector2? heartViewport = null)
     {
-        sceneLoad = SceneFade.LoadScene(sceneName);
+        sceneLoad = SceneFade.LoadScene(sceneName, heartViewport: heartViewport);
         yield return sceneLoad;
         if (!sceneLoad.Succeeded)
         {
@@ -217,9 +218,18 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
 
     private IEnumerator Travel()
     {
+        Vector2? heartViewport = null;
+        if (FindFirstObjectByType<Player>() is Player battlePlayer && Camera.main is Camera camera)
+        {
+            var body = battlePlayer.GetComponentInChildren<SpriteRenderer>();
+            Vector3 center = body != null ? body.bounds.center : battlePlayer.transform.position;
+            heartViewport = camera.WorldToViewportPoint(center);
+        }
+
         while (true)
         {
-            yield return LoadScene(CurrentStage.travelScene);
+            yield return LoadScene(CurrentStage.travelScene, heartViewport);
+            heartViewport = null;
             if (FindFirstObjectByType<RunPlayer>() is RunPlayer runner)
             {
                 PatternManager patterns = FindFirstObjectByType<PatternManager>();

@@ -14,9 +14,19 @@ public sealed class GameOverUI : MonoBehaviour
     private void Awake()
     {
         playerHealth.OnDead += Show;
+        gameObject.SetActive(false);
+    }
+
+    private void OnEnable()
+    {
         retryButton.onClick.AddListener(Retry);
         titleButton.onClick.AddListener(ReturnToTitle);
-        gameObject.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        retryButton.onClick.RemoveListener(Retry);
+        titleButton.onClick.RemoveListener(ReturnToTitle);
     }
 
     private void OnDestroy()

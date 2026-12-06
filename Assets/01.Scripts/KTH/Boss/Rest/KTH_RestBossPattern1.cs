@@ -15,15 +15,9 @@ public class KTH_RestBossPattern1 : KTH_BossAction
     [SerializeField]private float enhancedFlyDuration = 0.8f;
     [SerializeField]private KTH_AttackBundle enhancedBundle = new() { baseDamage = 20f };
 
-    private Animator animator;
-    
-    private readonly int FireHash = Animator.StringToHash("IsFire");
+    [SerializeField] private Animator animator;
 
-
-    private void Awake()
-    {
-        animator = transform.GetChild(0).GetComponentInChildren<Animator>();
-    }
+    private static readonly int FireHash = Animator.StringToHash("IsFire");
 
     public override void Execute(KTH_Boss boss) => ExecuteTurn(boss, false, null);
 
