@@ -134,7 +134,7 @@ PrefabInstance:
     - target: {fileID: 628697374375852462, guid: 0a9f7268d4046024fbbf9ade60b64e9a, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 3ef4e800e93a275582fac3cc6e3b43fa, type: 3}
+      objectReference: {fileID: 7247564697799273448, guid: a609c86587d8ccb40b5659f5812a7547, type: 3}
     - target: {fileID: 1891153767067394349, guid: 0a9f7268d4046024fbbf9ade60b64e9a, type: 3}
       propertyPath: m_Name
       value: LastBossTimeLine

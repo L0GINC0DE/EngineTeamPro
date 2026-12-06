@@ -14,13 +14,14 @@ GameObject:
   - component: {fileID: 3083778433368719433}
   - component: {fileID: 3083778433368719434}
   - component: {fileID: 7461958203117462951}
+  - component: {fileID: 7563127858744379197}
   m_Layer: 0
   m_Name: Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4936837781155003418
 Transform:
   m_ObjectHideFlags: 0
@@ -196,6 +197,27 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7563127858744379197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2943675990633634669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb7626dd9537446392cd1288ec731d63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Agents.HealthModule
+  OnHitEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  runningHitInvulnerabilitySeconds: 1
+  maxHealth: 50
+  currentHealth: 0
+  hitEffect: {fileID: 11400000, guid: b7a909b72b8073a4d9707441e680441d, type: 2}
+  <TemporaryHealth>k__BackingField: 0
+  <HasReturnedShield>k__BackingField: 0
 --- !u!1 &4631292833176722466
 GameObject:
   m_ObjectHideFlags: 0
@@ -317,7 +339,7 @@ Transform:
   m_GameObject: {fileID: 6311784286147674967}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.87, y: -0.14, z: 0}
+  m_LocalPosition: {x: -1.186, y: -0.768, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
