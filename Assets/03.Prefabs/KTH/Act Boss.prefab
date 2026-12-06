@@ -648,6 +648,13 @@ MonoBehaviour:
   useManagedTurns: 0
   randomOrder: 1
   noRepeat: 1
+  absorbOnDeath: 1
+  deathOrbColor: {r: 1, g: 0.60027456, b: 0.103773475, a: 1}
+  deathOrbSize: 1.2
+  morphDuration: 0.45
+  jumpPower: 3
+  jumpDuration: 0.7
+  absorbDuration: 0.2
 --- !u!114 &8619312117065859618
 MonoBehaviour:
   m_ObjectHideFlags: 0

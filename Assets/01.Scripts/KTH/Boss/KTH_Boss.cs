@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
+using _01.Scripts.TAE.Agents;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -12,6 +14,20 @@ public class KTH_Boss : KTH_Enemy
     [Header("패턴 순서")]
     [SerializeField] private bool randomOrder = true;
     [SerializeField] private bool noRepeat = true;
+
+    [Header("사망 연출")]
+    [Tooltip("죽으면 원형으로 바뀌고 플레이어한테 점프해서 흡수됨")]
+    [SerializeField] private bool absorbOnDeath;
+    [SerializeField] private Color deathOrbColor = Color.white;
+    [SerializeField] private float deathOrbSize = 1.2f;
+    [SerializeField] private float morphDuration = 0.45f;
+    [SerializeField] private float jumpPower = 3f;
+    [SerializeField] private float jumpDuration = 0.7f;
+    [SerializeField] private float absorbDuration = 0.2f;
+
+    // 사망 연출 중엔 true → StageFlow가 끝날 때까지 다음 씬으로 안 넘어감
+    public bool IsDying { get; private set; }
+    private static Sprite circleSprite;
 
     public Transform target => _target;
     public bool UsesManagedTurns => useManagedTurns;
@@ -28,6 +44,115 @@ public class KTH_Boss : KTH_Enemy
             KTH_ParryModule player = FindAnyObjectByType<KTH_ParryModule>();
             if (player != null) _target = player.transform;
         }
+    }
+
+    private void Start()
+    {
+        // HealthModule은 BattleSetup이 BattleUnit 붙일 때 생기므로 Awake 말고 Start에서 구독
+        if (absorbOnDeath && TryGetComponent(out HealthModule health))
+            health.OnDead += PlayDeath;
+    }
+
+    private void OnDestroy()
+    {
+        if (TryGetComponent(out HealthModule health))
+            health.OnDead -= PlayDeath;
+    }
+
+    // 보스가 원으로 바뀜 → 플레이어한테 점프 → 흡수
+    private void PlayDeath()
+    {
+        if (IsDying || _target == null) return;
+        IsDying = true;
+
+        // 흔들림/애니메이터가 크기·위치를 덮어쓰지 않게 끔
+        if (TryGetComponent(out BossHitShake_DLJ shake)) shake.enabled = false;
+        foreach (Animator animator in GetComponentsInChildren<Animator>()) animator.enabled = false;
+
+        SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>();
+        SpriteRenderer main = TryGetComponent(out SpriteRenderer own) ? own : renderers.Length > 0 ? renderers[0] : null;
+        Vector3 start = main != null ? main.bounds.center : transform.position;
+        start.z = transform.position.z;
+        Renderer targetRenderer = _target.GetComponentInChildren<Renderer>();
+        Vector3 end = targetRenderer != null ? targetRenderer.bounds.center : _target.position;
+        end.z = start.z;
+
+        // 패턴 트윈이 보스 위치를 움직이고 있어도 상관없게 원은 따로 만듦
+        GameObject orb = new GameObject("DeathOrb");
+        orb.transform.position = start;
+        orb.transform.localScale = Vector3.zero;
+        SpriteRenderer orbRenderer = orb.AddComponent<SpriteRenderer>();
+        orbRenderer.sprite = GetCircleSprite();
+        orbRenderer.color = deathOrbColor;
+
+        TrailRenderer trail = orb.AddComponent<TrailRenderer>();
+        trail.emitting = false;
+        trail.time = 0.25f;
+        trail.widthMultiplier = deathOrbSize * 0.8f;
+        trail.widthCurve = AnimationCurve.Linear(0f, 1f, 1f, 0f);
+        trail.startColor = deathOrbColor;
+        trail.endColor = new Color(deathOrbColor.r, deathOrbColor.g, deathOrbColor.b, 0f);
+        trail.numCapVertices = 4;
+
+        if (main != null)
+        {
+            orbRenderer.sharedMaterial = main.sharedMaterial;
+            orbRenderer.sortingLayerID = main.sortingLayerID;
+            orbRenderer.sortingOrder = main.sortingOrder + 10;
+            trail.sharedMaterial = main.sharedMaterial;
+            trail.sortingLayerID = main.sortingLayerID;
+            trail.sortingOrder = main.sortingOrder + 9;
+        }
+
+        Sequence seq = DOTween.Sequence().SetLink(orb);
+        // 1. 보스가 쪼그라들며 사라지고 그 자리에서 원이 부풀어 나옴
+        seq.Insert(0f, transform.DOScale(transform.localScale * 0.2f, morphDuration).SetEase(Ease.InBack));
+        foreach (SpriteRenderer r in renderers)
+            seq.Insert(0f, r.DOFade(0f, morphDuration).SetEase(Ease.InQuad));
+        seq.Insert(morphDuration * 0.35f, orb.transform.DOScale(deathOrbSize, morphDuration).SetEase(Ease.OutBack));
+        seq.AppendCallback(() =>
+        {
+            foreach (SpriteRenderer r in renderers) r.enabled = false;
+        });
+        seq.AppendInterval(0.15f);
+        // 2. 플레이어한테 점프
+        seq.AppendCallback(() => trail.emitting = true);
+        seq.Append(orb.transform.DOJump(end, jumpPower, 1, jumpDuration).SetEase(Ease.InSine));
+        // 3. 흡수
+        seq.Append(orb.transform.DOScale(0f, absorbDuration).SetEase(Ease.InBack));
+        seq.Join(_target.DOPunchScale(Vector3.one * 0.15f, 0.3f, 6, 0.5f));
+        seq.AppendCallback(() => trail.emitting = false);
+        seq.AppendInterval(trail.time);
+        seq.OnComplete(() =>
+        {
+            IsDying = false;
+            Destroy(orb);
+        });
+    }
+
+    private static Sprite GetCircleSprite()
+    {
+        if (circleSprite != null) return circleSprite;
+
+        const int size = 256;
+        float half = size * 0.5f;
+        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        texture.wrapMode = TextureWrapMode.Clamp;
+        Color32[] pixels = new Color32[size * size];
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float distance = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(half, half));
+                byte alpha = (byte)(Mathf.Clamp01(half - distance) * 255f);
+                pixels[y * size + x] = new Color32(255, 255, 255, alpha);
+            }
+        }
+        texture.SetPixels32(pixels);
+        texture.Apply();
+        // PPU = size → 지름 1유닛, 크기는 deathOrbSize로 조절
+        circleSprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), size);
+        return circleSprite;
     }
 
     public KTH_BossAction NextAction

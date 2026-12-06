@@ -113,6 +113,13 @@ MonoBehaviour:
   - {fileID: 3083778433368719433}
   - {fileID: 3083778433368719434}
   _target: {fileID: 0}
+  absorbOnDeath: 1
+  deathOrbColor: {r: 0.027397156, g: 0, b: 1, a: 1}
+  deathOrbSize: 1.2
+  morphDuration: 0.45
+  jumpPower: 3
+  jumpDuration: 0.7
+  absorbDuration: 0.2
 --- !u!114 &3083778433368719433
 MonoBehaviour:
   m_ObjectHideFlags: 0

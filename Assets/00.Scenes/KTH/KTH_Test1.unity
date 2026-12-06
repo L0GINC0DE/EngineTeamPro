@@ -305,6 +305,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80117a163e1e56141820ab6ed0ece4a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTH_Speaker
+--- !u!1 &700414497 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2943675990633634669, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
+  m_PrefabInstance: {fileID: 1725915236}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &700414505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 700414497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb7626dd9537446392cd1288ec731d63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Agents.HealthModule
+  OnHitEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  runningHitInvulnerabilitySeconds: 1
+  maxHealth: 50
+  currentHealth: 0
+  hitEffect: {fileID: 11400000, guid: b7a909b72b8073a4d9707441e680441d, type: 2}
+  <TemporaryHealth>k__BackingField: 0
+  <HasReturnedShield>k__BackingField: 0
 --- !u!1 &977177906
 GameObject:
   m_ObjectHideFlags: 0
@@ -436,6 +462,7 @@ MonoBehaviour:
   OnHitEvent:
     m_PersistentCalls:
       m_Calls: []
+  runningHitInvulnerabilitySeconds: 1
   maxHealth: 50
   currentHealth: 0
   hitEffect: {fileID: 11400000, guid: b7a909b72b8073a4d9707441e680441d, type: 2}
@@ -627,10 +654,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6901f47fc5d3a3e47b6a27d82740f8c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTH_PlayerTurnAttack
-  boss: {fileID: 1861913616}
-  attackKey: 113
-  damage: 40
-  endTurnAfterAttack: 1
 --- !u!1 &1204945006
 GameObject:
   m_ObjectHideFlags: 0
@@ -710,7 +733,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2943675990633634669, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4541428142897615676, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
       propertyPath: m_LocalPosition.x
@@ -767,24 +790,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2943675990633634669, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 700414505}
   m_SourcePrefab: {fileID: 100100000, guid: c1b4649f736e04f4897c6162d0991755, type: 3}
 --- !u!1 &1858035599 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1551209110663627426, guid: 313977a48ab108b4792f8572c2865128, type: 3}
   m_PrefabInstance: {fileID: 1493481498933894140}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1861913616 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3326089356166625264, guid: 313977a48ab108b4792f8572c2865128, type: 3}
-  m_PrefabInstance: {fileID: 1493481498933894140}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1858035599}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6341fe838c84f744b65236e0a481d3f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KTH_Boss
 --- !u!114 &1861913625 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4705234747338858172, guid: 313977a48ab108b4792f8572c2865128, type: 3}
@@ -1813,7 +1828,7 @@ PrefabInstance:
     - target: {fileID: 2731118552181642497, guid: 607c76a16d527f245a8107d28690237e, type: 3}
       propertyPath: 'patterns.Array.data[1]'
       value: 
-      objectReference: {fileID: 1995465528}
+      objectReference: {fileID: 1995465527}
     - target: {fileID: 2731118552181642497, guid: 607c76a16d527f245a8107d28690237e, type: 3}
       propertyPath: 'patterns.Array.data[2]'
       value: 
@@ -2037,7 +2052,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 883226423338946787, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1045276473704708447, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
       propertyPath: InitialModule.startSizeY.minMaxState

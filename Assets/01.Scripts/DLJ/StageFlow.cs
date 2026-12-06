@@ -57,6 +57,9 @@ public sealed class StageFlow : MonoBehaviour
             TurnManager turns = TurnManager.Instance;
             do { yield return null; }
             while (!turns.BattleEnded);
+            // 보스 사망 연출(KTH_Boss)이 끝날 때까지 대기
+            KTH_Boss dyingBoss = FindFirstObjectByType<KTH_Boss>();
+            while (dyingBoss != null && dyingBoss.IsDying) yield return null;
             if (!health.IsDead)
             {
                 SaveHealth(health);
