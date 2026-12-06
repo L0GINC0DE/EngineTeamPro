@@ -1,55 +1,29 @@
-using csiimnida.CSILib.SoundManager.RunTime;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Rendering;
 
-// 스테이지 BGM과 배경을 담당. StageFlow(DDOL) 오브젝트에 붙은 AudioSource로 BGM을 유지하고,
-// 씬 로드 후 배경 스프라이트를 카메라에 맞춰 생성.
+// 스테이지 BGM과 배경을 담당. BGM은 BgmPlayer로 재생하고,
+// 배틀 씬 로드 후 배경 프리팹을 카메라에 맞춰 생성.
 public sealed class StageAmbience
 {
     private const int BackgroundSortingOrder = -1000;
 
-    private readonly AudioSource bgmSource;
-    private SoundSo currentBgm;
+    private readonly AudioMixerGroup bgmGroup;
 
-    public StageAmbience(GameObject owner, AudioMixerGroup bgmGroup)
+    public StageAmbience(AudioMixerGroup bgmGroup)
     {
-        bgmSource = owner.AddComponent<AudioSource>();
-        bgmSource.playOnAwake = false;
-        bgmSource.outputAudioMixerGroup = bgmGroup;
+        this.bgmGroup = bgmGroup;
     }
 
-    public void Apply(StageSO stage)
+    public void ApplyBattle(StageSO stage)
     {
-        PlayBgm(stage.Bgm);
+        BgmPlayer.Instance.Play(stage.Bgm, bgmGroup);
         SpawnBackground(stage.Background);
     }
 
-    public void PlayBgm(SoundSo sound)
+    public void ApplyTravel(StageSO stage)
     {
-        if (sound == null || sound.clip == null)
-        {
-            StopBgm();
-            return;
-        }
-        // 같은 BGM이면 재시작하지 않음 (패배 후 재도전 등).
-        if (sound == currentBgm && bgmSource.isPlaying) return;
-
-        currentBgm = sound;
-        bgmSource.clip = sound.clip;
-        bgmSource.loop = sound.loop;
-        bgmSource.priority = sound.Priority;
-        bgmSource.volume = sound.volume;
-        bgmSource.pitch = sound.pitch;
-        bgmSource.panStereo = sound.stereoPan;
-        bgmSource.spatialBlend = sound.SpatialBlend;
-        bgmSource.Play();
-    }
-
-    public void StopBgm()
-    {
-        currentBgm = null;
-        bgmSource.Stop();
+        BgmPlayer.Instance.Play(stage.TravelBgm, bgmGroup);
     }
 
     // Aseprite 프리팹은 레이어마다 자식 SpriteRenderer가 있으므로 SortingGroup으로 묶어서 통째로 맨 뒤에 둠.

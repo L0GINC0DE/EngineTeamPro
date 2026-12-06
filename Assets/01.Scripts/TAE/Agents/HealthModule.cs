@@ -15,6 +15,7 @@ namespace _01.Scripts.TAE.Agents
 
         public event Action OnDead;
         public event HealthChanged OnHealthChanged;
+        internal Func<int, int> ModifyIncomingDamage { get; set; }
 
         [SerializeField, Min(0f)] private float runningHitInvulnerabilitySeconds = 1f;
         [SerializeField] private int maxHealth = 50;
@@ -120,6 +121,9 @@ namespace _01.Scripts.TAE.Agents
         public void TakeDamage(int damage, Vector3 hitFrom)
         {
             if (damage <= 0 || IsDead) return;
+
+            damage = ModifyIncomingDamage?.Invoke(damage) ?? damage;
+            if (damage <= 0) return;
 
             int previous = currentHealth;
             SetHealth(currentHealth - damage, true);

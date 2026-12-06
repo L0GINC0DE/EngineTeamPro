@@ -17,7 +17,7 @@ MonoBehaviour:
   clip: {fileID: 8300000, guid: fb2b13040825be14f9caf134df3c43b7, type: 3}
   loop: 0
   Priority: 128
-  volume: 1
+  volume: 0.6
   pitch: 1.2
   stereoPan: 0
   SpatialBlend: 0

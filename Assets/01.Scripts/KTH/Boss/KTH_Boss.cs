@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using _01.Scripts.TAE.Agents;
@@ -23,6 +24,7 @@ public class KTH_Boss : KTH_Enemy
     [SerializeField] private float absorbDuration = 0.2f;
 
     public bool IsDying { get; private set; }
+    internal Func<KTH_BossAction, IEnumerator> BeforePattern { get; set; }
     private static Sprite circleSprite;
 
     public Transform target => _target;
@@ -200,7 +202,26 @@ public class KTH_Boss : KTH_Enemy
             index = randomOrder ? -1 : (index + 1) % patterns.Count;
         }
 
-        if (action != null) action.ExecuteTurn(this, enhanced, onComplete);
+        if (action == null)
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        IEnumerator leadIn = BeforePattern?.Invoke(action);
+        if (leadIn == null) action.ExecuteTurn(this, enhanced, onComplete);
+        else StartCoroutine(ExecuteAfterLeadIn(action, enhanced, onComplete, leadIn));
+    }
+
+    private IEnumerator ExecuteAfterLeadIn(KTH_BossAction action, bool enhanced, Action onComplete, IEnumerator leadIn)
+    {
+        yield return leadIn;
+
+        if (action != null && isActiveAndEnabled && IsAlive(transform) && IsAlive(target))
+            action.ExecuteTurn(this, enhanced, onComplete);
         else onComplete?.Invoke();
     }
+
+    private static bool IsAlive(Transform unit) => unit != null && unit.gameObject.activeInHierarchy
+        && (!unit.TryGetComponent(out HealthModule health) || !health.IsDead);
 }

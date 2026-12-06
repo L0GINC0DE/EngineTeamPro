@@ -1,3 +1,4 @@
+using System.Collections;
 using _01.Scripts.TAE;
 using _01.Scripts.TAE.Managers;
 using UnityEngine;
@@ -8,10 +9,12 @@ public class BattleSetup : MonoBehaviour
     [SerializeField] private BattleUnit enemy;
     [SerializeField] private BattleTutorialView tutorialView;
     [SerializeField] private EnemyHealthBar enemyHealthBar;
+    [SerializeField] private FinalBossVictoryView finalBossVictory;
+    [SerializeField] private FinalBossDialogueView finalBossDialogue;
 
-    private void Start()
+    private IEnumerator Start()
     {
-        if (TurnManager == null) return;
+        if (TurnManager == null) yield break;
 
         var flow = FindFirstObjectByType<StageFlow>();
         StageSO stage = flow != null ? flow.CurrentStage : null;
@@ -51,7 +54,9 @@ public class BattleSetup : MonoBehaviour
             TurnManager.AfterEnemyTurn = tutorialView.PlayFirstTurnEnd;
         }
         if (enemy != null && enemyHealthBar != null) enemyHealthBar.Bind(enemy.HealthCompo);
+        if (enemy != null && finalBossVictory != null) finalBossVictory.Bind(enemy.HealthCompo, flow);
         TurnManager.AddTurn(enemy);
+        while (finalBossDialogue != null && finalBossDialogue.IsPlayingOpening) yield return null;
         TurnManager.StartTurn();
     }
 }

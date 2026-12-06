@@ -9,7 +9,6 @@ public class Pattern6Data
     public float chargeTime = 1.2f;
     public float beamDuration = 2.5f;
     public float beamWidth = 9f;
-    [Range(0, 1)] public float successRatio = 0.8f;
     public float tickInterval = 0.25f;
     public int tickDamage = 5;
     public LayerMask hitMask = ~0;
@@ -20,14 +19,12 @@ public class KTH_LastBossPattern6 : KTH_BossAction
     private const float Overreach = 16f;
     private const float GrowTime = 0.15f;
     private const float StartGrace = 0.15f;
-    private const float HoldShake = 0.15f;
     private const float HitShake = 0.35f;
     private const string ChargeTrigger = "IsLaserCharge";
     private const string FireBool = "IsLaser";
     [SerializeField] private Transform muzzle;
     [SerializeField] private KTH_LaserBeam laserPrefab;
     [SerializeField] private GameObject chargePrefab;
-    [SerializeField] private KTH_AttackBundle bundle = new() { baseDamage = 0f };
     [SerializeField] private Pattern6Data p6d = new();
 
     private KTH_LaserBeam beam;
@@ -64,11 +61,13 @@ public class KTH_LastBossPattern6 : KTH_BossAction
         SetTrigger(animator, ChargeTrigger);
         StartCharge(kthBoss);
 
-        KTH_Throw.Windup(kthBoss, bundle, p6d.chargeTime, () =>
+        seq = DOTween.Sequence().SetLink(gameObject);
+        seq.AppendInterval(p6d.chargeTime);
+        seq.AppendCallback(() =>
         {
             StopCharge();
             SetBool(animator, FireBool, true);
-            Fire(kthBoss, _ =>
+            Fire(kthBoss, () =>
             {
                 SetBool(animator, FireBool, false);
                 onComplete?.Invoke();
@@ -97,15 +96,12 @@ public class KTH_LastBossPattern6 : KTH_BossAction
         charge = null;
     }
 
-    private void Fire(KTH_Boss kthBoss, Action<bool> onEnd)
+    private void Fire(KTH_Boss kthBoss, Action onEnd)
     {
         Transform target = kthBoss.target;
-        target.TryGetComponent(out KTH_ParryModule parry);
         target.TryGetComponent(out HealthModule targetHm);
 
-        parry?.BeginMash();
-
-        float elapsed = 0f, safe = 0f, tickTimer = 0f;
+        float elapsed = 0f, tickTimer = 0f;
         bool ended = false;
 
         if (beam != null)
@@ -120,16 +116,9 @@ public class KTH_LastBossPattern6 : KTH_BossAction
             if (ended) return;
             ended = true;
             endBeam = null;
-            parry?.EndMash();
-
-            float ratio = p6d.beamDuration > 0f ? safe / p6d.beamDuration : 1f;
-            bool success = ratio >= p6d.successRatio;
-            Debug.Log($"레이저 {ratio:P0} {success}");
-
-            if (success) parry?.OnParryEvent?.Invoke();
 
             if (beam != null) beam.Stop();
-            onEnd?.Invoke(success);
+            onEnd?.Invoke();
         }
         endBeam = End;
 
@@ -142,40 +131,28 @@ public class KTH_LastBossPattern6 : KTH_BossAction
             elapsed += dt;
 
             Shot shot = Cast(kthBoss, target);
-            bool holding = parry != null && parry.IsHolding;
-            bool hitPlayer = shot.hit && shot.hitTarget;
-
-            if (!hitPlayer || holding || elapsed <= StartGrace) safe += dt;
-            DrawBeam(shot, hitPlayer, holding, elapsed);
+            DrawBeam(shot, elapsed);
 
             tickTimer += dt;
             if (tickTimer < p6d.tickInterval) return;
             tickTimer -= p6d.tickInterval;
 
-            if (!hitPlayer) return;
-            if (holding)
-            {
-                Shake(HoldShake);
-            }
-            else if (elapsed > StartGrace)
-            {
-                Shake(HitShake);
-                if (targetHm != null) targetHm.TakeDamage(p6d.tickDamage, shot.from);
-            }
+            if (!shot.hitTarget || elapsed <= StartGrace) return;
+
+            Shake(HitShake);
+            if (targetHm != null) targetHm.TakeDamage(p6d.tickDamage, shot.from);
         });
         seq.OnComplete(End);
         seq.OnKill(End);
     }
 
-    private void DrawBeam(Shot shot, bool hitPlayer, bool holding, float elapsed)
+    private void DrawBeam(Shot shot, float elapsed)
     {
         if (beam == null) return;
 
-        bool parting = hitPlayer && holding;
-        bool cut = shot.hit && !hitPlayer;
+        bool cut = shot.hit && !shot.hitTarget;
         beam.Aim(shot.from, shot.dir, cut ? shot.distance : shot.maxDistance);
-        beam.SetSplit(parting ? shot.distance : -1f);
-        beam.SetImpact(parting || cut);
+        beam.SetImpact(cut);
 
         float grow = Mathf.Clamp01(Mathf.Min(elapsed, p6d.beamDuration - elapsed) / GrowTime);
         beam.SetWidth(p6d.beamWidth * grow);

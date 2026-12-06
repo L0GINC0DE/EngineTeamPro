@@ -75,7 +75,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     private IEnumerator Start()
     {
         DontDestroyOnLoad(gameObject);
-        ambience = new StageAmbience(gameObject, bgmMixerGroup);
+        ambience = new StageAmbience(bgmMixerGroup);
         saveManager = SaveManager.Instance;
         DontDestroyOnLoad(saveManager.gameObject);
         saveManager.Register(this);
@@ -183,7 +183,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
         while (true)
         {
             yield return LoadScene(CurrentStage.battleScene);
-            ambience.Apply(CurrentStage);
+            ambience.ApplyBattle(CurrentStage);
             Player player = FindFirstObjectByType<Player>();
             HealthModule health = player.BattleUnit.HealthCompo;
             if (maxHP == 0) SaveHealth(health);
@@ -225,7 +225,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
         while (true)
         {
             yield return LoadScene(CurrentStage.travelScene);
-            ambience.StopBgm();
+            ambience.ApplyTravel(CurrentStage);
             if (FindFirstObjectByType<RunPlayer>() is RunPlayer runner)
             {
                 PatternManager patterns = FindFirstObjectByType<PatternManager>();

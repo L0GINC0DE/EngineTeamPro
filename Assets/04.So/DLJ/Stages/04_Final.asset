@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StageSO
   stageName: "\uCD5C\uC885 \uBCF4\uC2A4"
   battleScene: FinalBoss
-  bossPrefab: {fileID: 3326089356166625264, guid: 313977a48ab108b4792f8572c2865128, type: 3}
+  bossPrefab: {fileID: 0}
   rewards: []
   travelScene: 
   tutorial: {fileID: 0}
   bgm: {fileID: 11400000, guid: 38ab6f01b5ba24c4ca1d61531a74bc78, type: 2}
+  travelBgm: {fileID: 0}
   background: {fileID: 0}

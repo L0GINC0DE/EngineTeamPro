@@ -20,4 +20,5 @@ MonoBehaviour:
   travelScene: RunningRest
   tutorial: {fileID: 0}
   bgm: {fileID: 11400000, guid: afcd50225901a4d4d98aeed3c51fc899, type: 2}
+  travelBgm: {fileID: 11400000, guid: 65bed991dee7b4d45957e1e06a5dea9d, type: 2}
   background: {fileID: -2253911629886400664, guid: 430b89f367ff4ec18492597f98ac72a3, type: 3}
