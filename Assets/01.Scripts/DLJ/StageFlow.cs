@@ -9,6 +9,7 @@ using Bchera;
 using DLJ.SceneTransitions;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 
 public sealed class StageFlow : MonoBehaviour, ISaveable
 {
@@ -30,6 +31,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     private SceneFade.LoadRequest sceneLoad;
     private bool restoreTimeOnLoad;
     private StageAmbience ambience;
+    private string externallyLoadedScene;
 
     private static bool continueRequested;
     public UIType EquippedUI { get; private set; } = UIType.HealthBar;
@@ -99,7 +101,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
             if (!resumeTravel)
             {
                 TutorialProgress = stage.Tutorial != null ? new BattleTutorialView.Progress() : null;
-                yield return Battle(owned);
+                yield return stage.isBattle ? Battle(owned) : PlayScene();
                 UnlockStageRewards(stage);
                 resumeTravel = true;
                 saveManager.Save();
@@ -128,6 +130,10 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
 
     private IEnumerator LoadScene(string sceneName, Vector2? heartViewport = null)
     {
+        string alreadyLoaded = externallyLoadedScene;
+        externallyLoadedScene = null;
+        if (alreadyLoaded == sceneName) yield break;
+
         sceneLoad = SceneFade.LoadScene(sceneName, heartViewport: heartViewport);
         yield return sceneLoad;
         if (!sceneLoad.Succeeded)
@@ -184,7 +190,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
         while (true)
         {
             yield return LoadScene(CurrentStage.battleScene);
-            ambience.ApplyBattle(CurrentStage);
+            ambience.ApplyStage(CurrentStage);
             Player player = FindFirstObjectByType<Player>();
             HealthModule health = player.BattleUnit.HealthCompo;
             if (maxHP == 0) SaveHealth(health);
@@ -221,6 +227,24 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
         }
     }
 
+    // 배틀이 아닌 스테이지: StageSceneComplete가 있으면 그 신호를, 없으면 씬이 스스로 다른 씬으로 넘어갈 때까지 대기.
+    private IEnumerator PlayScene()
+    {
+        yield return LoadScene(CurrentStage.battleScene);
+        ambience.ApplyStage(CurrentStage);
+        Scene stageScene = SceneManager.GetActiveScene();
+        StageSceneComplete complete = FindFirstObjectByType<StageSceneComplete>();
+        if (complete != null)
+        {
+            yield return new WaitUntil(() => complete == null || complete.IsComplete);
+            yield break;
+        }
+
+        yield return new WaitUntil(() => SceneManager.GetActiveScene() != stageScene);
+        // 씬이 직접 다음 씬을 로드했으니, 다음 스테이지가 같은 씬이면 다시 로드하지 않음.
+        externallyLoadedScene = SceneManager.GetActiveScene().name;
+    }
+
     private IEnumerator Travel()
     {
         Vector2? heartViewport = null;
@@ -228,7 +252,10 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
         {
             var body = battlePlayer.GetComponentInChildren<SpriteRenderer>();
             Vector3 center = body != null ? body.bounds.center : battlePlayer.transform.position;
-            heartViewport = camera.WorldToViewportPoint(center);
+            // 카메라 뷰포트(레터박스 영역) 좌표를 화면 전체 기준 좌표로 변환. SceneFade는 전체 화면 Overlay라서.
+            Vector2 viewport = camera.WorldToViewportPoint(center);
+            Rect rect = camera.rect;
+            heartViewport = rect.position + Vector2.Scale(viewport, rect.size);
         }
 
         while (true)

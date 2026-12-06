@@ -17,6 +17,8 @@ public class RPGCMovement : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        // FixedUpdate 이동 + LateUpdate 카메라(Damping) 사이의 떨림 방지.
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
     }
 
     private void FixedUpdate()

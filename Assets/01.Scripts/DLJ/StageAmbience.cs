@@ -15,7 +15,7 @@ public sealed class StageAmbience
         this.bgmGroup = bgmGroup;
     }
 
-    public void ApplyBattle(StageSO stage)
+    public void ApplyStage(StageSO stage)
     {
         BgmPlayer.Instance.Play(stage.Bgm, bgmGroup);
         SpawnBackground(stage.Background);
@@ -51,7 +51,8 @@ public sealed class StageAmbience
         if (!view.orthographic || !TryGetBounds(background, out Bounds bounds)) return;
 
         // 화면을 꽉 채우도록 비율 유지 확대 후, 묶음 중심을 카메라 중심에 맞춤.
-        float viewHeight = view.orthographicSize * 2f;
+        // AspectRatioKeeper가 아직 카메라 크기를 안 키웠을 수 있어서 배율을 미리 반영 (커버용이라 조금 커도 무방).
+        float viewHeight = view.orthographicSize * 2f * AspectRatioKeeper.SizeFactor;
         float viewWidth = viewHeight * view.aspect;
         float scale = Mathf.Max(viewWidth / bounds.size.x, viewHeight / bounds.size.y);
         root.localScale = Vector3.Scale(root.localScale, new Vector3(scale, scale, 1f));

@@ -280,6 +280,7 @@ public class PlayerUIManager : MonoBehaviour
     {
         if (CurrentStep == SelectionStep.Player) return;
 
+        SfxPlayer.Play(SfxType.Click);
         bool cancelBody = CurrentStep == SelectionStep.Weapon || selectedPlayer == null;
         PlayableUI cancelled;
         if (!cancelBody)

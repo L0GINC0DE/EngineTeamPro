@@ -97,6 +97,7 @@ public sealed class DialogueActionMenu : MonoBehaviour
 
     private void Choose()
     {
+        SfxPlayer.Play(SfxType.Click);
         string response = choices[selectedChoice].response;
         Close(restoreFocus: false);
         if (!string.IsNullOrWhiteSpace(response)) dialogue.Text = response;

@@ -167,12 +167,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1fee34517f564e16baf5da920471d101, type: 2}
   - {fileID: 11400000, guid: 1fee34517f564e16baf5da920471d103, type: 2}
   - {fileID: 11400000, guid: 1fee34517f564e16baf5da920471d102, type: 2}
+  - {fileID: 11400000, guid: 14d1c705891d36445bbc3453f6a01f38, type: 2}
   - {fileID: 11400000, guid: 1fee34517f564e16baf5da920471d104, type: 2}
   startingUI:
   - {fileID: 11400000, guid: 8b037d5f06af6e64a897aea217b5779b, type: 2}
   - {fileID: 11400000, guid: 25dc064a85d9fac4c873bb385949ce45, type: 2}
   - {fileID: 11400000, guid: 5cf6a582a54c00d4fbd39ef645bd6d6c, type: 2}
   ownedUI: []
+  bgmMixerGroup: {fileID: 24300002, guid: 18dbd229627698846934e4865f1760c3, type: 2}
 --- !u!1 &746472916
 GameObject:
   m_ObjectHideFlags: 0

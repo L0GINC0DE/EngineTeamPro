@@ -5,6 +5,8 @@ using UnityEngine;
 public sealed class StageSO : ScriptableObject
 {
     public string stageName;
+    [Tooltip("끄면 배틀 없이 battleScene을 로드하고, 씬의 StageSceneComplete가 완료될 때까지 대기.")]
+    public bool isBattle = true;
     public string battleScene = "PlayerTest";
     public KTH_Boss bossPrefab;
     public PlayableUISO[] rewards;

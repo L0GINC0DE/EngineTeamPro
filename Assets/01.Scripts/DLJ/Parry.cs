@@ -45,6 +45,7 @@ public class Parry : MonoBehaviour
 
     private void PlaySuccessFeedback()
     {
+        SfxPlayer.Play(SfxType.Parry);
         if (parryShakeStrength > 0f)
             ParryShake.CreateEvent(transform.position, Vector3.right * parryShakeStrength);
 

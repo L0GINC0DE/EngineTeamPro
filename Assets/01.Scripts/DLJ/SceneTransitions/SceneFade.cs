@@ -71,6 +71,9 @@ namespace DLJ.SceneTransitions
         public static bool CanLoad(string sceneName) =>
             !string.IsNullOrWhiteSpace(sceneName) && Application.CanStreamedLevelBeLoaded(sceneName);
 
+        // 화면이 어두워지기 시작할 때 호출. 인자는 페이드 아웃 시간(초). (BGM 페이드 아웃 등에 사용)
+        public static event System.Action<float> TransitionStarted;
+
         public static LoadRequest LoadScene(string sceneName, float? fadeSeconds = null, Vector2? heartViewport = null)
         {
             if (!CanLoad(sceneName))
@@ -109,6 +112,7 @@ namespace DLJ.SceneTransitions
             {
                 current = pending.Dequeue();
                 battleExitElapsed = 0f;
+                TransitionStarted?.Invoke(current.FadeSeconds ?? fadeOutSeconds);
             }
             if (current != null)
             {

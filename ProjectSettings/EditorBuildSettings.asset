@@ -41,6 +41,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/00.Scenes/Bchera/00.Scene/ending.unity
     guid: 84dd1d54f1d2c7447b04ed2d63ece7f0
+  - enabled: 1
+    path: Assets/00.Scenes/DLJ/Nothing.unity
+    guid: c9e1f7bf910bfef48b16c54db030cb8d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

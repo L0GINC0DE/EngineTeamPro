@@ -50,7 +50,11 @@ public class Player : MonoBehaviour
         if (DefenseStats != null) DefenseStats.isDefending = false;
     }
 
-    private void PlayDamageRing() => SpawnHitRing(IsDamagingParry);
+    private void PlayDamageRing()
+    {
+        SfxPlayer.Play(SfxType.Hit);
+        SpawnHitRing(IsDamagingParry);
+    }
 
     internal void PlayParryHitFeedback()
     {

@@ -46,6 +46,7 @@ public class BattleSetup : MonoBehaviour
 
             if ((managedBoss != null || enemy.type == UnitType.Boss) && !enemy.TryGetComponent<BossHitShake>(out _))
                 enemy.gameObject.AddComponent<BossHitShake>();
+            enemy.HealthCompo.OnHitEvent.AddListener(() => SfxPlayer.Play(SfxType.EnemyHit));
         }
         if (tutorialView != null && stage != null && stage.Tutorial != null)
         {
