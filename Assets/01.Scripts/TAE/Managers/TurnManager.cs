@@ -1,40 +1,39 @@
+using System;
 using System.Collections;
-using System.Collections.Generic;
-using CoreLib;
+using _01.Scripts.TAE.CoreLib;
 using UnityEngine;
 
 namespace _01.Scripts.TAE.Managers
 {
     public class TurnManager : MonoSingleton<TurnManager>
     {
-        private enum BattleState { Ready, PlayerTurn, Processing, Ended }
-
-        private BattleState state;
-        
         [SerializeField] private BattleUnit player;
         [SerializeField] private float turnDelay = 0.8f;
+        [SerializeField] private ParticleSystem enemyHitParticles;
 
-        private readonly List<BattleUnit> enemies = new();
+        private BattleUnit enemy;
         private bool isProcessing;
 
         public BattleUnit CurrentUnit { get; private set; }
+        internal int PlayerTurnNumber { get; private set; }
         public bool BattleEnded { get; private set; }
         public bool IsPlayerTurn => CurrentUnit != null && CurrentUnit == player;
+        public bool CanPlayerAct => IsPlayerTurn && !isProcessing;
+        internal Func<IEnumerator> BeforeEnemyAttack { private get; set; }
+        internal Func<IEnumerator> AfterEnemyTurn { private get; set; }
 
         private void LateUpdate()
         {
             if (CurrentUnit != null && !isProcessing) CheckBattleEnd();
         }
 
-        public void AddTurn(IEnumerable<BattleUnit> units)
+        public void AddTurn(BattleUnit unit)
         {
             if (isProcessing) return;
 
             CurrentUnit = null;
-            enemies.Clear();
+            enemy = unit;
             BattleEnded = false;
-
-            if (units != null) enemies.AddRange(units);
         }
 
         public void StartTurn()
@@ -45,31 +44,47 @@ namespace _01.Scripts.TAE.Managers
             BeginPlayerTurn();
         }
 
-        public bool PlayerAttack(BattleUnit target)
+        public bool PlayerAttack(BattleUnit target) => PlayerAttack(target, null);
+
+        public bool PlayerAttack(BattleUnit target, Func<BattleUnit, Func<bool>, IEnumerator> playAnimation,
+            Func<BattleUnit, bool> executeAttack = null, Action<BattleUnit, ParticleSystem> onDamage = null)
         {
-            if (!isActiveAndEnabled || isProcessing) return false;
-            if (!IsPlayerTurn) return false;
-            if (target == null || !enemies.Contains(target) || !IsAlive(target)) return false;
+            if (!isActiveAndEnabled || !CanPlayerAct) return false;
+            if (target != enemy || !IsAlive(target)) return false;
+            if (!IsAlive(player) || player == target) return false;
+            var attacker = player.AttackCompo;
+            if (executeAttack == null && (attacker == null || !attacker.CanAttack)) return false;
 
-            state = BattleState.Processing;
-            bool executed = new AttackCommand(player, target).Execute();
-
-            if (!executed) 
+            isProcessing = true;
+            bool ApplyHit()
             {
-                state = BattleState.PlayerTurn;
-                return false;
+                if (!IsAlive(player) || !IsAlive(target)) return false;
+                var health = target.HealthCompo;
+                int previousHealth = health.CurrentHealth;
+                Vector3 hitPosition = target.transform.position;
+                bool applied = executeAttack?.Invoke(target) ?? new AttackCommand(player, target).Execute();
+                if (!applied) return false;
+                if (health.CurrentHealth < previousHealth)
+                {
+                    var particles = SpawnHitParticles(hitPosition);
+                    onDamage?.Invoke(target, particles);
+                }
+                Debug.Log($"플레이어가 적 [{target.name}]을 공격", target);
+                return true;
             }
 
-            Debug.Log($"플레이어가 적 [{target.name}]을 공격", target);
-            EndTurn();
+            IEnumerator animation = playAnimation?.Invoke(target, ApplyHit);
+            if (animation == null) ApplyHit();
+            StartCoroutine(EnemyRoutine(animation));
             return true;
         }
 
+        internal ParticleSystem SpawnHitParticles(Vector3 position) => enemyHitParticles != null
+            ? Instantiate(enemyHitParticles, position, Quaternion.identity) : null;
 
         public void EndTurn()
         {
-            if (!isActiveAndEnabled || isProcessing) return;
-            if (!IsPlayerTurn) return;
+            if (!isActiveAndEnabled || !CanPlayerAct) return;
 
             isProcessing = true;
             StartCoroutine(EnemyRoutine());
@@ -78,6 +93,7 @@ namespace _01.Scripts.TAE.Managers
         private void BeginPlayerTurn()
         {
             if (CheckBattleEnd()) return;
+            PlayerTurnNumber++;
             CurrentUnit = player;
             Debug.Log("플레이어 턴", player);
         }
@@ -93,35 +109,44 @@ namespace _01.Scripts.TAE.Managers
             return true;
         }
 
-        public BattleUnit GetFirstLivingEnemy() => enemies.Find(IsAlive);
+        public BattleUnit GetFirstLivingEnemy() => IsAlive(enemy) ? enemy : null;
 
-        
-
-        private IEnumerator EnemyRoutine()
+        private IEnumerator EnemyRoutine(IEnumerator playerAnimation = null)
         {
-            foreach (var enemy in enemies)
+            if (playerAnimation != null) yield return playerAnimation;
+
+            if (!CheckBattleEnd())
             {
-                EnemyTurn(enemy);
+                CurrentUnit = enemy;
+                Debug.Log($"적 턴: {enemy.name}", enemy);
                 yield return new WaitForSeconds(turnDelay);
 
-                if (!CheckBattleEnd() || IsAlive(enemy))
+                if (!CheckBattleEnd())
                 {
-                    new AttackCommand(CurrentUnit, player).Execute();
-                    Debug.Log($"적 공격");
+                    if (enemy.TryGetComponent(out KTH_Boss boss) && boss.isActiveAndEnabled
+                        && boss.UsesManagedTurns && boss.target != null)
+                    {
+                        if (BeforeEnemyAttack != null) yield return BeforeEnemyAttack();
+                        if (!CheckBattleEnd() && boss != null && boss.isActiveAndEnabled && boss.target != null)
+                        {
+                            bool completed = false;
+                            boss.TakeTurn(() => completed = true);
+                            while (!completed && IsAlive(player) && IsAlive(enemy) && boss != null && boss.isActiveAndEnabled)
+                                yield return null;
+                        }
+                    }
+                    else if (new AttackCommand(enemy, player).Execute())
+                    {
+                        Debug.Log("적 공격", enemy);
+                    }
                 }
             }
+
+            if (AfterEnemyTurn != null && !CheckBattleEnd()) yield return AfterEnemyTurn();
 
             isProcessing = false;
             BeginPlayerTurn();
         }
-
-        private void EnemyTurn(BattleUnit enemy)
-        {
-            if (CheckBattleEnd() || !IsAlive(enemy)) return;
-            CurrentUnit = enemy;
-            Debug.Log($"적 턴: {CurrentUnit.name}", enemy);
-        }
-
 
         private static bool IsAlive(BattleUnit unit) => unit != null && unit.IsAlive;
     }

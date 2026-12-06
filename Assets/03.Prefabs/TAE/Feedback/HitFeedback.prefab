@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32ce29f826614e5d955575a72448565b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.KTH.Effects.EffectPlayer
-  <Item>k__BackingField: {fileID: 0}
+  <Item>k__BackingField: {fileID: 11400000, guid: fbe97d2b64de56c4e85a7536d18efe40, type: 2}
 --- !u!114 &2180523739155993364
 MonoBehaviour:
   m_ObjectHideFlags: 0

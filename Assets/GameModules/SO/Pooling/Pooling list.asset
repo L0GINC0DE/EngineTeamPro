@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79602c622e6d4945a03a58f5ae376c7f, type: 3}
+  m_Name: Pooling list
+  m_EditorClassIdentifier: Assembly-CSharp::Systems.PoolingListSO
+  list:
+  - {fileID: 11400000, guid: ce3cd8561831707409d0fc3f0f94f0ef, type: 2}
+  - {fileID: 11400000, guid: c7548b820aa3f97418529b53362554bd, type: 2}
+  - {fileID: 11400000, guid: 0258f6cf13b754446a6b270f57eb4106, type: 2}
+  - {fileID: 11400000, guid: 38165a4c3eccc6e45a7178f42a2489ac, type: 2}
+  - {fileID: 11400000, guid: 09d2d9cbf220454895822cfee219c8fe, type: 2}
+  - {fileID: 11400000, guid: cb18099f58a0459895ec10ea318f6d3a, type: 2}
+  - {fileID: 11400000, guid: 041b8cc7a9b1437ba6ff58b6cbdcbc2b, type: 2}
+  - {fileID: 11400000, guid: 979524b39f40464b82dc1c3cbc93a5d7, type: 2}
+  - {fileID: 11400000, guid: 526c8a128779407b81cf3130362da321, type: 2}
+  - {fileID: 11400000, guid: 1a4a1f4220f54034a878f561d634d93d, type: 2}
+  - {fileID: 11400000, guid: 40458070c0c44de3bd5c58923e5b0b55, type: 2}
+  - {fileID: 11400000, guid: 58352717c2c145f29d7965a111523ee6, type: 2}
+  - {fileID: 11400000, guid: 4a1e28c6da1b45aaa79a4a096ff69fc8, type: 2}
+  - {fileID: 11400000, guid: 5dd3c6f11c1447fc8a3d2b4209ded36c, type: 2}
+  - {fileID: 11400000, guid: 721cc9c6f78a43fa847c4cc712c5bdc6, type: 2}
+  - {fileID: 11400000, guid: 44e2f9dd0bdf4cc886cfeb8504a23258, type: 2}

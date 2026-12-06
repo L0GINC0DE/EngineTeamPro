@@ -1,45 +1,94 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class KTH_Boss : KTH_Enemy
 {
-    // 패턴을 에셋 없이 보스에 직접 넣는다. 인스펙터에서 + 누른 뒤 드롭다운으로 패턴 종류를 고르면 된다
-    [SerializeReference, KTH_SubclassSelector]
-    private List<KTH_BossAction> patterns = new();
+    [SerializeField]private List<KTH_BossAction> patterns = new();
     [SerializeField]private Transform _target;
-    
+    [SerializeField] private bool useManagedTurns;
+
+    [Header("패턴 순서")]
+    [SerializeField] private bool randomOrder = true;
+    [SerializeField] private bool noRepeat = true;
+
     public Transform target => _target;
-    int index;
-    public KTH_BossAction NextAction => patterns.Count == 0 ? null : patterns[index % patterns.Count];
+    public bool UsesManagedTurns => useManagedTurns;
+    public void EnableManagedTurns() => useManagedTurns = true;
+    int index = -1;
+    private int lastIndex = -1;
+    private KTH_BossAction reserved;
+    private bool reservedEnhanced;
+
+    private void Awake()
+    {
+        if (_target == null)
+        {
+            KTH_ParryModule player = FindAnyObjectByType<KTH_ParryModule>();
+            if (player != null) _target = player.transform;
+        }
+    }
+
+    public KTH_BossAction NextAction
+    {
+        get
+        {
+            if (reserved != null) return reserved;
+            if (patterns.Count == 0) return null;
+            if (randomOrder && index < 0) index = PickRandomIndex();
+            return patterns[Mathf.Max(0, index) % patterns.Count];
+        }
+    }
+
+    private int PickRandomIndex()
+    {
+        var candidates = new List<int>();
+        for (int i = 0; i < patterns.Count; i++)
+        {
+            if (patterns[i] == null) continue;
+            if (noRepeat && i == lastIndex && patterns.Count > 1) continue;
+            candidates.Add(i);
+        }
+        if (candidates.Count == 0) return Mathf.Max(0, lastIndex);
+        return candidates[UnityEngine.Random.Range(0, candidates.Count)];
+    }
+
+    public void Reserve(KTH_BossAction action, bool enhanced = false)
+    {
+        reserved = action;
+        reservedEnhanced = enhanced;
+    }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.S))
+        if (!useManagedTurns && Input.GetKeyDown(KeyCode.S))
         {
             TakeTurn();
         }
     }
 
-    public void TakeTurn()
-    {
-        if (patterns.Count == 0) return;
+    public void TakeTurn() => TakeTurn(null);
 
-        index %= patterns.Count; // 플레이 중 리스트를 줄여도 범위를 벗어나지 않게
-        patterns[index]?.Execute(this); // 타입을 아직 안 고른 빈 칸은 건너뛴다
-        index = (index + 1) % patterns.Count;
-    }
-    
-    // 리스트의 + 버튼은 마지막 칸을 복제하는데, SerializeReference는 같은 인스턴스를 가리키게 될 수 있다
-    // 그러면 한 칸을 고칠 때 다른 칸도 같이 바뀌므로 겹치는 칸은 복사본으로 바꿔준다
-    private void OnValidate()
+    public void TakeTurn(Action onComplete)
     {
-        var seen = new HashSet<KTH_BossAction>();
-        for (int i = 0; i < patterns.Count; i++)
+        KTH_BossAction action = NextAction;
+        bool enhanced = false;
+        if (reserved != null)
         {
-            KTH_BossAction p = patterns[i];
-            if (p == null) continue;
-            if (!seen.Add(p))
-                patterns[i] = (KTH_BossAction)JsonUtility.FromJson(JsonUtility.ToJson(p), p.GetType());
+            enhanced = reservedEnhanced;
+            reserved = null;
+            reservedEnhanced = false;
         }
+        else if (patterns.Count > 0)
+        {
+            index = Mathf.Max(0, index) % patterns.Count;
+            lastIndex = index;
+            // 랜덤이면 다음 턴에 다시 뽑음
+            index = randomOrder ? -1 : (index + 1) % patterns.Count;
+        }
+
+        if (action != null) action.ExecuteTurn(this, enhanced, onComplete);
+        else onComplete?.Invoke();
     }
 }

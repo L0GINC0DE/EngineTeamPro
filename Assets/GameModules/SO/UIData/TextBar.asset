@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95debfe773ab4519aa1f245023593f8f, type: 3}
+  m_Name: TextBar
+  m_EditorClassIdentifier: Assembly-CSharp::_01.Scripts.TAE.Data.UIDataSO
+  uiType: 6
+  uiName: TextBar
+  uiSprite: {fileID: -6574583715001338915, guid: 76e354e94020cd24ebeed69a5929a616, type: 3}
+  weaponSpritePos: {x: -0.422728, y: -0.641955, z: 0}
+  weaponSpriteRotation: {x: 0, y: 0, z: -95}

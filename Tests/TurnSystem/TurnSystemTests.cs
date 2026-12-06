@@ -2,7 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using _01.Scripts.TAE;
+using _01.Scripts.TAE.Agents;
 using _01.Scripts.TAE.Managers;
+using _01.Scripts.TAE.Players;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -26,20 +28,21 @@ public class TurnSystemTests
         owner.SetActive(false);
         BattleUnit unit = owner.AddComponent<BattleUnit>();
         unit.type = type;
-        SetField(owner.GetComponent<Agents.HealthModule>(), "maxHealth", health);
+        SetField(owner.GetComponent<HealthModule>(), "maxHealth", health);
         owner.SetActive(true);
         return unit;
     }
 
-    private TurnManager CreateBattle(BattleUnit player, params BattleUnit[] enemies)
+    private TurnManager CreateBattle(BattleUnit player, BattleUnit enemy = null)
     {
         var owner = new GameObject("TurnManager");
         objects.Add(owner);
         owner.SetActive(false);
         var manager = owner.AddComponent<TurnManager>();
         SetField(manager, "player", player);
+        SetField(manager, "turnDelay", 0f);
         owner.SetActive(true);
-        manager.AddTurn(enemies);
+        manager.AddTurn(enemy);
         manager.StartTurn();
         return manager;
     }
@@ -47,20 +50,19 @@ public class TurnSystemTests
     private static void SetField(object target, string name, object value) =>
         target.GetType().GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(target, value);
 
-    [Test]
-    public void SuccessfulAttackRunsEachEnemyOnceInRegistrationOrder()
+    [UnityTest]
+    public IEnumerator SuccessfulAttackRunsOneBossTurn()
     {
         var player = CreateUnit(UnitType.Player);
-        var first = CreateUnit(UnitType.Enemy);
         var boss = CreateUnit(UnitType.Boss);
         SetField(boss.AttackCompo, "damage", 7);
-        var manager = CreateBattle(player, first, boss);
-        var playerHealth = new List<int>();
-        player.HealthCompo.OnHealthChanged += (previous, next) => playerHealth.Add(next);
+        var manager = CreateBattle(player, boss);
 
-        Assert.That(manager.PlayerAttack(first), Is.True);
-        Assert.That(first.HealthCompo.CurrentHealth, Is.EqualTo(40));
-        Assert.That(playerHealth, Is.EqualTo(new[] { 40, 33 }));
+        Assert.That(manager.PlayerAttack(boss), Is.True);
+        Assert.That(manager.CurrentUnit, Is.SameAs(boss));
+        yield return new WaitUntil(() => manager.CanPlayerAct);
+        Assert.That(boss.HealthCompo.CurrentHealth, Is.EqualTo(40));
+        Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(43));
         Assert.That(manager.CurrentUnit, Is.SameAs(player));
         Assert.That(manager.IsPlayerTurn, Is.True);
     }
@@ -94,12 +96,11 @@ public class TurnSystemTests
     {
         var player = CreateUnit(UnitType.Player);
         var dead = CreateUnit(UnitType.Enemy);
-        var alive = CreateUnit(UnitType.Enemy);
-        var manager = CreateBattle(player, dead, alive);
+        var manager = CreateBattle(player, dead);
         dead.HealthCompo.TakeDamage(50);
         Assert.That(manager.PlayerAttack(dead), Is.False);
-        manager.PlayerAttack(alive);
-        Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(40));
+        Assert.That(manager.GetFirstLivingEnemy(), Is.Null);
+        Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(50));
     }
 
     [Test]
@@ -116,48 +117,38 @@ public class TurnSystemTests
         Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(50));
     }
 
-    [Test]
-    public void PlayerDeathStopsRemainingEnemies()
+    [UnityTest]
+    public IEnumerator BossKillingPlayerEndsBattle()
     {
         var player = CreateUnit(UnitType.Player, 10);
-        var first = CreateUnit(UnitType.Enemy);
-        var second = CreateUnit(UnitType.Enemy);
-        var manager = CreateBattle(player, first, second);
+        var boss = CreateUnit(UnitType.Boss);
+        var manager = CreateBattle(player, boss);
         manager.EndTurn();
+        yield return new WaitUntil(() => manager.BattleEnded);
         Assert.That(player.HealthCompo.IsDead, Is.True);
-        Assert.That(manager.BattleEnded, Is.True);
-        Assert.That(manager.PlayerAttack(first), Is.False);
+        Assert.That(manager.PlayerAttack(boss), Is.False);
     }
 
-    [Test]
-    public void EnemyEntriesAreProcessedAsRegistered()
-    {
-        var player = CreateUnit(UnitType.Player);
-        var enemy = CreateUnit(UnitType.Enemy);
-        var manager = CreateBattle(player, enemy, null, enemy);
-        manager.EndTurn();
-        Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(30));
-    }
-
-    [Test]
-    public void RegisteringNewEncounterReplacesOldEnemiesAndClearsVictory()
+    [UnityTest]
+    public IEnumerator RegisteringNewEncounterReplacesOldEnemyAndClearsVictory()
     {
         var player = CreateUnit(UnitType.Player);
         var first = CreateUnit(UnitType.Enemy, 10);
         var manager = CreateBattle(player, first);
         manager.PlayerAttack(first);
         var second = CreateUnit(UnitType.Enemy);
-        manager.AddTurn(new[] { second });
+        manager.AddTurn(second);
         manager.StartTurn();
         Assert.That(manager.BattleEnded, Is.False);
         Assert.That(manager.PlayerAttack(first), Is.False);
         manager.PlayerAttack(second);
+        yield return new WaitUntil(() => manager.CanPlayerAct);
         Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(40));
         Assert.That(manager.GetFirstLivingEnemy(), Is.SameAs(second));
     }
 
-    [Test]
-    public void HitCallbacksCannotRunAnotherAttackOrAdvanceTheTurn()
+    [UnityTest]
+    public IEnumerator HitCallbacksCannotRunAnotherAttackOrAdvanceTheTurn()
     {
         var player = CreateUnit(UnitType.Player);
         var enemy = CreateUnit(UnitType.Enemy);
@@ -167,9 +158,10 @@ public class TurnSystemTests
             Assert.That(manager.PlayerAttack(enemy), Is.False);
             manager.EndTurn();
             manager.StartTurn();
-            manager.AddTurn(new[] { enemy });
+            manager.AddTurn(enemy);
         };
         manager.PlayerAttack(enemy);
+        yield return new WaitUntil(() => manager.CanPlayerAct);
         Assert.That(enemy.HealthCompo.CurrentHealth, Is.EqualTo(40));
         Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(40));
         Assert.That(manager.IsPlayerTurn, Is.True);
@@ -264,32 +256,32 @@ public class TurnSystemTests
         Assert.That(manager.PlayerAttack(enemy), Is.True);
     }
 
-    [Test]
-    public void RevivedPlayerCanStartANewEncounterAfterDefeat()
+    [UnityTest]
+    public IEnumerator RevivedPlayerCanStartANewEncounterAfterDefeat()
     {
         var player = CreateUnit(UnitType.Player, 10);
         var enemy = CreateUnit(UnitType.Enemy);
         var manager = CreateBattle(player, enemy);
         manager.EndTurn();
-        Assert.That(manager.BattleEnded, Is.True);
+        yield return new WaitUntil(() => manager.BattleEnded);
         player.HealthCompo.ResetHealth();
-        manager.AddTurn(new[] { enemy });
+        manager.AddTurn(enemy);
         manager.StartTurn();
         Assert.That(manager.BattleEnded, Is.False);
         Assert.That(manager.IsPlayerTurn, Is.True);
     }
 
-    [Test]
-    public void InactiveEnemyDoesNotRetaliate()
+    [UnityTest]
+    public IEnumerator EnemyDisabledDuringTurnDelayDoesNotRetaliate()
     {
         var player = CreateUnit(UnitType.Player);
-        var first = CreateUnit(UnitType.Enemy);
-        var second = CreateUnit(UnitType.Enemy);
-        var manager = CreateBattle(player, first, second);
-        first.gameObject.SetActive(false);
-        manager.PlayerAttack(second);
-        Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(40));
-        Assert.That(manager.PlayerAttack(first), Is.False);
+        var enemy = CreateUnit(UnitType.Enemy);
+        var manager = CreateBattle(player, enemy);
+        manager.EndTurn();
+        enemy.gameObject.SetActive(false);
+        yield return new WaitUntil(() => manager.BattleEnded);
+        Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(50));
+        Assert.That(manager.PlayerAttack(enemy), Is.False);
     }
 
     [UnityTest]

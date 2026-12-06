@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf7c34a0dc4e6348bea04faa70406ee, type: 3}
+  m_Name: PlayerBodyLibrary
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteLibraryAsset
+  m_Labels:
+  - m_Name: Body
+    m_Hash: 999990412
+    m_CategoryList:
+    - m_Name: Attack
+      m_Hash: 7088141
+      m_Sprite: {fileID: 7247564697799273448, guid: 7bd77b54dee9c7a44a07404943a711aa, type: 3}
+    - m_Name: Defend
+      m_Hash: 355029912
+      m_Sprite: {fileID: 7017196895299903940, guid: 549acd8385e8e3b4f9456e1ba10c66a0, type: 3}
+    - m_Name: Act
+      m_Hash: 396473252
+      m_Sprite: {fileID: -768775821209460691, guid: 6f9e7cad87efe5440b6194154c4c92b2, type: 3}
+    - m_Name: Heal
+      m_Hash: 152752528
+      m_Sprite: {fileID: -966034160072345623, guid: 8b4e7781de084f846a30239ce29e538c, type: 3}
+    - m_Name: HealthBar
+      m_Hash: 176953765
+      m_Sprite: {fileID: 6436451798357178354, guid: 546580aafec47f64cbefc8fb88d0d59f, type: 3}
+    - m_Name: Setting
+      m_Hash: 281641220
+      m_Sprite: {fileID: -104577341246949296, guid: b0de540adfba16242809b19069229f50, type: 3}
+    - m_Name: TextBar
+      m_Hash: 247661486
+      m_Sprite: {fileID: 4674312620198347305, guid: 3607c2f3e7121bb468d0e3636b1b0980, type: 3}
+  - m_Name: Weapon
+    m_Hash: 782213840
+    m_CategoryList:
+    - m_Name: Attack
+      m_Hash: 7088141
+      m_Sprite: {fileID: 1327884893, guid: 52e52e672fbe36e4da7c99ba396185c8, type: 3}
+    - m_Name: Defend
+      m_Hash: 355029912
+      m_Sprite: {fileID: 7978991583685919270, guid: cf161ab5893093943b696c7d44620433, type: 3}
+    - m_Name: Act
+      m_Hash: 396473252
+      m_Sprite: {fileID: -1408008056839488257, guid: 631e601eff7f740488eb7483f83bd305, type: 3}
+    - m_Name: Heal
+      m_Hash: 152752528
+      m_Sprite: {fileID: 5088135091866009307, guid: b1762459bcd14484f90b433b14f90346, type: 3}
+    - m_Name: HealthBar
+      m_Hash: 176953765
+      m_Sprite: {fileID: 8687495677938482185, guid: b5200ad00a41dfc409c02be91f4e8d4f, type: 3}
+    - m_Name: Setting
+      m_Hash: 281641220
+      m_Sprite: {fileID: 7271067372416615815, guid: f0954df162cc0ae408128d7e86e9bc18, type: 3}
+    - m_Name: TextBar
+      m_Hash: 247661486
+      m_Sprite: {fileID: -628062436636877467, guid: f05711f270e2f7949b830088a283be19, type: 3}
+  m_ModificationHash: 0
+  m_Version: 1

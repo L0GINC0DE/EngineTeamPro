@@ -1,0 +1,5 @@
+{
+    "name": "Bchera.UI",
+    "rootNamespace": "Bchera",
+    "references": ["Unity.ugui", "Unity.TextMeshPro", "Unity.InputSystem"]
+}

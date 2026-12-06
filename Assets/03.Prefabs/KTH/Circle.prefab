@@ -12,6 +12,9 @@ GameObject:
   - component: {fileID: 5410965498571914575}
   - component: {fileID: 1100392967835456524}
   - component: {fileID: 1056229758221303873}
+  - component: {fileID: 3083778433368719433}
+  - component: {fileID: 3083778433368719434}
+  - component: {fileID: 7461958203117462951}
   m_Layer: 0
   m_Name: Circle
   m_TagString: Untagged
@@ -84,7 +87,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 287005816931530472, guid: a4341a3b1baf430aaaead35fcc66d49b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,87 +110,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTH_Boss
   patterns:
-  - rid: 3083778433368719433
-  - rid: 3083778433368719434
+  - {fileID: 3083778433368719433}
+  - {fileID: 3083778433368719434}
   _target: {fileID: 0}
-  references:
-    version: 2
-    RefIds:
-    - rid: 3083778433368719433
-      type: {class: KTH_ShieldBossPattern1, ns: , asm: Assembly-CSharp}
-      data:
-        windupTime: 0.5
-        dashDuration: 1
-        returnDuration: 0.5
-        yEasing: 6
-        xEasing:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 0.58922744
-            value: 0.18454696
-            inSlope: 1.1424452
-            outSlope: 1.1424452
-            tangentMode: 0
-            weightedMode: 3
-            inWeight: 0.33333334
-            outWeight: 0.516581
-          - serializedVersion: 3
-            time: 0.7445119
-            value: 0.9758533
-            inSlope: 0.19637091
-            outSlope: 0.19637091
-            tangentMode: 0
-            weightedMode: 3
-            inWeight: 0.33333334
-            outWeight: 0.3087318
-          - serializedVersion: 3
-            time: 1
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        returnXEasing: 6
-        bundle:
-          baseDamage: 10
-          damageCoefficient: 1
-          parryable: 1
-          inputCount: 1
-          goodCoefficient: 0.5
-          perfectWindow: 0.08
-          goodWindow: 0.2
-        parryOvershoot: 3
-        overshootDuration: 0.3
-    - rid: 3083778433368719434
-      type: {class: KTH_ShieldBossPattern2, ns: , asm: Assembly-CSharp}
-      data:
-        shield: {fileID: 4984189455267997556}
-        flyDuration: 0.6
-        returnDuration: 0.5
-        bundle:
-          baseDamage: 10
-          damageCoefficient: 1
-          parryable: 1
-          inputCount: 1
-          goodCoefficient: 0.5
-          perfectWindow: 0.08
-          goodWindow: 0.2
-        count: 5
+  useManagedTurns: 0
+  randomOrder: 1
+  noRepeat: 1
 --- !u!114 &1056229758221303873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,6 +133,121 @@ MonoBehaviour:
   _lifetime: 0.25
   _spawnInterval: 0.02
   _spawnDistance: 0.35
+--- !u!114 &3083778433368719433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2943675990633634669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf955364403c2f4e8182aee1695f32b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_ShieldBossPattern1
+  dashDuration: 1
+  returnDuration: 0.5
+  yEasing: 6
+  xEasing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.58922744
+      value: 0.18454696
+      inSlope: 1.1424452
+      outSlope: 1.1424452
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0.33333334
+      outWeight: 0.516581
+    - serializedVersion: 3
+      time: 0.7445119
+      value: 0.9758533
+      inSlope: 0.19637091
+      outSlope: 0.19637091
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0.33333334
+      outWeight: 0.3087318
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  returnXEasing: 6
+  bundle:
+    baseDamage: 10
+    damageCoefficient: 1
+    parryMode: 0
+    parryable: 1
+    counterMultiplier: 1
+    inputCount: 1
+    parryWindow: 0.08
+  parryOvershoot: 3
+  overshootDuration: 0.3
+  swingDelay: 0.55
+--- !u!114 &3083778433368719434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2943675990633634669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e2de0b0a4ea1d546b4d88bfe553b686, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_ShieldBossPattern2
+  shield: {fileID: 4984189455267997556}
+  flyDuration: 0.6
+  returnDuration: 0.5
+  bundle:
+    baseDamage: 10
+    damageCoefficient: 1
+    parryMode: 0
+    parryable: 1
+    counterMultiplier: 1
+    inputCount: 1
+    parryWindow: 0.08
+  count: 5
+--- !u!95 &7461958203117462951
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2943675990633634669}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2d9764c8e6354b81a1d1de9d9e0fb37b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6311784286147674967
 GameObject:
   m_ObjectHideFlags: 0
@@ -235,7 +278,7 @@ Transform:
   m_GameObject: {fileID: 6311784286147674967}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.44288406, y: -0.19, z: 0}
+  m_LocalPosition: {x: -1.186, y: -0.768, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

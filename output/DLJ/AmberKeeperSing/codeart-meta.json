@@ -1,0 +1,27 @@
+{
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "source_sha256": "e97df8a44bb0debe8a7de54862c1facdb75792de326b2d0ead96eb7b2e284009",
+  "size": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    64
+  ],
+  "durations_ms": [
+    55,
+    55,
+    90,
+    60,
+    45,
+    60,
+    45,
+    30
+  ],
+  "release_ms": 110,
+  "editable_source": "AmberKeeperSing.aseprite",
+  "editable_source_sha256": "b3c81b0e6b06bd356db47e407a78e44f762338792f65d6df1baa55e5bc16d4da"
+}

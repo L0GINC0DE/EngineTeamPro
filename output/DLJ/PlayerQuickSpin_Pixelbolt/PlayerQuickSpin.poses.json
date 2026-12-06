@@ -1,0 +1,1387 @@
+{
+  "format": "pixelforge-poses",
+  "version": 1,
+  "name": "PlayerQuickSpin_DLJ",
+  "width": 64,
+  "height": 77,
+  "palette": {
+    "k": "#000000",
+    "m": "#540000",
+    "r": "#ac3232",
+    "p": "#d9a2a2",
+    "g": "#515151",
+    "w": "#ffffff",
+    "h": "#171417",
+    "s": "#302129"
+  },
+  "parts": {
+    "IdleBody": {
+      "rows": [
+        "...k.................................",
+        "..kkk................................",
+        "kkkkkk...............................",
+        "kkkkkkk..............................",
+        "k.kkkkkk.............................",
+        "k..kkkkkk............................",
+        "k...kkkkkk...........................",
+        ".k...kkkkkk..........................",
+        ".k....kkkkmm.........................",
+        "..k....kkkrpm........................",
+        "...kkkkkmrrrpm.......................",
+        "........mrrrrpm......................",
+        ".........mrrrrpm.....................",
+        ".........mrrrrrpm....................",
+        "..........mrrrrrpm...................",
+        "...........mrrrrrpm...kkkkkk.........",
+        "............mrrrrrpmkkkkkkkkkk.......",
+        ".............mrrrrkkkkkkkkkkkkkk.....",
+        "..............mrrkkkkkkkkkkkkkkkk....",
+        "...............mkkkkkkkkkkkkkkkkkk...",
+        "...............kkkkkkkkkkkkkkkkkkkk..",
+        "..............kkkkkkkkkkkkkkkkkkkkkk.",
+        "..............kkkkkkkkkkkkkkkkkkkkkk.",
+        ".............kkkkkkkkkkkkkkkkkkkkkkkk",
+        ".............kkkkkkkkkkkkkkkkggggkkkk",
+        "............kkkkkkkkkkkkkkgggggggggkk",
+        "............kkkkkkkkkkkkkggggwwwwwggk",
+        "...........kkkkkkkkkkkkkkgwwwwwwwwwwk",
+        "...........kkkkkkkkkkkkkgwwwwkwwwkwwk",
+        "...........kkkkkkkkkkkkkwwwwwkwwwkwwk",
+        "...........kkkkkkkkkkkkkwwwwwkwwwkwk.",
+        "...........kpkkkkkkkkkkkwwwwwwwwwwwk.",
+        "...........kpkkkkkkkkkkkwwwwwwwwwwk..",
+        "...........krpkkkkkkkkkkkwwwwwwwwk...",
+        "...........krrpkkkkkkkkkkkwwwwwkk....",
+        "...........krrrpkkkkkkkkkkkkkkk......",
+        "...........krrrrpkkkkkkkkkkk.........",
+        "...........krrrrkkkk..kkkkkk.........",
+        "...........krrrk.....kkkkkkkk........",
+        "............kkk.....kkkkkkrrkr.......",
+        "............k.......kkkkkrkkrkr......",
+        "...................kkkkkkrkkrk.r.....",
+        "...................kkkkkkrkrrr.r.....",
+        "..................kkkkkkkkrrkkr......",
+        "..................kkkkkkkkkrkkr......",
+        "..................kkkkkkkkkrkkkr.....",
+        ".................kkkkkkkkkkrkkkr.....",
+        ".................kkkkkkkkkkkkkk......",
+        ".................kkkkkkkkkkkkkk......",
+        ".................kkkkkkkkkkkkkkk.....",
+        "................kkkkkkkkkkkkkkkk.....",
+        "................kkkkkkkkkkkkkkkk.....",
+        "...............kkkkkkkkkkkkkkkkk.....",
+        "...............kkkkkkkkkkkkkkkkk.....",
+        "...............kkkkkkkkkkkkkkkkk.....",
+        "..............kkkkkkkkkkkkkkkkkk.....",
+        "..............kkkkkkkkkkkkkkkkkk.....",
+        "..............kkkkkkkkkkkkkkkkkkk....",
+        ".............kkkkkkkkkkkkkkkkkkkk....",
+        ".............kkkkkkkkkkkkkkkkkkkk....",
+        ".............kkkkkkkkkkkkkkkkkkkk....",
+        ".............kpkkkkkkkkkkkkkkkkkk....",
+        "............kprpkkkkkkkkkkkkkkkpk....",
+        ".............krrrrrrrrrkkkkkkpprk....",
+        "..............kkkkrrrrrrrrrrrrrrk....",
+        "..................kkkkkkrrrrrrrrk....",
+        "....................kgggkkkkkkkk.....",
+        "....................kgggk.kggk.......",
+        "....................kwggk.kggk.......",
+        "....................kwwk..kwgk.......",
+        "....................kwwk..kwk........",
+        "....................kwwk..kwk........",
+        "....................kwk...kwk........",
+        ".....................k.....k........."
+      ]
+    },
+    "WindupGear": {
+      "rows": [
+        "..kk...........................",
+        "..kkkk.........................",
+        ".kkkkkk........................",
+        ".kkkkkkkk......................",
+        "kk.kkkkkkk.....................",
+        "kk..kkkkkkk....................",
+        ".k..kkkkkkkkm..................",
+        ".k...kkkkkkkmm.................",
+        "..k...kkkkkrpmm................",
+        "..k....kkkkrrprmm..............",
+        "...kkkkkkkrrrrppmm.............",
+        ".....kkkmrrrrrrrpmm............",
+        ".........mmrrrrrrppmm..........",
+        "..........mmrrrrrrrpmm.........",
+        "...........mmrrrrrrrppm........",
+        ".............mmrrrrrrrpmm......",
+        "..............mmrrrrrrrprm.....",
+        "................mrrrrrrrppm....",
+        ".................mmrrrrrrrpmm..",
+        "...................mrrrrrrrppm.",
+        "....................mrrrrrrrrpm",
+        ".....................mmrrrrrrr.",
+        ".......................mrrrrr..",
+        "........................mrrrr..",
+        "..........................mr..."
+      ]
+    },
+    "WindupCoat": {
+      "rows": [
+        ".......kkkkkkk........",
+        ".......kkkkkkkk.......",
+        "......kkkkkkkkk.......",
+        "......kkkkkkkkkk......",
+        "......kkkkkkkrrk.r....",
+        ".....kkkkkkrrkkrr.r...",
+        ".....kkkkkkrkrrrk.r...",
+        ".....kkkkkkrrkrrrr....",
+        ".....kkkkkkkkkrkrk....",
+        ".....kkkkkkkkrkkkr....",
+        "....kkkkkkkkkrkkkr....",
+        "....kkkkkkkkkrkkkr....",
+        "....kkkkkkkkkkkkk.....",
+        "....kkkkkkkkkkkkk.....",
+        "....kkkkkkkkkkkkk.....",
+        "....kkkkkkkkkkkkkk....",
+        "...kkkkkkkkkkkkkkk....",
+        "...kkkkkkkkkkkkkkk....",
+        "...kkkkkkkkkkkkkkkk...",
+        "...kkkkkkkkkkkkkkkk...",
+        "..kkkkkkkkkkkkkkkkk...",
+        "..kkkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkkkkkkkkkkk..",
+        ".kkkkkkkkkkkkkkkkkkkk.",
+        ".kpkkkkkkkkkkkkkkkkkk.",
+        "krrppkkkkkkkkkkkkkkkk.",
+        "kkkkkrrrrrkkkkkkkkkkk.",
+        "..kkkkkkkkrrrrkkkkkkkk",
+        "....kkkkkkkkkkrrrkkrrk",
+        "......kkkkkkkkkkkrrkk.",
+        "........kkkkkkkkkkkk.."
+      ]
+    },
+    "WindupHood": {
+      "rows": [
+        ".........kkkkkkkk..........",
+        "........kkkkkkkkkkk........",
+        "......kkkkkkkkkkkkkkk......",
+        ".....kkkkkkkkkkkkkkkkk.....",
+        "....kkkkkkkkkkkkkkkkkkk....",
+        "....kkkkkkkkkkkkkkkkkkk....",
+        "...kkkkkkkkkkkkkkkkkkkkk...",
+        "...kkkkkkkkkkkkkkkkkkkkk...",
+        "..kkkkkkkkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkkkkkkkwwwwwwwkkk.",
+        ".kkkkkkkkkkkkkwwwwwggggwkk.",
+        ".kkkkkkkkkkkkwwggggwwwwgwk.",
+        ".kkkkkkkkkkkwwgwwwwwwwwkgwk",
+        "kkkkkkkkkkkkwgwwwkwwwwwkwwk",
+        "kkkkkkkkkkkwgwwwwkwwwwwkwkk",
+        "kkkkkkkkkkkwwwwwwkwwwwwwwk.",
+        "kkkkkkkkkkkwwwwwwwwwwwwwkk.",
+        "kpkkkkkkkkkkwwwwwwwwwwwkk..",
+        "krpkkkkkkkkkkwwwwwwwwwkkk..",
+        "krrprkkkkkkkkkkkwwwwkkkk...",
+        "krrrpprkkkkkkkkkkkkkkk.....",
+        "kkrrrrkkkkk...kkkkk........",
+        "kkrrrkkkk..................",
+        ".krkkkk....................",
+        ".kkk......................."
+      ]
+    },
+    "WindupBoots": {
+      "rows": [
+        "........kkkkkk",
+        ".kkkkkk.kkkkkk",
+        ".kkkkkk.kkkkkk",
+        ".kkkkkk.kkgkkk",
+        ".kwwwk..kkgkk.",
+        ".kwwwk..kkgkk.",
+        ".kwwwk..kkgkk.",
+        ".kwwwk..kkkgk.",
+        "kkwwwwk.kkkkkk",
+        "kwwwwwk..kkkk.",
+        ".kkkkk........"
+      ]
+    },
+    "SideRightGear": {
+      "rows": [
+        "....k...............",
+        "...kkk..............",
+        ".kkkkkk.............",
+        "kk.kkkkk............",
+        "k..kkkkk............",
+        "k...kkkkk...........",
+        "....kkkkkk..........",
+        ".k...kkkkk..........",
+        ".k...kkkkkk.........",
+        ".kk..kkkkkm.........",
+        "..kkkkkkrpmm........",
+        "...kkkkrrrpmm.......",
+        ".....mrrrrrpm.......",
+        "......mrrrrpmm......",
+        "......mrrrrrpmm.....",
+        ".......mrrrrrpm.....",
+        ".......mmrrrrpmm....",
+        "........mrrrrrpmm...",
+        ".........mrrrrrpm...",
+        ".........mrrrrrpmm..",
+        "..........mrrrrrpmm.",
+        "..........mmrrrrrpm.",
+        "...........mrrrrrpmm",
+        "...........mmrrrrrp.",
+        "............mrrrr...",
+        "............mmrm....",
+        ".............m......"
+      ]
+    },
+    "SideRightCoat": {
+      "rows": [
+        "................kkkkkkk.....",
+        "................kkkkkkkk....",
+        "...............kkkkkkkkk....",
+        "...............kkkkkkkkkk...",
+        "...............kkkkkkkrrk.r.",
+        "..............kkkkkkrrkkrr.r",
+        "..............kkkkkkrkrrrk.r",
+        "..............kkkkkkrrkrrrr.",
+        "..............kkkkkkkkkrkrk.",
+        "..............kkkkkkkkrkkkr.",
+        ".............kkkkkkkkkrkkkr.",
+        ".............kkkkkkkkkrkkkr.",
+        ".............kkkkkkkkkkkkk..",
+        "............kkkkkkkkkkkkkk..",
+        "..........kkkkkkkkkkkkkkkk..",
+        "........kkkkkkkkkkkkkkkkkk..",
+        "......kkkkkkkkkkkkkkkkkkkk..",
+        "....kkkkkkkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkkkkkkkkkkkkkkkk...",
+        "..kkkkkkkkkkkkkkkkkkkkkkk...",
+        ".kkkkkkkkkkkkkkkkkkkkkkkk...",
+        ".kpkkkkkkkkkkkkkkkkkkkkkk...",
+        "krrppkkkkkkkkkkkkkkkkkkkk...",
+        "kkkkkrrrrkkkkkkkkkkkkkkkk...",
+        ".kkkkkkkkrkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkrkkkkkkkkkkkkkkk..",
+        "...kkkkkkkkrrkkkkkkkkkkkkk..",
+        "....kkkkkkkkkrkkkkkkkkkkkk..",
+        "......kkkkkkkkrkkkkkkkkkkkk.",
+        ".......kkkkkkkkrrrrkkkkkrrk.",
+        "........kkkkkkkkkkkrrrrrkk..",
+        ".........kkkkkkkkkkkkkkkk..."
+      ]
+    },
+    "SideRightHood": {
+      "rows": [
+        "........kkkkkkkk...........",
+        ".......kkkkkkkkkkk.........",
+        "......kkkkkkkkkkkkkk.......",
+        "......kkkkkkkkkkkkkkk......",
+        ".....kkkkkkkkkkkkkkkkk.....",
+        "....kkkkkkkkkkkkkkkkkkk....",
+        "....kkkkkkkkkkkkkkkkkkk....",
+        "....kkkkkkkkkkkkkkkkkkkk...",
+        "...kkkkkkkkkkkkkkkkkkkkk...",
+        "...kkkkkkkkkkkkkkkkkkkkkk..",
+        "...kkkkkkkkkkkkkkkkkkkkkk..",
+        "...kkkkkkkkkkkkkkkwwwwkkkk.",
+        "...kkkkkkkkkkkkkwggggggwwk.",
+        "..kkkkkkkkkkkkkkgwwwwwwggw.",
+        "..kkkkkkkkkkkkkgwwwwwkwwwwk",
+        "..kkkkkkkkkkkkkwwwwwwkwwwkk",
+        "..kkkkkkkkkkkkwwwwwwwkwwwk.",
+        "..kkkkkkkkkkkkwwwwwwwwwwk..",
+        ".kkkkkkkkkkkkkkwwwwwwwwk...",
+        ".kkkkkkkkkkkkkkkkkwwwkk....",
+        ".krkkkkkkkkkkkkkkkkkkk.....",
+        ".kkrrkkkkkkkkkkkkkkkk......",
+        ".kkrkkkkkkk...kkkk.........",
+        "kkrkkkkkk..................",
+        "kkkkkkkk...................",
+        "kkkkkk....................."
+      ]
+    },
+    "SideRightBoots": {
+      "rows": [
+        ".....kkkkkk",
+        ".kkkkkkkkkk",
+        ".kkkkkkkkkk",
+        ".kkkkkkgkk.",
+        ".kwwwkkgkk.",
+        ".kwwwkkgkk.",
+        ".kwwwkkkgk.",
+        ".kwwwkkkkkk",
+        "kkwwwwkkkk.",
+        "kwwwwwk....",
+        ".kkkkk....."
+      ]
+    },
+    "BackRightGear": {
+      "rows": [
+        "....kkkkkk",
+        "...kkkkkkk",
+        "...k...kkk",
+        "..k....kkk",
+        "..k...kkkk",
+        ".k....kkkk",
+        ".kk..kkkkk",
+        "..k..kkkk.",
+        "..kkkkkkk.",
+        "...kkkkkk.",
+        "...kkkkkk.",
+        "..mrrrrpm.",
+        "..mrrrrpm.",
+        "..rrrrpm..",
+        "..rrrrpm..",
+        ".mrrrrpm..",
+        ".mrrrrpm..",
+        ".mrrrrpm..",
+        ".mrrrrpm..",
+        ".mrrrrpm..",
+        "mrrrrpmm..",
+        "mrrrrpm...",
+        "mrrrrpm...",
+        ".rrrrpm...",
+        ".....mm..."
+      ]
+    },
+    "BackRightCoat": {
+      "rows": [
+        "...........kkkkkkk........",
+        "...........kkkkkkkk.......",
+        "..........kkkkkkkkk.......",
+        "..........kkkkkkkkkk......",
+        "..........kkkkkkkkkk......",
+        ".........kkkkkkkkkkkk.....",
+        ".........kkkkkhkkkkkk.....",
+        ".........kkkkkhkkkkkkk....",
+        ".........kkkkkhkkkkkkk....",
+        ".........kkkkhkkkskkkk....",
+        "........kkkkkhkkkskkk.....",
+        "........kkkkkhkkkskkk.....",
+        "........kkkkkhkkkkskk.....",
+        "........kkkkkhkkkkskk.....",
+        "......kkkkkkhhkkkkskk.....",
+        ".....kkkkkkhkhkkkkskkk....",
+        "...kkkkkkhhkkhkkkkskkk....",
+        "..kkkkkhhkkkkhkkkkskkk....",
+        "..kkkhhkkkkkkhkkkkskkkk...",
+        ".kkkkkkkkkkkkhkkkkskkkk...",
+        ".kpkkkkkkkkkhkkkkkskkkk...",
+        "krrppkkkkkkkhkkkkkskkkkk..",
+        "kkkkkrrrrkkkkkkkkkskkkkk..",
+        ".kkkkkkkkrkkkkkkkkskkkkk..",
+        "..kkkkkkkkrkkkkkkkskkkkkk.",
+        "...kkkkkkkkrrkkkkkskkkkkk.",
+        "....kkkkkkkkkrkkkkskkkkkk.",
+        "......kkkkkkkkrkkkskkkkkkk",
+        ".......kkkkkkkkrrrrkkkkrrk",
+        "........kkkkkkkkkkkrrrrkk.",
+        ".........kkkkkkkkkkkkkkk.."
+      ]
+    },
+    "BackRightHood": {
+      "rows": [
+        ".......kkkkkkkkk..........",
+        "......kkkkkkkkkkkk........",
+        ".....kkkkkkkkkkkkkkk......",
+        "....kkkkkkkkkkkhkkkkk.....",
+        "....kkkkkkkkkkhkkkkkkk....",
+        "...kkkkkkkkkkhkkkkkkkkk...",
+        "...kkkkkkkkkkhkkkkkkkkkk..",
+        "..kkkkkkkkkkhkkkkkkkkkkk..",
+        "..kkkkkkkkkkhkkkkkkkkkkkk.",
+        "..kkkkkkkkkkhkkkkkkkkkkkk.",
+        ".kkkkkkkkkkhkkkkkkkkkkkkkk",
+        ".kkkkkkkkkkhkkkkkkkkkkkkkk",
+        ".kkkkkkkkkkhkkkkkkkkkkkkkk",
+        ".kkkkkkkkkkhkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkhkkkkkkkkkkkkk.",
+        "kkkkkkkkkkkkhkkkkkkkkkkkk.",
+        "kkkkkkkkkkkkhkkkkkkkkkkkk.",
+        "kkkkkkkkkkkkhkkkkkkkkkkk..",
+        "kkkkkkkkkkkhkkkkkkkkkkkk..",
+        "kkkkkkkkkkkhkkkkkkkkkkk...",
+        "kkkkkkkkkkhkkkkkkkkkkk....",
+        "kkkkkkkkkkhkkkkkkkkkm.....",
+        ".kkkkkkkkkkkkkkkk.mm......",
+        ".kkkkkkkkkkkkk..mm........",
+        "..kkmmmkkkkkmmmm..........",
+        "......krrmmmrrr...........",
+        ".........rrr.............."
+      ]
+    },
+    "BackRightBoots": {
+      "rows": [
+        "........kkkkkk",
+        ".kkkkkk.kkkkkk",
+        ".kkkkkk.kkkkkk",
+        ".kkkkkk.kkgkk.",
+        ".kgggk..kkgkk.",
+        ".kgggk..kkkgk.",
+        ".kgggk..kkkkkk",
+        ".kgggk...kkkk.",
+        "kkggggk.......",
+        "kgggggk.......",
+        ".kkkkk........"
+      ]
+    },
+    "BackGear": {
+      "rows": [
+        "..............kk....",
+        ".............kkkkk..",
+        "...........kk...kkkk",
+        "..........k....kkkkk",
+        "...............kkkk.",
+        ".........k....kkkkk.",
+        ".........k...kkkkk..",
+        ".........kkkkkkkkk..",
+        ".........kkkkkkkk...",
+        ".........kkkkkkk....",
+        "........mrrkkkkk....",
+        ".......mrrrrrkk.....",
+        "......mrrrrrrpm.....",
+        "......mrrrrrpm......",
+        ".....mrrrrrpmm......",
+        "....mrrrrrrpm.......",
+        "....mrrrrrpm........",
+        "...mrrrrrprm........",
+        "..mmrrrrrpm.........",
+        ".mmrrrrrpmm.........",
+        ".mrrrrrrpm..........",
+        "mmrrrrrpm...........",
+        ".rrrrrpmm...........",
+        "..rrrrpm............",
+        "....rpmm............",
+        "......m............."
+      ]
+    },
+    "BackCoat": {
+      "rows": [
+        ".........kkkkkkk..........",
+        ".........kkkkkkkk.........",
+        "........kkkkkkkkk.........",
+        "........kkkkkkkkkk........",
+        "........kkkkkkkkkk........",
+        ".......kkkkkkkkkkkk.......",
+        ".......kkkkkhkkkkkk.......",
+        ".......kkkkkhkkkkkkk......",
+        ".......kkkkkhkkkkkkk......",
+        ".......kkkkhkkkskkkk......",
+        "......kkkkkhkkkskkk.......",
+        "......kkkkkhkkkskkk.......",
+        "......kkkkkhkkkkskk.......",
+        "......kkkkkhkkkkskk.......",
+        "......kkkkhhkkkkskkk......",
+        ".....kkkkkhkhkkkskkk......",
+        ".....kkkkhkkhkkkskkkk.....",
+        "....kkkkkhkkhkkkskkkk.....",
+        "....kkkkkhkkhkkkkskkkk....",
+        "...kkkkkkhkkhkkkkskkkk....",
+        "...kkkkkhkkkkhkkkskkkkk...",
+        "..kkkkkhhkkkkhkkkskkkkk...",
+        "..kkkhhkkkkkkhkkkskkkkkk..",
+        ".kkkkkkkkkkkkhkkkskkkkkk..",
+        ".kpkkkkkkkkkhkkkkkskkkkkk.",
+        "krrppkkkkkkkhkkkkkskkkkkk.",
+        "kkkkkrrrrrrrkkkkkkskkkkkkk",
+        "..kkkkkkkkkkrrrrrrrkkkkrrk",
+        ".....kkkkkkkkkkkkkkrrrrkk.",
+        "........kkkkkkkkkkkkkkkk.."
+      ]
+    },
+    "BackHood": {
+      "rows": [
+        "........kkkkkkkkk..........",
+        "......kkkkkkkkkkkkk........",
+        ".....kkkkkkkkkkkkkkkk......",
+        "....kkkkkkkkkhkkkkkkkk.....",
+        "....kkkkkkkkhkkkkkkkkkk....",
+        "...kkkkkkkkhkkkkkkkkkkkk...",
+        "...kkkkkkkkhkkkkkkkkkkkkk..",
+        "..kkkkkkkkhkkkkkkkkkkkkkk..",
+        "..kkkkkkkkhkkkkkkkkkkkkkkk.",
+        ".kkkkkkkkkhkkkkkkkkkkkkkkk.",
+        ".kkkkkkkkhkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkhkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkhkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkhkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkhkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkhkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkhkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkhkkkkkkkkkkkkkkk.",
+        "kkkkkkkkkhkkkkkkkkkkkkkkkk.",
+        "kkkkkkkkkhkkkkkkkkkkkkkkk..",
+        "kkkkkkkkhkkkkkkkkkkkkkkkk..",
+        ".kkkkkkkhkkkkkkkkkkkkmkk...",
+        ".kkkkkkkkkkkkkkkkkkmmkk....",
+        "..kkkkkkkkkkkkkkkmmkkkk....",
+        "...kkmmmkkkkkmmmmkkkkk.....",
+        "....kkkkrrmmmrrrkkkkk......",
+        ".....kkkkkrrrkkkkkk........",
+        ".......kkkkkkkkkk..........",
+        "..........kkkk............."
+      ]
+    },
+    "BackBoots": {
+      "rows": [
+        "......kkkkkk",
+        ".kkkkkkkkkkk",
+        ".kkkkkkkkkkk",
+        ".kkkkkkkgkk.",
+        ".kgggkkkgkk.",
+        ".kgggkkkgkk.",
+        ".kgggkkkkgk.",
+        ".kgggkkkkkkk",
+        "kkggggkkkkk.",
+        "kgggggk.....",
+        ".kkkkk......"
+      ]
+    },
+    "BackLeftGear": {
+      "rows": [
+        "......................kk....",
+        "....................kkkkk...",
+        "..................kkk...kk..",
+        "..................k......kk.",
+        ".................k.....kkkkk",
+        ".................k...kkkkkkk",
+        ".................kkkkkkkkkk.",
+        "................kkkkkkkkkk..",
+        "...............mkkkkkkkkk...",
+        "..............mrrkkkkkk.....",
+        "............mrrrrrkkkk......",
+        "...........mrrrrrrrpk.......",
+        "..........mrrrrrrrpm........",
+        ".........mrrrrrrppm.........",
+        "........mrrrrrrpmm..........",
+        ".......mrrrrrrpm............",
+        "......mrrrrrrpm.............",
+        "....mrrrrrrrpm..............",
+        "...mrrrrrrrpm...............",
+        "..mrrrrrrrpm................",
+        ".mrrrrrrrpm.................",
+        "mrrrrrrppm..................",
+        ".mrrrrpm....................",
+        "..rrrpm.....................",
+        "...rpm......................",
+        "...pm......................."
+      ]
+    },
+    "BackLeftCoat": {
+      "rows": [
+        "...........kkkkkkk........",
+        "...........kkkkkkkk.......",
+        "..........kkkkkkkkk.......",
+        "..........kkkkkkkkkk......",
+        "..........kkkkkkkkkk......",
+        ".........kkkkkkkkkkkk.....",
+        ".........kkkkkhkkkkkk.....",
+        ".........kkkkkhkkkkkkk....",
+        ".........kkkkkhkkkkkkk....",
+        ".........kkkkhkkkskkkk....",
+        "........kkkkkhkkkskkk.....",
+        "........kkkkkhkkkskkk.....",
+        "........kkkkkhkkkkskk.....",
+        "........kkkkkhkkkkskk.....",
+        "......kkkkkkhhkkkkskk.....",
+        ".....kkkkkkhkhkkkkskkk....",
+        "...kkkkkkhhkkhkkkkskkk....",
+        "..kkkkkhhkkkkhkkkkskkk....",
+        "..kkkhhkkkkkkhkkkkskkkk...",
+        ".kkkkkkkkkkkkhkkkkskkkk...",
+        ".kpkkkkkkkkkhkkkkkskkkk...",
+        "krrppkkkkkkkhkkkkkskkkkk..",
+        "kkkkkrrrrkkkkkkkkkskkkkk..",
+        ".kkkkkkkkrkkkkkkkkskkkkk..",
+        "..kkkkkkkkrkkkkkkkskkkkkk.",
+        "...kkkkkkkkrrkkkkkskkkkkk.",
+        "....kkkkkkkkkrkkkkskkkkkk.",
+        "......kkkkkkkkrkkkskkkkkkk",
+        ".......kkkkkkkkrrrrkkkkrrk",
+        "........kkkkkkkkkkkrrrrkk.",
+        ".........kkkkkkkkkkkkkkk.."
+      ]
+    },
+    "BackLeftHood": {
+      "rows": [
+        ".......kkkkkkkkk..........",
+        "......kkkkkkkkkkkk........",
+        ".....kkkkkkkkkkkkkkk......",
+        "....kkkkkkkkkkkhkkkkk.....",
+        "....kkkkkkkkkkhkkkkkkk....",
+        "...kkkkkkkkkkhkkkkkkkkk...",
+        "...kkkkkkkkkkhkkkkkkkkkk..",
+        "..kkkkkkkkkkhkkkkkkkkkkk..",
+        "..kkkkkkkkkkhkkkkkkkkkkkk.",
+        "..kkkkkkkkkkhkkkkkkkkkkkk.",
+        ".kkkkkkkkkkhkkkkkkkkkkkkkk",
+        ".kkkkkkkkkkhkkkkkkkkkkkkkk",
+        ".kkkkkkkkkkhkkkkkkkkkkkkkk",
+        ".kkkkkkkkkkhkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkhkkkkkkkkkkkkk.",
+        "kkkkkkkkkkkkhkkkkkkkkkkkk.",
+        "kkkkkkkkkkkkhkkkkkkkkkkkk.",
+        "kkkkkkkkkkkkhkkkkkkkkkkk..",
+        "kkkkkkkkkkkhkkkkkkkkkkkk..",
+        "kkkkkkkkkkkhkkkkkkkkkkk...",
+        "kkkkkkkkkkhkkkkkkkkkkk....",
+        "kkkkkkkkkkhkkkkkkkkkm.....",
+        ".kkkkkkkkkkkkkkkk.mm......",
+        ".kkkkkkkkkkkkk..mm........",
+        "..kkmmmkkkkkmmmm..........",
+        "......krrmmmrrr...........",
+        ".........rrr.............."
+      ]
+    },
+    "BackLeftBoots": {
+      "rows": [
+        "........kkkkkk",
+        ".kkkkkk.kkkkkk",
+        ".kkkkkk.kkkkkk",
+        ".kkkkkk.kkgkk.",
+        ".kgggk..kkgkk.",
+        ".kgggk..kkgkk.",
+        ".kgggk..kkkgk.",
+        ".kgggk..kkkkkk",
+        "kkggggk..kkkk.",
+        "kgggggk.......",
+        ".kkkkk........"
+      ]
+    },
+    "SideLeftGear": {
+      "rows": [
+        "...............kk....",
+        "..............kkkkk..",
+        "............kk...kkkk",
+        "...........k....kkkkk",
+        "................kkkk.",
+        "..........k....kkkkk.",
+        "..........k...kkkkk..",
+        "..........kkkkkkkkk..",
+        "..........kkkkkkkk...",
+        "..........kkkkkkk....",
+        ".........rrrkkkkk....",
+        "........rrrrrrkk.....",
+        ".......mrrrrrrpm.....",
+        ".......rrrrrrpm......",
+        "......mrrrrrpmm......",
+        ".....mrrrrrrpm.......",
+        "....mrrrrrrpm........",
+        "....mrrrrrpmm........",
+        "...mrrrrrrpm.........",
+        "..mrrrrrrpm..........",
+        ".mmrrrrrpmm..........",
+        ".mrrrrrrpm...........",
+        "mmrrrrrpmm...........",
+        ".rrrrrpmm............",
+        "..rrrrpm.............",
+        "....rpmm.............",
+        "......m.............."
+      ]
+    },
+    "SideLeftCoat": {
+      "rows": [
+        "................kkkkkkk.....",
+        "................kkkkkkkk....",
+        "...............kkkkkkkkk....",
+        "...............kkkkkkkkkk...",
+        "...............kkkkkkkrrk.r.",
+        "..............kkkkkkrrkkrr.r",
+        "..............kkkkkkrkrrrk.r",
+        "..............kkkkkkrrkrrrr.",
+        "..............kkkkkkkkkrkrk.",
+        "..............kkkkkkkkrkkkr.",
+        ".............kkkkkkkkkrkkkr.",
+        ".............kkkkkkkkkrkkkr.",
+        ".............kkkkkkkkkkkkk..",
+        "............kkkkkkkkkkkkkk..",
+        "..........kkkkkkkkkkkkkkkk..",
+        "........kkkkkkkkkkkkkkkkkk..",
+        "......kkkkkkkkkkkkkkkkkkkk..",
+        "....kkkkkkkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkkkkkkkkkkkkkkkk...",
+        "..kkkkkkkkkkkkkkkkkkkkkkk...",
+        ".kkkkkkkkkkkkkkkkkkkkkkkk...",
+        ".kpkkkkkkkkkkkkkkkkkkkkkk...",
+        "krrppkkkkkkkkkkkkkkkkkkkk...",
+        "kkkkkrrrrkkkkkkkkkkkkkkkk...",
+        ".kkkkkkkkrkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkrkkkkkkkkkkkkkkk..",
+        "...kkkkkkkkrrkkkkkkkkkkkkk..",
+        "....kkkkkkkkkrkkkkkkkkkkkk..",
+        "......kkkkkkkkrkkkkkkkkkkkk.",
+        ".......kkkkkkkkrrrrkkkkkrrk.",
+        "........kkkkkkkkkkkrrrrrkk..",
+        ".........kkkkkkkkkkkkkkkk..."
+      ]
+    },
+    "SideLeftHood": {
+      "rows": [
+        "........kkkkkkkk...........",
+        ".......kkkkkkkkkkk.........",
+        "......kkkkkkkkkkkkkk.......",
+        "......kkkkkkkkkkkkkkk......",
+        ".....kkkkkkkkkkkkkkkkk.....",
+        "....kkkkkkkkkkkkkkkkkkk....",
+        "....kkkkkkkkkkkkkkkkkkk....",
+        "....kkkkkkkkkkkkkkkkkkkk...",
+        "...kkkkkkkkkkkkkkkkkkkkk...",
+        "...kkkkkkkkkkkkkkkkkkkkkk..",
+        "...kkkkkkkkkkkkkkkkkkkkkk..",
+        "...kkkkkkkkkkkkkkkwwwwkkkk.",
+        "...kkkkkkkkkkkkkwggggggwwk.",
+        "..kkkkkkkkkkkkkkgwwwwwwggw.",
+        "..kkkkkkkkkkkkkgwwwwwkwwwwk",
+        "..kkkkkkkkkkkkkwwwwwwkwwwkk",
+        "..kkkkkkkkkkkkwwwwwwwkwwwk.",
+        "..kkkkkkkkkkkkwwwwwwwwwwk..",
+        ".kkkkkkkkkkkkkkwwwwwwwwk...",
+        ".kkkkkkkkkkkkkkkkkwwwkk....",
+        ".krkkkkkkkkkkkkkkkkkkk.....",
+        ".kkrrkkkkkkkkkkkkkkkk......",
+        ".kkrkkkkkkk...kkkk.........",
+        "kkrkkkkkk..................",
+        "kkkkkkkk...................",
+        "kkkkkk....................."
+      ]
+    },
+    "SideLeftBoots": {
+      "rows": [
+        ".....kkkkkk",
+        ".kkkkkkkkkk",
+        ".kkkkkkkkkk",
+        ".kkkkkkgkk.",
+        ".kwwwkkgkk.",
+        ".kwwwkkkgk.",
+        ".kwwwkkkkkk",
+        ".kwwwkkkkk.",
+        "kkwwwwk....",
+        "kwwwwwk....",
+        ".kkkkk....."
+      ]
+    },
+    "FrontLeftGear": {
+      "rows": [
+        "....kkk....",
+        ".kkkkkk....",
+        ".kk.kkkk...",
+        "....kkkk...",
+        "k...kkkk...",
+        "k...kkkk...",
+        "k...kkkk...",
+        "kk..kkkkk..",
+        ".k.kkkkkk..",
+        ".kkkkkkkk..",
+        "..kkkkkkk..",
+        "..mkkkrpm..",
+        "..mrrrrpm..",
+        "...mrrrrpm.",
+        "...mrrrrpm.",
+        "...mrrrrpm.",
+        "...mrrrrpm.",
+        "...mrrrrpm.",
+        "...mrrrrpm.",
+        "...mrrrrpm.",
+        "....mrrrrpm",
+        "....mrrrrpm",
+        "....mrrrrpm",
+        "....mrrrrpm"
+      ]
+    },
+    "FrontLeftCoat": {
+      "rows": [
+        "............kkkkkkk......",
+        "............kkkkkkkk.....",
+        "...........kkkkkkkkk.....",
+        "...........kkkkkkkkkk....",
+        "...........kkkkkkkrrk.r..",
+        "..........kkkkkkrrkkrr.r.",
+        "..........kkkkkkrkrrrk.r.",
+        "..........kkkkkkrrkrrrr..",
+        "..........kkkkkkkkkrkrk..",
+        "..........kkkkkkkkrkkkr..",
+        ".........kkkkkkkkkrkkkr..",
+        ".........kkkkkkkkkrkkkr..",
+        ".........kkkkkkkkkkkkk...",
+        ".........kkkkkkkkkkkkk...",
+        "........kkkkkkkkkkkkkk...",
+        ".......kkkkkkkkkkkkkkk...",
+        "......kkkkkkkkkkkkkkkk...",
+        ".....kkkkkkkkkkkkkkkkk...",
+        "....kkkkkkkkkkkkkkkkkkk..",
+        "...kkkkkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkkkkkkkkkkkkkk..",
+        ".kkkkkkkkkkkkkkkkkkkkkk..",
+        ".kpkkkkkkkkkkkkkkkkkkkk..",
+        "krrppkkkkkkkkkkkkkkkkkkk.",
+        "kkkkkrrrrkkkkkkkkkkkkkkk.",
+        ".kkkkkkkkrrkkkkkkkkkkkkk.",
+        "...kkkkkkkkrrkkkkkkkkkkk.",
+        "....kkkkkkkkkrrkkkkkkkkkk",
+        "......kkkkkkkkkrrrkkkkrrk",
+        ".......kkkkkkkkkkkrrrrkk.",
+        ".........kkkkkkkkkkkkkk.."
+      ]
+    },
+    "FrontLeftHood": {
+      "rows": [
+        ".........kkkkkkkk..........",
+        "........kkkkkkkkkkk........",
+        "......kkkkkkkkkkkkkkk......",
+        ".....kkkkkkkkkkkkkkkkk.....",
+        "....kkkkkkkkkkkkkkkkkkk....",
+        "....kkkkkkkkkkkkkkkkkkk....",
+        "...kkkkkkkkkkkkkkkkkkkkk...",
+        "...kkkkkkkkkkkkkkkkkkkkk...",
+        "..kkkkkkkkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkkkkkkkwwwwwwwkkk.",
+        ".kkkkkkkkkkkkkwwwwwggggwkk.",
+        ".kkkkkkkkkkkkwwggggwwwwgwk.",
+        ".kkkkkkkkkkkwwgwwwwwwwwkgwk",
+        "kkkkkkkkkkkkwgwwwkwwwwwkwwk",
+        "kkkkkkkkkkkwgwwwwkwwwwwkwkk",
+        "kkkkkkkkkkkwwwwwwkwwwwwwwk.",
+        "kkkkkkkkkkkwwwwwwwwwwwwwkk.",
+        "kpkkkkkkkkkkwwwwwwwwwwwkk..",
+        "krpkkkkkkkkkkwwwwwwwwwkkk..",
+        "krrprkkkkkkkkkkkwwwwkkkk...",
+        "krrrpprkkkkkkkkkkkkkkk.....",
+        "kkrrrrkkkkk...kkkkk........",
+        "kkrrrkkkk..................",
+        ".krkkkk....................",
+        ".kkk......................."
+      ]
+    },
+    "FrontLeftBoots": {
+      "rows": [
+        "........kkkkkk",
+        ".kkkkkk.kkkkkk",
+        ".kkkkkk.kkkkkk",
+        ".kkkkkk.kkgkk.",
+        ".kwwwk..kkgkk.",
+        ".kwwwk..kkgkk.",
+        ".kwwwk..kkkgk.",
+        ".kwwwk..kkkkkk",
+        "kkwwwwk..kkkk.",
+        "kwwwwwk.......",
+        ".kkkkk........"
+      ]
+    },
+    "FrontGear": {
+      "rows": [
+        "...kk.....................",
+        "..kkkkk...................",
+        ".kkkkkkk..................",
+        ".kk.kkkkk.................",
+        "kk..kkkkkk................",
+        "kk...kkkkkk...............",
+        ".k...kkkkkkk..............",
+        ".kk...kkkkkp..............",
+        "..k...kkkkkrp.............",
+        "..kk..kkkkrrpm............",
+        "....kkkkkrrrrpm...........",
+        ".......mmrrrrrpm..........",
+        "........mmrrrrrpm.........",
+        ".........mmrrrrrpm........",
+        "..........mmrrrrrp........",
+        "...........mmrrrrpm.......",
+        "............mmrrrrpm......",
+        ".............mmrrrrpm.....",
+        "..............mrrrrrpm....",
+        "..............mmrrrrrpm...",
+        "...............mmrrrrrpm..",
+        "................mmrrrrpmm.",
+        ".................mmrrrrpmm",
+        "..................mmrrrrp.",
+        "...................mmrrr..",
+        "....................mmr...",
+        ".....................m...."
+      ]
+    },
+    "FrontCoat": {
+      "rows": [
+        "..........kkkkkkk............",
+        "..........kkkkkkkk...........",
+        ".........kkkkkkkkk...........",
+        ".........kkkkkkkkkk..........",
+        ".........kkkrrkkrkk..........",
+        "........kkrrkkrrkrkk.........",
+        "........kkrkrrrkkrkk.........",
+        "........kkrrkrrrrkkkk........",
+        "........kkkkkrkrkkkkk........",
+        "........kkkkrkkkrkkkk........",
+        ".......kkkkkrkkkrkkk.........",
+        ".......kkkkkrkkkrkkk.........",
+        ".......kkkkkkkkkkkkk.........",
+        ".......kkkkkkkkkkkkk.........",
+        "......kkkkkkkkkkkkkkk........",
+        "......kkkkkkkkkkkkkkkk.......",
+        ".....kkkkkkkkkkkkkkkkk.......",
+        ".....kkkkkkkkkkkkkkkkkk......",
+        "....kkkkkkkkkkkkkkkkkkkk.....",
+        "...kkkkkkkkkkkkkkkkkkkkkk....",
+        "...kkkkkkkkkkkkkkkkkkkkkk....",
+        "..kkkkkkkkkkkkkkkkkkkkkkkk...",
+        "..kkkkkkkkkkkkkkkkkkkkkkkkk..",
+        ".kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+        ".kpkkkkkkkkkkkkkkkkkkkkkkkkk.",
+        "krrppkkkkkkkkkkkkkkkkkkkkkkk.",
+        "kkkkkrrrrrkkkkkkkkkkkkkkkkkk.",
+        "..kkkkkkkkrrrrkkkkkkkkkkkkkkk",
+        "....kkkkkkkkkkrrrrrrkkkkkkrrk",
+        "......kkkkkkkkkkkkkkrrrrrrkk.",
+        "........kkkkkkkkkkkkkkkkkkk.."
+      ]
+    },
+    "FrontHood": {
+      "rows": [
+        "........kkkkkkkkkk.........",
+        ".......kkkkkkkkkkkk........",
+        "......kkkkkkkkkkkkkkk......",
+        ".....kkkkkkkkkkkkkkkkk.....",
+        "....kkkkkkkkkkkkkkkkkkk....",
+        "...kkkkkkkkkkkkkkkkkkkkk...",
+        "...kkkkkkkkkkkkkkkkkkkkk...",
+        "..kkkkkkkkkkkkkkkkkkkkkkk..",
+        "..kkkkkkkkkkkkkkkkkkkkkkk..",
+        ".kkkkkkkkkkkkkkkkkkkkkkkkk.",
+        ".kkkkkkkkwwwwwwwwwkkkkkkkk.",
+        ".kkkkkkwwwwwwwwwwwwwkkkkkk.",
+        "kkkkkkkwwggggggggggwwwkkkkk",
+        "kkkkkkwggwwwwwwwwwwgggkkkkk",
+        "kkkkkkgwwwkwwwwwwkwwwwwkkkk",
+        "kkkkkwwwwwkwwwwwwkwwwwwkkkk",
+        "kkkkkwwwwwkwwwwwwkwwwwwkkk.",
+        ".kkkkkwwwwwwwwwwwwwwwwkkkk.",
+        ".kkkkkwwwwwwwwwwwwwwwwkkkk.",
+        "..krkkkwwwwwwwwwwwwwwkkrk..",
+        "....rkkkkwwwwwwwwwwkkkrk...",
+        ".....rkkkkkkkkkkkkkkkrk....",
+        ".......kkkkkkkkkkkkkkk.....",
+        ".........kkkkkkkkkkk......."
+      ]
+    },
+    "FrontBoots": {
+      "rows": [
+        "........kkkkkk",
+        ".kkkkkk.kkkkkk",
+        ".kkkkkk.kkkkkk",
+        ".kkkkkk.kkgkkk",
+        ".kwwwk..kkgkk.",
+        ".kwwwk..kkgkk.",
+        ".kwwwk..kkgkk.",
+        ".kwwwk..kkkgk.",
+        "kkwwwwk.kkkkkk",
+        "kwwwwwk..kkkk.",
+        ".kkkkk........"
+      ]
+    }
+  },
+  "poses": [
+    {
+      "name": "FaceRight",
+      "duration": 30,
+      "origin": [
+        32,
+        76
+      ],
+      "parts": [
+        {
+          "name": "IdleBody",
+          "part": "IdleBody",
+          "at": [
+            -25,
+            -73
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Windup",
+      "duration": 40,
+      "origin": [
+        32,
+        76
+      ],
+      "parts": [
+        {
+          "name": "WindupBoots",
+          "part": "WindupBoots",
+          "at": [
+            -7,
+            -10
+          ]
+        },
+        {
+          "name": "WindupGear",
+          "part": "WindupGear",
+          "at": [
+            -26,
+            -70
+          ]
+        },
+        {
+          "name": "WindupCoat",
+          "part": "WindupCoat",
+          "at": [
+            -10,
+            -36
+          ]
+        },
+        {
+          "name": "WindupHood",
+          "part": "WindupHood",
+          "at": [
+            -13,
+            -57
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SideRight",
+      "duration": 20,
+      "origin": [
+        32,
+        76
+      ],
+      "parts": [
+        {
+          "name": "SideRightBoots",
+          "part": "SideRightBoots",
+          "at": [
+            -7,
+            -10
+          ]
+        },
+        {
+          "name": "SideRightGear",
+          "part": "SideRightGear",
+          "at": [
+            -14,
+            -73
+          ]
+        },
+        {
+          "name": "SideRightCoat",
+          "part": "SideRightCoat",
+          "at": [
+            -17,
+            -37
+          ]
+        },
+        {
+          "name": "SideRightHood",
+          "part": "SideRightHood",
+          "at": [
+            -12,
+            -58
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BackRight",
+      "duration": 20,
+      "origin": [
+        32,
+        76
+      ],
+      "parts": [
+        {
+          "name": "BackRightBoots",
+          "part": "BackRightBoots",
+          "at": [
+            -7,
+            -10
+          ]
+        },
+        {
+          "name": "BackRightCoat",
+          "part": "BackRightCoat",
+          "at": [
+            -15,
+            -38
+          ]
+        },
+        {
+          "name": "BackRightGear",
+          "part": "BackRightGear",
+          "at": [
+            -1,
+            -73
+          ]
+        },
+        {
+          "name": "BackRightHood",
+          "part": "BackRightHood",
+          "at": [
+            -12,
+            -59
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Back",
+      "duration": 30,
+      "origin": [
+        32,
+        76
+      ],
+      "parts": [
+        {
+          "name": "BackBoots",
+          "part": "BackBoots",
+          "at": [
+            -5,
+            -10
+          ]
+        },
+        {
+          "name": "BackCoat",
+          "part": "BackCoat",
+          "at": [
+            -12,
+            -38
+          ]
+        },
+        {
+          "name": "BackGear",
+          "part": "BackGear",
+          "at": [
+            -1,
+            -73
+          ]
+        },
+        {
+          "name": "BackHood",
+          "part": "BackHood",
+          "at": [
+            -13,
+            -59
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BackLeft",
+      "duration": 20,
+      "origin": [
+        32,
+        76
+      ],
+      "parts": [
+        {
+          "name": "BackLeftBoots",
+          "part": "BackLeftBoots",
+          "at": [
+            6,
+            -10
+          ],
+          "flipX": true
+        },
+        {
+          "name": "BackLeftCoat",
+          "part": "BackLeftCoat",
+          "at": [
+            14,
+            -38
+          ],
+          "flipX": true
+        },
+        {
+          "name": "BackLeftGear",
+          "part": "BackLeftGear",
+          "at": [
+            -6,
+            -73
+          ]
+        },
+        {
+          "name": "BackLeftHood",
+          "part": "BackLeftHood",
+          "at": [
+            11,
+            -59
+          ],
+          "flipX": true
+        }
+      ]
+    },
+    {
+      "name": "SideLeft",
+      "duration": 20,
+      "origin": [
+        32,
+        76
+      ],
+      "parts": [
+        {
+          "name": "SideLeftBoots",
+          "part": "SideLeftBoots",
+          "at": [
+            6,
+            -10
+          ],
+          "flipX": true
+        },
+        {
+          "name": "SideLeftGear",
+          "part": "SideLeftGear",
+          "at": [
+            -7,
+            -73
+          ]
+        },
+        {
+          "name": "SideLeftCoat",
+          "part": "SideLeftCoat",
+          "at": [
+            16,
+            -37
+          ],
+          "flipX": true
+        },
+        {
+          "name": "SideLeftHood",
+          "part": "SideLeftHood",
+          "at": [
+            11,
+            -58
+          ],
+          "flipX": true
+        }
+      ]
+    },
+    {
+      "name": "FrontLeft",
+      "duration": 20,
+      "origin": [
+        32,
+        76
+      ],
+      "parts": [
+        {
+          "name": "FrontLeftBoots",
+          "part": "FrontLeftBoots",
+          "at": [
+            6,
+            -10
+          ],
+          "flipX": true
+        },
+        {
+          "name": "FrontLeftGear",
+          "part": "FrontLeftGear",
+          "at": [
+            -11,
+            -72
+          ]
+        },
+        {
+          "name": "FrontLeftCoat",
+          "part": "FrontLeftCoat",
+          "at": [
+            14,
+            -37
+          ],
+          "flipX": true
+        },
+        {
+          "name": "FrontLeftHood",
+          "part": "FrontLeftHood",
+          "at": [
+            12,
+            -58
+          ],
+          "flipX": true
+        }
+      ]
+    },
+    {
+      "name": "Front",
+      "duration": 20,
+      "origin": [
+        32,
+        76
+      ],
+      "parts": [
+        {
+          "name": "FrontBoots",
+          "part": "FrontBoots",
+          "at": [
+            -7,
+            -10
+          ]
+        },
+        {
+          "name": "FrontGear",
+          "part": "FrontGear",
+          "at": [
+            -21,
+            -73
+          ]
+        },
+        {
+          "name": "FrontCoat",
+          "part": "FrontCoat",
+          "at": [
+            -13,
+            -37
+          ]
+        },
+        {
+          "name": "FrontHood",
+          "part": "FrontHood",
+          "at": [
+            -13,
+            -58
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Settle",
+      "duration": 50,
+      "origin": [
+        32,
+        76
+      ],
+      "parts": [
+        {
+          "name": "IdleBody",
+          "part": "IdleBody",
+          "at": [
+            -25,
+            -73
+          ]
+        }
+      ]
+    }
+  ],
+  "sheet": {
+    "columns": 5,
+    "padding": 0,
+    "scale": 1
+  },
+  "animations": {
+    "QuickSpin": {
+      "frames": [
+        "FaceRight",
+        "Windup",
+        "SideRight",
+        "BackRight",
+        "Back",
+        "BackLeft",
+        "SideLeft",
+        "FrontLeft",
+        "Front",
+        "Settle"
+      ],
+      "loop": false
+    }
+  }
+}

@@ -1,11 +1,11 @@
-using Agents;
+using _01.Scripts.TAE.Agents;
 using UnityEngine;
 
 namespace _01.Scripts.TAE
 {
     public enum UnitType { Player, Enemy, Boss }
 
-    [RequireComponent(typeof(Attacker), typeof(HealthModule))]
+    [RequireComponent(typeof(HealthModule))]
     public class BattleUnit : MonoBehaviour
     {
         public UnitType type;
@@ -16,6 +16,8 @@ namespace _01.Scripts.TAE
         private void Awake()
         {
             AttackCompo = GetComponent<Attacker>();
+            if (AttackCompo == null && !TryGetComponent<Player>(out _))
+                AttackCompo = gameObject.AddComponent<Attacker>();
             HealthCompo = GetComponent<HealthModule>();
         }
     }

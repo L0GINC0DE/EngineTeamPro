@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "name": "CooldownPadlock_DLJ",
+  "width": 24,
+  "height": 24,
+  "palette": {
+    "k": "#000000",
+    "w": "#ffffff",
+    "g": "#979797",
+    "p": "#fffdf4"
+  },
+  "frames": [
+    {
+      "name": "closed",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 1,
+          "y": 1,
+          "rows": [
+            ".......kkkkkkkk.......",
+            ".....kkwwwwwwwwkk.....",
+            "....kwwwwwwwwwwwwk....",
+            "...kwwwwkkkkkkwwwwk...",
+            "...kwwwk......kwwgk...",
+            "...kwwgk......kwggk...",
+            "...kwwgk......kgggk...",
+            "...kwwgk......kgggk...",
+            "...kwwgk......kgggk..."
+          ]
+        },
+        {
+          "op": "grid",
+          "x": 1,
+          "y": 10,
+          "rows": [
+            ".kkkkkkkkkkkkkkkkkkkk.",
+            "kwwwwwwwwwwwwwgggggggk",
+            "kwwwwwwwwwkkwwgggggggk",
+            "kwwwwwwwwkkkkwgggggggk",
+            "kwwwwwwwwkkkkwgggggggk",
+            "kwwwwwwwwwkkwggggggggk",
+            "kwwwwwwwwwkkwggggggggk",
+            "kwwwwwwwwkkkkggggggggk",
+            "kwwwwwwwwwwwwggggggggk",
+            "kwwwwwwwwwwwgggggggggk",
+            ".kwwwwwwwwwgggggggggk.",
+            "..kggggggggggggggggk..",
+            "...kkkkkkkkkkkkkkkk..."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "impact_outline",
+      "from": "closed",
+      "ops": [
+        {
+          "op": "fill",
+          "x": 11,
+          "y": 7,
+          "color": "k"
+        },
+        {
+          "op": "outline",
+          "color": "p",
+          "position": "outside",
+          "width": 1
+        },
+        {
+          "op": "replace",
+          "from": "k",
+          "to": "transparent"
+        },
+        {
+          "op": "replace",
+          "from": "w",
+          "to": "transparent"
+        },
+        {
+          "op": "replace",
+          "from": "g",
+          "to": "transparent"
+        }
+      ]
+    }
+  ],
+  "animations": {},
+  "sheet": {
+    "columns": 2,
+    "padding": 0
+  }
+}

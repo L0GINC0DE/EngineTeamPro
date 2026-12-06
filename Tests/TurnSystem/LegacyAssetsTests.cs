@@ -34,12 +34,14 @@ public class LegacyAssetsTests
             Assert.That(player.GetType(), Is.EqualTo(typeof(BattleUnit)));
             Assert.That(player.HealthCompo, Is.Not.Null);
             Assert.That(player.AttackCompo, Is.Not.Null);
-            Assert.That(bootstrap.enemies.Count, Is.EqualTo(4));
-            Assert.That(bootstrap.enemies.All(enemy => enemy != null && enemy.IsAlive), Is.True);
+            var enemy = manager.GetFirstLivingEnemy();
+            Assert.That(enemy, Is.Not.Null);
+            Assert.That(bootstrap.GetComponentsInChildren<BattleUnit>(), Is.EqualTo(new[] { enemy }));
             Assert.That(manager.CurrentUnit, Is.SameAs(player));
-            manager.PlayerAttack(bootstrap.enemies[0]);
-            Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(10));
-            Assert.That(bootstrap.enemies[0].HealthCompo.CurrentHealth, Is.EqualTo(40));
+            manager.PlayerAttack(enemy);
+            yield return new WaitUntil(() => manager.CanPlayerAct);
+            Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(40));
+            Assert.That(enemy.HealthCompo.CurrentHealth, Is.EqualTo(40));
         }
         finally
         {
@@ -77,7 +79,8 @@ public class LegacyAssetsTests
             yield return null;
             InputSystem.Update();
             Assert.That(target.HealthCompo.CurrentHealth, Is.EqualTo(40), "Space must trigger a real attack.");
-            Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(10), "All four enemies must retaliate once.");
+            yield return new WaitUntil(() => manager.CanPlayerAct);
+            Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(40), "The registered enemy must retaliate once.");
             Assert.That(manager.IsPlayerTurn, Is.True);
 
             // Holding the key must not trigger repeated attacks every frame.
@@ -111,7 +114,8 @@ public class LegacyAssetsTests
             Assert.That(manager, Is.Not.Null);
             Assert.That(manager.CurrentUnit, Is.SameAs(player));
             Assert.That(manager.PlayerAttack(manager.GetFirstLivingEnemy()), Is.True);
-            Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(10));
+            yield return new WaitUntil(() => manager.CanPlayerAct);
+            Assert.That(player.HealthCompo.CurrentHealth, Is.EqualTo(40));
         }
         finally
         {

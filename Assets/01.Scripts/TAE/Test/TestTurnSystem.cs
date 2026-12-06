@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using _01.Scripts.TAE.Managers;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,14 +6,14 @@ namespace _01.Scripts.TAE.Test
 {
     public class TestTurnSystem : MonoBehaviour
     {
-        public List<BattleUnit> enemies = new();
+        [SerializeField] private BattleUnit enemy;
 
         private void Start()
         {
             TurnManager manager = TurnManager.Instance;
-            manager.AddTurn(enemies);
+            manager.AddTurn(enemy);
             manager.StartTurn();
-            Debug.Log("테스트 전투: Space 키로 첫 번째 생존 적을 공격합니다.", this);
+            Debug.Log("테스트 전투: Space 키로 적을 공격합니다.", this);
         }
 
         private void Update()

@@ -14,11 +14,11 @@ TagManager:
   - Ground
   - Interactable
   - Player
+  - Enemy
+  - BulletHurtbox
+  - ParryProjectile
   - 
-  - 
-  - 
-  - 
-  - 
+  - CameraBoundary
   - 
   - 
   - 
@@ -40,6 +40,12 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Agents
+    uniqueID: 2057262077
+    locked: 0
+  - name: UI
+    uniqueID: 3014080315
     locked: 0
   m_RenderingLayers:
   - Default

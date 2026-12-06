@@ -1,8 +1,6 @@
 using System;
 using UnityEngine;
 
-// 큰 외침. 두꺼운 링 하나가 화면 끝까지 퍼진다
-[Serializable]
 public class KTH_ATPattern3 : KTH_BossAction
 {
     [SerializeField] private KTH_Speaker sp;
@@ -17,8 +15,8 @@ public class KTH_ATPattern3 : KTH_BossAction
         shakeForce = 1f,
     };
 
-    public override void Execute(KTH_Boss kthBoss)
-    {
-        sp.Use(kthBoss, bundle, count, style);
-    }
+    public override void Execute(KTH_Boss boss) => ExecuteTurn(boss, false, null);
+
+    public override void ExecuteTurn(KTH_Boss boss, bool enhanced, Action onComplete)
+        => sp.Use(boss, bundle, count, style, onComplete);
 }
