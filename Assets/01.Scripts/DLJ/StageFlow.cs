@@ -193,12 +193,13 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
 
             TurnManager turns = TurnManager.Instance;
             do { yield return null; }
-            while (!turns.BattleEnded);
-            // 보스 사망 연출(KTH_Boss)이 끝날 때까지 대기
-            KTH_Boss dyingBoss = FindFirstObjectByType<KTH_Boss>();
-            while (dyingBoss != null && dyingBoss.IsDying) yield return null;
+            while (!turns.BattleEnded && !health.IsDead);
             if (!health.IsDead)
             {
+                // 보스 사망 연출(KTH_Boss)이 끝날 때까지 대기
+                KTH_Boss dyingBoss = FindFirstObjectByType<KTH_Boss>();
+                while (dyingBoss != null && dyingBoss.IsDying) yield return null;
+
                 if (player.TryGetComponent(out BattleTutorialView tutorial) && tutorial.HasTutorial)
                     yield return tutorial.PlayVictory();
                 SaveHealth(health);
@@ -207,6 +208,10 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
                         owned[ui.UISo] = ui.DestructionStacks;
                 yield break;
             }
+
+            var gameOver = FindFirstObjectByType<GameOverUI>(FindObjectsInactive.Include);
+            if (gameOver != null)
+                yield return new WaitUntil(() => gameOver.RetryRequested);
         }
     }
 
