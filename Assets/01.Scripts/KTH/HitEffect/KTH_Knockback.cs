@@ -3,11 +3,9 @@ using UnityEngine;
 
 public static class KTH_Knockback
 {
-    // 보스는 위, 플레이어는 아래라서 넉백은 위아래로
     public static Sequence Knockback(Transform target, float dir, KTH_HitEffectSO data)
     {
         target.DOKill(true);
-        // Keep hit reactions relative to the battle slot while it moves between turns.
         float originY = target.localPosition.y;
 
         Sequence seq = DOTween.Sequence().SetTarget(target).SetLink(target.gameObject);

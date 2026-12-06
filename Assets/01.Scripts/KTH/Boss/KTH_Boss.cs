@@ -11,12 +11,9 @@ public class KTH_Boss : KTH_Enemy
     [SerializeField]private Transform _target;
     [SerializeField] private bool useManagedTurns;
 
-    [Header("패턴 순서")]
     [SerializeField] private bool randomOrder = true;
     [SerializeField] private bool noRepeat = true;
 
-    [Header("사망 연출")]
-    [Tooltip("죽으면 원형으로 바뀌고 플레이어한테 점프해서 흡수됨")]
     [SerializeField] private bool absorbOnDeath;
     [SerializeField] private Color deathOrbColor = Color.white;
     [SerializeField] private float deathOrbSize = 1.2f;
@@ -25,7 +22,6 @@ public class KTH_Boss : KTH_Enemy
     [SerializeField] private float jumpDuration = 0.7f;
     [SerializeField] private float absorbDuration = 0.2f;
 
-    // 사망 연출 중엔 true → StageFlow가 끝날 때까지 다음 씬으로 안 넘어감
     public bool IsDying { get; private set; }
     private static Sprite circleSprite;
 
@@ -48,7 +44,6 @@ public class KTH_Boss : KTH_Enemy
 
     private void Start()
     {
-        // HealthModule은 BattleSetup이 BattleUnit 붙일 때 생기므로 Awake 말고 Start에서 구독
         if (absorbOnDeath && TryGetComponent(out HealthModule health))
             health.OnDead += PlayDeath;
     }
@@ -59,13 +54,11 @@ public class KTH_Boss : KTH_Enemy
             health.OnDead -= PlayDeath;
     }
 
-    // 보스가 원으로 바뀜 → 플레이어한테 점프 → 흡수
     private void PlayDeath()
     {
         if (IsDying || _target == null) return;
         IsDying = true;
 
-        // 흔들림/애니메이터가 크기·위치를 덮어쓰지 않게 끔
         if (TryGetComponent(out BossHitShake shake)) shake.enabled = false;
         foreach (Animator animator in GetComponentsInChildren<Animator>()) animator.enabled = false;
 
@@ -77,7 +70,6 @@ public class KTH_Boss : KTH_Enemy
         Vector3 end = targetRenderer != null ? targetRenderer.bounds.center : _target.position;
         end.z = start.z;
 
-        // 패턴 트윈이 보스 위치를 움직이고 있어도 상관없게 원은 따로 만듦
         GameObject orb = new GameObject("DeathOrb");
         orb.transform.position = start;
         orb.transform.localScale = Vector3.zero;
@@ -105,7 +97,6 @@ public class KTH_Boss : KTH_Enemy
         }
 
         Sequence seq = DOTween.Sequence().SetLink(orb);
-        // 1. 보스가 쪼그라들며 사라지고 그 자리에서 원이 부풀어 나옴
         seq.Insert(0f, transform.DOScale(transform.localScale * 0.2f, morphDuration).SetEase(Ease.InBack));
         foreach (SpriteRenderer r in renderers)
             seq.Insert(0f, r.DOFade(0f, morphDuration).SetEase(Ease.InQuad));
@@ -115,10 +106,8 @@ public class KTH_Boss : KTH_Enemy
             foreach (SpriteRenderer r in renderers) r.enabled = false;
         });
         seq.AppendInterval(0.15f);
-        // 2. 플레이어한테 점프
         seq.AppendCallback(() => trail.emitting = true);
         seq.Append(orb.transform.DOJump(end, jumpPower, 1, jumpDuration).SetEase(Ease.InSine));
-        // 3. 흡수
         seq.Append(orb.transform.DOScale(0f, absorbDuration).SetEase(Ease.InBack));
         seq.Join(_target.DOPunchScale(Vector3.one * 0.15f, 0.3f, 6, 0.5f));
         seq.AppendCallback(() => trail.emitting = false);
@@ -150,7 +139,6 @@ public class KTH_Boss : KTH_Enemy
         }
         texture.SetPixels32(pixels);
         texture.Apply();
-        // PPU = size → 지름 1유닛, 크기는 deathOrbSize로 조절
         circleSprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), size);
         return circleSprite;
     }
@@ -209,7 +197,6 @@ public class KTH_Boss : KTH_Enemy
         {
             index = Mathf.Max(0, index) % patterns.Count;
             lastIndex = index;
-            // 랜덤이면 다음 턴에 다시 뽑음
             index = randomOrder ? -1 : (index + 1) % patterns.Count;
         }
 

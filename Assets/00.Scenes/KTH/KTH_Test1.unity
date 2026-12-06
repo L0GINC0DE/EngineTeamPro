@@ -390,6 +390,7 @@ GameObject:
   - component: {fileID: 1183141852}
   - component: {fileID: 1183141853}
   - component: {fileID: 1183141854}
+  - component: {fileID: 1183141855}
   m_Layer: 0
   m_Name: Triangle
   m_TagString: Player
@@ -617,6 +618,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6901f47fc5d3a3e47b6a27d82740f8c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTH_PlayerTurnAttack
+--- !u!114 &1183141855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183141845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0dc04c18bec9c24fac6bba2ab004dbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_QDamage
+  damage: 30
+  boss: {fileID: 1528814882}
 --- !u!1 &1204945006
 GameObject:
   m_ObjectHideFlags: 0
@@ -678,6 +693,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1528814882 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2764771838802773134, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
+  m_PrefabInstance: {fileID: 8535454105865747315}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6341fe838c84f744b65236e0a481d3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTH_Boss
 --- !u!1001 &1725915236
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -986,6 +1012,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Circle
       objectReference: {fileID: 0}
+    - target: {fileID: 3523004219941723716, guid: 607c76a16d527f245a8107d28690237e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5720752329550576061, guid: 607c76a16d527f245a8107d28690237e, type: 3}
       propertyPath: impulse
       value: 
@@ -1107,6 +1137,10 @@ PrefabInstance:
     - target: {fileID: 883226423338946787, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
       propertyPath: m_Name
       value: Circle (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 883226423338946787, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2578523285399020560, guid: 53e496683a1e9104289f7c7b9e5191e3, type: 3}
       propertyPath: style.mashCamera

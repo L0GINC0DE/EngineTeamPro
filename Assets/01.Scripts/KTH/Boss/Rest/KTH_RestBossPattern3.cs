@@ -13,16 +13,16 @@ public class KTH_DesperateException : Exception
     }
 }
 
-// 평소엔 강화 패턴 하나 골라서 다음 턴에 예약
-// 피가 explosionHp 이하면 예외 던지고 catch에서 태초의 폭발
 public class KTH_RestBossPattern3 : KTH_BossAction
 {
     [SerializeField] private KTH_BossAction[] enhancedPatterns;
     [SerializeField] private bool noRepeat = true;
     [SerializeField] private int explosionHp;
     [SerializeField] private HealthModule hm;
+    [SerializeField] private ParticleSystem normalParticle;
+    [SerializeField] private ParticleSystem lowHpParticle;
+    [SerializeField] private Animator bodyAnimator;
 
-    [Header("폭발 연타")]
     [SerializeField] private KTH_AttackBundle bundle = new()
     {
         baseDamage = 30, inputCount = 10, parryWindow = 0.15f
@@ -32,6 +32,7 @@ public class KTH_RestBossPattern3 : KTH_BossAction
     private KTH_Boss boss;
     private KTH_BossAction lastPattern;
     private bool exploded;
+    private readonly int ExplodeHash = Animator.StringToHash("IsExplode");
 
     private void Awake()
     {
@@ -50,7 +51,6 @@ public class KTH_RestBossPattern3 : KTH_BossAction
         if (hm != null) hm.OnHealthChanged -= OnHealthChanged;
     }
 
-    // 피가 기준 밑으로 떨어지면 바로 다음 턴에 발악 나오게 예약
     private void OnHealthChanged(int prev, int next)
     {
         if (exploded || hm.IsDead || next > explosionHp) return;
@@ -68,11 +68,20 @@ public class KTH_RestBossPattern3 : KTH_BossAction
         catch (KTH_DesperateException e)
         {
             Debug.Log(e.Message);
+            Play(lowHpParticle);
             Desperate(boss, onComplete);
             return;
         }
 
+        Play(normalParticle);
         onComplete?.Invoke();
+    }
+
+    private static void Play(ParticleSystem ps)
+    {
+        if (ps == null) return;
+        ps.Clear();
+        ps.Play();
     }
 
     private void ReserveEnhanced(KTH_Boss kthBoss)
@@ -95,6 +104,7 @@ public class KTH_RestBossPattern3 : KTH_BossAction
             return;
         }
         exploded = true;
+        if (bodyAnimator != null) bodyAnimator.SetTrigger(ExplodeHash);
         KTH_Bomb.Explosion(kthBoss, bundle, style, _ => onComplete?.Invoke());
     }
 

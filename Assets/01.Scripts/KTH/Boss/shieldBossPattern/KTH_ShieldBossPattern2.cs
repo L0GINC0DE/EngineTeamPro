@@ -16,8 +16,15 @@ public class KTH_ShieldBossPattern2 : KTH_BossAction
 
     public override void ExecuteTurn(KTH_Boss boss, bool enhanced, Action onComplete)
     {
-        if (boss.TryGetComponent(out Animator animator)) animator.SetTrigger(SwingHash);
-        if (shield != null) shield.Throw(boss, bundle, flyDuration, returnDuration, count, onComplete);
+        Animator animator = boss.GetComponentInChildren<Animator>();
+        void Swing()
+        {
+            if (animator == null) return;
+            animator.ResetTrigger(SwingHash);
+            animator.SetTrigger(SwingHash);
+        }
+
+        if (shield != null) shield.Throw(boss, bundle, flyDuration, returnDuration, count, onComplete, Swing);
         else onComplete?.Invoke();
     }
 }
