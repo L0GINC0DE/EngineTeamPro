@@ -85,6 +85,8 @@ public class BcheraUITests
     public IEnumerator TitleUsesRealCanvasButtonsAndReusableModal()
     {
         yield return Load("title");
+        yield return new WaitUntil(() => !EndingUI.IsTransitioning, System.TimeSpan.FromSeconds(5),
+            () => Assert.Fail("The title fade never finished."));
         TitleUI title = Find<TitleUI>();
         const string introScene = "Assets/00.Scenes/KTH/RPGScene.unity";
         const string continueScene = "Assets/00.Scenes/DLJ/MainGameFlow.unity";
