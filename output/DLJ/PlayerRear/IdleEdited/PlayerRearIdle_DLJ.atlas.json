@@ -4,7 +4,7 @@
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "rotated": false,
@@ -12,20 +12,20 @@
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "sourceSize": {
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "duration": 200,
       "pivot": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchor": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchorPx": {
@@ -35,9 +35,9 @@
     },
     "idle-02": {
       "frame": {
-        "x": 64,
+        "x": 80,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "rotated": false,
@@ -45,20 +45,20 @@
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "sourceSize": {
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "duration": 150,
       "pivot": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchor": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchorPx": {
@@ -68,9 +68,9 @@
     },
     "idle-03": {
       "frame": {
-        "x": 128,
+        "x": 160,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "rotated": false,
@@ -78,20 +78,20 @@
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "sourceSize": {
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "duration": 150,
       "pivot": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchor": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchorPx": {
@@ -101,9 +101,9 @@
     },
     "idle-04": {
       "frame": {
-        "x": 192,
+        "x": 240,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "rotated": false,
@@ -111,20 +111,20 @@
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "sourceSize": {
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "duration": 170,
       "pivot": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchor": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchorPx": {
@@ -136,7 +136,7 @@
       "frame": {
         "x": 0,
         "y": 77,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "rotated": false,
@@ -144,20 +144,20 @@
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "sourceSize": {
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "duration": 160,
       "pivot": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchor": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchorPx": {
@@ -167,9 +167,9 @@
     },
     "idle-06": {
       "frame": {
-        "x": 64,
+        "x": 80,
         "y": 77,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "rotated": false,
@@ -177,20 +177,20 @@
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "sourceSize": {
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "duration": 150,
       "pivot": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchor": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchorPx": {
@@ -200,9 +200,9 @@
     },
     "idle-07": {
       "frame": {
-        "x": 128,
+        "x": 160,
         "y": 77,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "rotated": false,
@@ -210,20 +210,20 @@
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "sourceSize": {
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "duration": 150,
       "pivot": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchor": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchorPx": {
@@ -233,9 +233,9 @@
     },
     "idle-08": {
       "frame": {
-        "x": 192,
+        "x": 240,
         "y": 77,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "rotated": false,
@@ -243,20 +243,20 @@
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "sourceSize": {
-        "w": 64,
+        "w": 80,
         "h": 77
       },
       "duration": 150,
       "pivot": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchor": {
-        "x": 0.5,
+        "x": 0.4,
         "y": 1
       },
       "anchorPx": {
@@ -287,7 +287,7 @@
     "image": "../../../../Assets/02.Sprites/DLJ/Player/PlayerRearIdle_DLJ.png",
     "format": "RGBA8888",
     "size": {
-      "w": 256,
+      "w": 320,
       "h": 154
     },
     "scale": "1",

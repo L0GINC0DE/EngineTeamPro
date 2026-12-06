@@ -18,3 +18,5 @@ MonoBehaviour:
   rewards: []
   travelScene: 
   tutorial: {fileID: 0}
+  bgm: {fileID: 11400000, guid: 38ab6f01b5ba24c4ca1d61531a74bc78, type: 2}
+  background: {fileID: 0}

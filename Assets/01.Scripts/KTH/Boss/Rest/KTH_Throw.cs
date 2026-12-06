@@ -13,10 +13,12 @@ public static class KTH_Throw
         DOTween.Sequence().AppendInterval(time).AppendCallback(() => onFire());
     }
 
-    public static Tween Throw(Transform obj, Transform target, float duration, Action onHit)
+    public static Tween Throw(Transform obj, Transform target, float duration, Action onHit,
+        Action<float> onContactProgress = null)
     {
         Tween tween = null;
         bool hit = false;
+        Action reportProgress = TrackContact(obj, target, onContactProgress);
 
         void Hit()
         {
@@ -30,18 +32,21 @@ public static class KTH_Throw
             .OnUpdate(() =>
             {
                 if (Touching(obj, target)) Hit();
+                else reportProgress?.Invoke();
             })
             .OnComplete(Hit);
         return tween;
     }
 
     // 2차 베지어 곡선으로 날림. bend 방향으로 휘었다가 타겟(현재 위치)으로 꺾여 들어감
-    public static Tween Curve(Transform obj, Transform target, Vector3 bend, float duration, Action onHit, bool alignToPath = true)
+    public static Tween Curve(Transform obj, Transform target, Vector3 bend, float duration, Action onHit,
+        bool alignToPath = true, Action<float> onContactProgress = null)
     {
         Vector3 start = obj.position;
         Vector3 control = start + bend;
         Tween tween = null;
         bool hit = false;
+        Action reportProgress = TrackContact(obj, target, onContactProgress);
 
         void Hit()
         {
@@ -61,7 +66,11 @@ public static class KTH_Throw
             p.z = start.z;
             obj.position = p;
             if (alignToPath && (b - a).sqrMagnitude > 0.000001f) obj.rotation = Facing(b - a);
-            if (target != null && Touching(obj, target)) Hit();
+            if (target != null)
+            {
+                if (Touching(obj, target)) Hit();
+                else reportProgress?.Invoke();
+            }
         }).SetEase(Ease.InQuad).OnComplete(Hit);
         return tween;
     }
@@ -110,6 +119,24 @@ public static class KTH_Throw
     private static bool Touching(Transform a, Transform b)
     {
         return GetBounds(a).Intersects(GetBounds(b));
+    }
+
+    private static Action TrackContact(Transform obj, Transform target, Action<float> report)
+    {
+        if (report == null || target == null) return null;
+
+        float initialGap = ContactGap(obj, target);
+        if (initialGap <= 0f) return null;
+
+        return () => report(1f - ContactGap(obj, target) / initialGap);
+    }
+
+    private static float ContactGap(Transform a, Transform b)
+    {
+        Bounds first = GetBounds(a);
+        Bounds second = GetBounds(b);
+        Vector3 gap = Vector3.Max(first.min - second.max, second.min - first.max);
+        return Vector3.Max(Vector3.zero, gap).magnitude;
     }
 
     private static Bounds GetBounds(Transform tr)

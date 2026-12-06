@@ -30,9 +30,22 @@ public class KTH_LastBossPattern5 : KTH_BossAction
 
     private void OnDisable() => tween?.Kill();
 
-    public override void Execute(KTH_Boss kthBoss)
+    private Action finished;
+
+    public override void Execute(KTH_Boss kthBoss) => ExecuteTurn(kthBoss, false, null);
+
+    // The turn ends once the boss is back in place, after the scratch or after being knocked back.
+    public override void ExecuteTurn(KTH_Boss kthBoss, bool enhanced, Action onComplete)
     {
+        finished = onComplete;
         Scratch(kthBoss);
+    }
+
+    private void Finish()
+    {
+        Action done = finished;
+        finished = null;
+        done?.Invoke();
     }
 
     // 보스는 위, 플레이어는 아래라서 플레이어 쪽 방향으로 내려갔다가 돌아옴
@@ -50,6 +63,7 @@ public class KTH_LastBossPattern5 : KTH_BossAction
         kthBoss.TryGetComponent(out KTH_ParryTelegraph telegraph);
 
         Sequence seq = DOTween.Sequence().SetLink(gameObject);
+        FinalBossParryTimingView.Cue cue = null;
 
         Action hit = KTH_Throw.Judge(kthBoss, bundle, origin, 1, r =>
         {
@@ -64,11 +78,17 @@ public class KTH_LastBossPattern5 : KTH_BossAction
                 animator.SetTrigger(scratchTrigger);
             if (bundle.ShowsParryTelegraph && telegraph != null)
                 telegraph.Play();
+            cue = FinalBossParryTimingView.Begin(target, bundle, this, p5d.AttackDelayTime);
         });
         seq.AppendInterval(p5d.AttackDelayTime);
-        seq.AppendCallback(() => hit());
+        seq.AppendCallback(() =>
+        {
+            cue?.Contact();
+            hit();
+        });
         seq.AppendInterval(p5d.RecoverTime);
         seq.Append(t.DOMove(origin, p5d.ReturnDuration).SetEase(Ease.OutQuad));
+        seq.OnComplete(Finish);
 
         tween = seq;
     }
@@ -82,6 +102,7 @@ public class KTH_LastBossPattern5 : KTH_BossAction
         Sequence seq = DOTween.Sequence().SetLink(gameObject);
         seq.Append(t.DOMove(t.position + back * knockbackDistance, knockbackDuration).SetEase(Ease.OutQuad));
         seq.Append(t.DOMove(origin, p5d.ReturnDuration).SetEase(Ease.OutQuad));
+        seq.OnComplete(Finish);
         tween = seq;
     }
 }

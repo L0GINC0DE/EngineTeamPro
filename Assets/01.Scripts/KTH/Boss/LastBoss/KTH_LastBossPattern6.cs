@@ -56,7 +56,10 @@ public class KTH_LastBossPattern6 : KTH_BossAction
         if (beam != null) beam.Stop();
     }
 
-    public override void Execute(KTH_Boss kthBoss)
+    public override void Execute(KTH_Boss kthBoss) => ExecuteTurn(kthBoss, false, null);
+
+    // The turn ends when the beam stops.
+    public override void ExecuteTurn(KTH_Boss kthBoss, bool enhanced, Action onComplete)
     {
         seq?.Kill();
 
@@ -68,7 +71,11 @@ public class KTH_LastBossPattern6 : KTH_BossAction
         {
             StopCharge();
             SetBool(animator, FireBool, true);
-            Fire(kthBoss, _ => SetBool(animator, FireBool, false));
+            Fire(kthBoss, _ =>
+            {
+                SetBool(animator, FireBool, false);
+                onComplete?.Invoke();
+            });
         });
     }
 

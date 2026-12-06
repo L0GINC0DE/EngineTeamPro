@@ -22,16 +22,19 @@ public class KTH_LastBossPattern1 : KTH_BossAction
 
     [SerializeField]private string throwTrigger = "IsThrow";
 
-    public override void Execute(KTH_Boss kthBoss)
+    public override void Execute(KTH_Boss kthBoss) => ExecuteTurn(kthBoss, false, null);
+
+    // The turn ends once the thrown UI is gone.
+    public override void ExecuteTurn(KTH_Boss kthBoss, bool enhanced, Action onComplete)
     {
         Animator animator = kthBoss.GetComponentInChildren<Animator>();
         if (animator != null && !string.IsNullOrEmpty(throwTrigger))
             animator.SetTrigger(throwTrigger);
 
-        KTH_Throw.Windup(kthBoss, bundle, style.windup, () => Spawn(kthBoss));
+        KTH_Throw.Windup(kthBoss, bundle, style.windup, () => Spawn(kthBoss, onComplete));
     }
 
-    private void Spawn(KTH_Boss kthBoss)
+    private void Spawn(KTH_Boss kthBoss, Action onComplete)
     {
         GameObject ui = new GameObject("UI");
         ui.transform.SetParent(transform, false);
@@ -39,6 +42,7 @@ public class KTH_LastBossPattern1 : KTH_BossAction
         ui.AddComponent<BoxCollider2D>();
 
         KTH_Ui kthUi = ui.AddComponent<KTH_Ui>();
+        kthUi.Finished += () => onComplete?.Invoke();
         kthUi.Init(spriteListSo, kthBoss, bundle, style);
     }
 }

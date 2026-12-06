@@ -48,13 +48,21 @@ public class KTH_LastBossPattern3 : KTH_BossAction
         if (hm == null) hm = GetComponentInParent<HealthModule>();
     }
 
-    public override void Execute(KTH_Boss kthBoss)
+    public override void Execute(KTH_Boss kthBoss) => ExecuteTurn(kthBoss, false, null);
+
+    // The turn ends when the rest motion is over, or right after it is interrupted.
+    public override void ExecuteTurn(KTH_Boss kthBoss, bool enhanced, Action onComplete)
     {
         animator = kthBoss.GetComponentInChildren<Animator>();
         if (animator != null) animator.SetBool(restBool, true);
         StartRestFx(kthBoss);
 
-        KTH_Throw.Windup(kthBoss, bundle, windupTime, () => HealTiming(kthBoss));
+        var cue = FinalBossParryTimingView.Begin(kthBoss.target, bundle, this, windupTime);
+        KTH_Throw.Windup(kthBoss, bundle, windupTime, () =>
+        {
+            cue?.Contact();
+            HealTiming(kthBoss, onComplete);
+        });
     }
 
     private void EndRest()
@@ -82,20 +90,25 @@ public class KTH_LastBossPattern3 : KTH_BossAction
         restFx = null;
     }
 
-    private void HealTiming(KTH_Boss kthBoss)
+    private void HealTiming(KTH_Boss kthBoss, Action onComplete)
     {
         KTH_Throw.Judge(kthBoss, bundle, kthBoss.transform.position, 1, result =>
         {
             try
             {
                 Rest(result);
-                DOVirtual.DelayedCall(restHoldTime, EndRest).SetLink(gameObject);
+                DOVirtual.DelayedCall(restHoldTime, () =>
+                {
+                    EndRest();
+                    onComplete?.Invoke();
+                }).SetLink(gameObject);
             }
             catch (KTH_RestInterruptedException e)
             {
                 EndRest();
                 Debug.Log(e.Message);
                 Desperate(kthBoss);
+                onComplete?.Invoke();
             }
         })();
     }
