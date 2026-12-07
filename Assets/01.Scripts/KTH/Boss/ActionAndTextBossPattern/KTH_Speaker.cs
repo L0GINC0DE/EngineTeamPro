@@ -127,7 +127,14 @@ public class KTH_Speaker : MonoBehaviour
             {
                 KTH_SonicRing ring = new GameObject("SonicRing").AddComponent<KTH_SonicRing>();
                 ring.transform.position = mouth;
-                ring.Launch(target.position, style, hit, onRingFinished);
+                // 음파 하나(입력 하나)마다 플레이어 패링 타이밍 원 (DLJ)
+                FinalBossParryTimingView.Cue cue = null;
+                ring.Launch(target.position, style, () =>
+                {
+                    cue?.Contact();
+                    hit();
+                }, onRingFinished);
+                cue = FinalBossParryTimingView.Begin(target, bundle, this, ring.HitTime);
             }).SetLink(gameObject);
         }
     }

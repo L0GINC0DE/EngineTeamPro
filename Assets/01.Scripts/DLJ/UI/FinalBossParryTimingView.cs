@@ -11,14 +11,33 @@ public sealed class FinalBossParryTimingView : MonoBehaviour
     internal static Cue Begin(Transform defender, KTH_AttackBundle attack, MonoBehaviour source,
         float duration, bool followsProjectile = false)
     {
-        if (duration <= 0f || !attack.Profile().CanParry || defender == null
-            || !defender.TryGetComponent(out FinalBossParryTimingView view)
-            || !view.isActiveAndEnabled || view.playerVisual == null)
+        if (duration <= 0f || !attack.Profile().CanParry || defender == null)
+            return null;
+
+        // 씬에 미리 붙여두지 않은 배틀 씬(PlayerTest 등)에서는 처음 쓸 때 자동으로 붙임.
+        if (!defender.TryGetComponent(out FinalBossParryTimingView view))
+            view = Attach(defender);
+        if (view == null || !view.isActiveAndEnabled || view.playerVisual == null)
             return null;
 
         var cue = new Cue(view.playerVisual.transform, source, duration, followsProjectile);
         view.cues.Add(cue);
         return cue;
+    }
+
+    private static FinalBossParryTimingView Attach(Transform defender)
+    {
+        if (!defender.TryGetComponent(out Parry _)) return null;
+
+        var appearance = defender.GetComponentInChildren<PlayerAppearance>();
+        SpriteRenderer visual = appearance != null && appearance.BodyRenderer != null
+            ? appearance.BodyRenderer
+            : defender.GetComponentInChildren<SpriteRenderer>();
+        if (visual == null) return null;
+
+        var view = defender.gameObject.AddComponent<FinalBossParryTimingView>();
+        view.playerVisual = visual;
+        return view;
     }
 
     private void LateUpdate()

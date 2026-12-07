@@ -68,7 +68,7 @@ public class KTH_RestBossPattern2 : KTH_BossAction
         if (animator != null) animator.SetBool(SpinHash, true);
 
         KTH_Throw.Windup(boss, current, enhancedWindupTime,
-            () => KTH_Throw.Throw(branch, boss.target, enhancedFlyDuration, Hit(boss, 0, onComplete)));
+            () => KTH_Throw.Throw(branch, boss, current, this, enhancedFlyDuration, Hit(boss, 0, onComplete)));
     }
 
     private void Fire(KTH_Boss boss, Action onComplete)
@@ -79,7 +79,7 @@ public class KTH_RestBossPattern2 : KTH_BossAction
             spinTween = branch.DORotate(new Vector3(0, 0, 360), spinDuration, RotateMode.FastBeyond360)
                 .SetEase(Ease.Linear).SetLoops(-1);
 
-        KTH_Throw.Throw(branch, boss.target, flyDuration, Hit(boss, 0, onComplete));
+        KTH_Throw.Throw(branch, boss, current, this, flyDuration, Hit(boss, 0, onComplete));
     }
 
     private Action Hit(KTH_Boss boss, int parried, Action onComplete)
@@ -105,7 +105,7 @@ public class KTH_RestBossPattern2 : KTH_BossAction
 
             Action next = Hit(boss, count, onComplete);
             KTH_Throw.Return(branch, 90, back, bounceHeight, bounceDuration)
-                .OnComplete(() => KTH_Throw.Throw(branch, boss.target, fallDuration, next));
+                .OnComplete(() => KTH_Throw.Throw(branch, boss, current, this, fallDuration, next));
         });
     }
 

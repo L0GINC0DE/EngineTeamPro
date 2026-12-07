@@ -17,6 +17,9 @@ public class KTH_SonicRing : MonoBehaviour
     private Action onFinished;
     private bool returning;
 
+    // 발사 후 대상에 닿기까지 걸리는 시간 (DLJ: 패링 타이밍 원에 사용)
+    public float HitTime => speed > 0f ? hitRadius / speed : 0f;
+
     private void Awake()
     {
         if (material == null)

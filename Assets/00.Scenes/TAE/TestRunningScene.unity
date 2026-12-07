@@ -1538,6 +1538,7 @@ MonoBehaviour:
   holderLayer: {fileID: 0}
   damagePrefab: {fileID: 8152546922684193035, guid: a6a3c677841efca41bc66b70f24a7c4f, type: 3}
   runningPlayer: {fileID: 1900000001}
+  hudFont: {fileID: 12800000, guid: 6aaca62663d85af4a8f5458c5074f2bd, type: 3}
   runningUiOptions:
   - type: 0
     skill: {fileID: 11400000, guid: 97810f3bbfeb4e85bface41819921c30, type: 2}

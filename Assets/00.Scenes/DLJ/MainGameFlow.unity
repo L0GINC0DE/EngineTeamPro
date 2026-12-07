@@ -174,7 +174,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 25dc064a85d9fac4c873bb385949ce45, type: 2}
   - {fileID: 11400000, guid: 5cf6a582a54c00d4fbd39ef645bd6d6c, type: 2}
   ownedUI: []
-  bgmMixerGroup: {fileID: 24300002, guid: 18dbd229627698846934e4865f1760c3, type: 2}
+  bgmMixerGroup: {fileID: -948099371506133326, guid: 18dbd229627698846934e4865f1760c3, type: 2}
 --- !u!1 &746472916
 GameObject:
   m_ObjectHideFlags: 0

@@ -59,7 +59,7 @@ public class KTH_ShieldCast : MonoBehaviour
         onEachThrow?.Invoke();
 
         tween?.Kill();
-        tween = KTH_Throw.Throw(transform, boss.target, flyDuration, () =>
+        tween = KTH_Throw.Throw(transform, boss, bundle, this, flyDuration, () =>
         {
             animator.Play(ThrowHitState, 0, 0f);
             hit();

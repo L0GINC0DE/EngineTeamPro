@@ -14,6 +14,7 @@ namespace _01.Scripts.TAE.Managers
         public DamageTMP damagePrefab;
 
         [SerializeField] private RunPlayer runningPlayer;
+        [SerializeField] private Font hudFont;
         private static readonly Color StatusColor = new(0.43f, 0.82f, 1f);
         private Text timerLabel;
         private Text healthLabel;
@@ -66,19 +67,19 @@ namespace _01.Scripts.TAE.Managers
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280f, 720f);
             patterns = FindFirstObjectByType<PatternManager>();
-            timerLabel = CreateLabel(hud.transform, "Time remaining", new Vector2(0f, 1f), new Vector2(82f, -32f),
+            timerLabel = CreateLabel(hud.transform, hudFont, "Time remaining", new Vector2(0f, 1f), new Vector2(82f, -32f),
                 new Vector2(120f, 36f), 25, TextAnchor.MiddleLeft);
             timerLabel.color = StatusColor;
-            healthLabel = CreateLabel(hud.transform, "Health", Vector2.one, new Vector2(-103f, -32f),
+            healthLabel = CreateLabel(hud.transform, hudFont, "Health", Vector2.one, new Vector2(-103f, -32f),
                 new Vector2(158f, 36f), 25, TextAnchor.MiddleRight);
             healthLabel.color = new Color(1f, 0.27f, 0.36f);
-            temporaryHealthLabel = CreateLabel(hud.transform, "Temporary health", Vector2.one, new Vector2(-75f, -57f),
+            temporaryHealthLabel = CreateLabel(hud.transform, hudFont, "Temporary health", Vector2.one, new Vector2(-75f, -57f),
                 new Vector2(102f, 23f), 15, TextAnchor.MiddleRight);
             temporaryHealthLabel.color = StatusColor;
 
         }
 
-        private static Text CreateLabel(Transform parent, string name, Vector2 anchor, Vector2 position,
+        private static Text CreateLabel(Transform parent, Font font, string name, Vector2 anchor, Vector2 position,
             Vector2 size, int fontSize, TextAnchor alignment)
         {
             var label = new GameObject(name, typeof(Text)).GetComponent<Text>();
@@ -86,7 +87,7 @@ namespace _01.Scripts.TAE.Managers
             label.rectTransform.anchorMin = label.rectTransform.anchorMax = anchor;
             label.rectTransform.anchoredPosition = position;
             label.rectTransform.sizeDelta = size;
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             label.fontSize = fontSize;
             label.alignment = alignment;
             label.raycastTarget = false;

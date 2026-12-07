@@ -40,6 +40,6 @@ public class KTH_RestBossPattern1 : KTH_BossAction
     {
         KTH_Fire fireBall = Instantiate(prefab, fireTransform.position, Quaternion.identity);
         Action hit = KTH_Throw.Judge(boss, data, fireTransform.position, 1, _ => fireBall.Explode(onComplete));
-        fireBall.Launch(boss.target, fly, hit);
+        fireBall.Launch(boss, data, fly, hit);
     }
 }

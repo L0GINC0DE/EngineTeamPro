@@ -27,6 +27,14 @@ public class KTH_Fire : MonoBehaviour
         move = KTH_Throw.Throw(transform, target, duration, onHit);
     }
 
+    // 플레이어에게 패링 타이밍 원을 띄우는 버전 (DLJ)
+    public void Launch(KTH_Boss boss, KTH_AttackBundle bundle, float duration, Action onHit)
+    {
+        Face(boss.target.position - transform.position);
+        move?.Kill();
+        move = KTH_Throw.Throw(transform, boss, bundle, this, duration, onHit);
+    }
+
     public void Explode(Action onComplete = null)
     {
         if (exploding) return;

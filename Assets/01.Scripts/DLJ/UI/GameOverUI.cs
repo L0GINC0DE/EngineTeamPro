@@ -56,11 +56,8 @@ public sealed class GameOverUI : MonoBehaviour
 
     private void ReturnToTitle()
     {
-        Time.timeScale = 1f;
         retryButton.interactable = false;
         titleButton.interactable = false;
-        var flow = FindFirstObjectByType<StageFlow>();
-        if (flow != null) Destroy(flow.gameObject);
-        SceneFade.LoadScene("title");
+        TitleReturn.Load();
     }
 }

@@ -13,6 +13,18 @@ public static class KTH_Throw
         DOTween.Sequence().AppendInterval(time).AppendCallback(() => onFire());
     }
 
+    // 날아가는 동안 플레이어에게 패링 타이밍 원을 띄우는 버전 (DLJ)
+    public static Tween Throw(Transform obj, KTH_Boss boss, KTH_AttackBundle bundle, MonoBehaviour source,
+        float duration, Action onHit)
+    {
+        var cue = FinalBossParryTimingView.Begin(boss.target, bundle, source, duration, followsProjectile: true);
+        return Throw(obj, boss.target, duration, () =>
+        {
+            cue?.Contact();
+            onHit?.Invoke();
+        }, cue != null ? cue.TrackProjectile : null);
+    }
+
     public static Tween Throw(Transform obj, Transform target, float duration, Action onHit,
         Action<float> onContactProgress = null)
     {

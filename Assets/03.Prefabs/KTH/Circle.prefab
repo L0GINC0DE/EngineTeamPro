@@ -201,7 +201,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   runningHitInvulnerabilitySeconds: 1
-  maxHealth: 300
+  maxHealth: 50
   currentHealth: 0
   hitEffect: {fileID: 11400000, guid: b7a909b72b8073a4d9707441e680441d, type: 2}
   <TemporaryHealth>k__BackingField: 0
