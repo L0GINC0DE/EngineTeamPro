@@ -106,7 +106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DLJ.SceneTransitions::DLJ.SceneTransitions.SceneFade
   fadeOutSeconds: 0.35
   fadeInSeconds: 0.8
-  battleExitHeart: {fileID: 21300000, guid: 48f12f6092304e02947fd6d3aa8bd500, type: 3}
+  battleExitHeart: {fileID: 21300000, guid: 938c40f60c8744669a9ba3f06a3ec43e, type: 3}
 --- !u!1 &2029808293
 GameObject:
   m_ObjectHideFlags: 0

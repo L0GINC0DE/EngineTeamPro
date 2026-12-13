@@ -10,10 +10,14 @@ public sealed class BattleTutorialSO : ScriptableObject, ISerializationCallbackR
         AttackTiming,
         ParryTiming,
         TurnStart,
-        FirstTurnEnd
+        FirstTurnEnd,
+        Victory
     }
 
+    [Tooltip("마지막 줄은 전투 승리 직후 첫 대사로 쓰인다")]
     [SerializeField, TextArea(2, 5)] private List<string> turnStartHints = new();
+    [Tooltip("승리 대사(turnStartHints 마지막 줄) 뒤에 이어서 나오는 대사")]
+    [SerializeField, TextArea(2, 5)] private List<string> victoryHints = new();
     [SerializeField, TextArea(2, 5)] private List<string> firstTurnEndHints = new();
     [SerializeField, TextArea(2, 5)] private List<string> attackTimingHints = new();
     [SerializeField, TextArea(2, 5)] private List<string> parryTimingHints = new();
@@ -36,6 +40,7 @@ public sealed class BattleTutorialSO : ScriptableObject, ISerializationCallbackR
         Moment.FirstTurnEnd => firstTurnEndHints,
         Moment.AttackTiming => attackTimingHints,
         Moment.ParryTiming => parryTimingHints,
+        Moment.Victory => victoryHints,
         _ => null
     };
 

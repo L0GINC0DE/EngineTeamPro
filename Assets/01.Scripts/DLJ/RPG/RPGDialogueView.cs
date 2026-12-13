@@ -22,6 +22,8 @@ public sealed class RPGDialogueView : MonoBehaviour
     private Tween windowTween;
     private RPGDialogueSO activeDialogue;
 
+    public bool IsPlaying => activeDialogue != null;
+
     private void Start() => BeginDialogue();
 
     public void BeginDialogue() => TryBeginDialogue(dialogue);

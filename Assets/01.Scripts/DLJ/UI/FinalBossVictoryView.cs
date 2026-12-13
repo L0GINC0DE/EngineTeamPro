@@ -12,12 +12,14 @@ public sealed class FinalBossVictoryView : MonoBehaviour
     private const string EndingScene = "Assets/00.Scenes/Bchera/00.Scene/ending.unity";
     private const float WhiteHoldSeconds = 2f;
     private const float DarkenSeconds = 3f;
-    private const float MessageSeconds = 3f;
-
     [SerializeField] private Canvas overlay;
     [SerializeField] private Image background;
     [SerializeField] private TMP_Text message;
     [SerializeField] private HealthModule playerHealth;
+
+    [Header("엔딩 대사 (검은 화면, BGM 없음)")]
+    [SerializeField] private RPGDialogueView dialogueView;
+    [SerializeField] private RPGDialogueSO endingDialogue;
 
     private HealthModule bossHealth;
     private StageFlow campaign;
@@ -51,8 +53,9 @@ public sealed class FinalBossVictoryView : MonoBehaviour
         yield return background.DOColor(Color.black, DarkenSeconds).SetEase(Ease.Linear)
             .SetUpdate(true).SetLink(gameObject).WaitForCompletion();
 
-        message.gameObject.SetActive(true);
-        yield return new WaitForSecondsRealtime(MessageSeconds);
+        BgmPlayer.Instance.Stop();
+        if (dialogueView != null && dialogueView.TryBeginDialogue(endingDialogue))
+            yield return new WaitWhile(() => dialogueView.IsPlaying);
 
         while (campaign != null && campaign.CurrentStage != null && playerHealth != null && !playerHealth.IsDead)
             yield return null;

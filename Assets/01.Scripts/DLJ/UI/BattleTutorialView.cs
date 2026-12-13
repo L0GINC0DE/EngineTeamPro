@@ -130,15 +130,23 @@ public sealed class BattleTutorialView : MonoBehaviour
     internal IEnumerator PlayVictory()
     {
         if (!CanShow) yield break;
-        var hints = tutorial.GetHints(Moment.TurnStart);
-        int last = LastLine(hints, hints.Count);
-        if (last < 0) yield break;
+        var turnStart = tutorial.GetHints(Moment.TurnStart);
+        int last = LastLine(turnStart, turnStart.Count);
+        var lines = new List<string>();
+        if (last >= 0) lines.Add(turnStart[last]);
+        foreach (string line in tutorial.GetHints(Moment.Victory))
+            if (!string.IsNullOrWhiteSpace(line)) lines.Add(line);
+        if (lines.Count == 0) yield break;
 
         IsShowingTurnStart = false;
         turnPrompt = TurnPrompt.None;
         EndTiming(success: false);
-        Show(hints[last]);
-        yield return WaitLine(displaySeconds);
+        foreach (string line in lines)
+        {
+            if (!CanShow) yield break;
+            Show(line);
+            yield return WaitLine(displaySeconds);
+        }
         Hide();
     }
 

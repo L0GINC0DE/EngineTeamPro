@@ -32,6 +32,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     private bool restoreTimeOnLoad;
     private StageAmbience ambience;
     private string externallyLoadedScene;
+    private BattleRecord battleRecord;
 
     private static bool continueRequested;
     public UIType EquippedUI { get; private set; } = UIType.HealthBar;
@@ -78,6 +79,7 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
     {
         DontDestroyOnLoad(gameObject);
         ambience = new StageAmbience(bgmMixerGroup);
+        battleRecord = new BattleRecord();
         saveManager = SaveManager.Instance;
         DontDestroyOnLoad(saveManager.gameObject);
         saveManager.Register(this);
@@ -208,22 +210,28 @@ public sealed class StageFlow : MonoBehaviour, ISaveable
             while (!turns.BattleEnded && !health.IsDead);
             if (!health.IsDead)
             {
-                // 보스 사망 연출(KTH_Boss)이 끝날 때까지 대기
+                // 보스 사망 연출 KTH_Boss가 끝날 때까지 기다리기
                 KTH_Boss dyingBoss = FindFirstObjectByType<KTH_Boss>();
                 while (dyingBoss != null && dyingBoss.IsDying) yield return null;
 
                 if (player.TryGetComponent(out BattleTutorialView tutorial) && tutorial.HasTutorial)
                     yield return tutorial.PlayVictory();
                 SaveHealth(health);
+                battleRecord.RecordWin(CurrentStage, health.CurrentHealth);
                 foreach (PlayableUI ui in battleUI)
                     if (ui != null && ui.UISo != null && owned.ContainsKey(ui.UISo))
                         owned[ui.UISo] = ui.DestructionStacks;
                 yield break;
             }
 
+            battleRecord.RecordDefeat(CurrentStage);
             var gameOver = FindFirstObjectByType<GameOverUI>(FindObjectsInactive.Include);
             if (gameOver != null)
+            {
+                // GameOver 오브젝트가 비활성으로 배치돼 있으면 OnDead 구독이 안 되므로 직접 띄움.
+                gameOver.Show();
                 yield return new WaitUntil(() => gameOver.RetryRequested);
+            }
         }
     }
 

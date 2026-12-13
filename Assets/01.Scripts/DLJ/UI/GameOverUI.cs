@@ -11,10 +11,13 @@ public sealed class GameOverUI : MonoBehaviour
 
     public bool RetryRequested { get; private set; }
 
+    private bool shown;
+
+    // 씬에서 비활성으로 시작하면 Awake가 Show()의 SetActive(true) 시점에 처음 돌기 때문에, 그때는 숨기지 않음.
     private void Awake()
     {
-        playerHealth.OnDead += Show;
-        gameObject.SetActive(false);
+        if (playerHealth != null) playerHealth.OnDead += Show;
+        if (!shown) gameObject.SetActive(false);
     }
 
     private void OnEnable()
@@ -34,8 +37,10 @@ public sealed class GameOverUI : MonoBehaviour
         if (playerHealth != null) playerHealth.OnDead -= Show;
     }
 
-    private void Show()
+    public void Show()
     {
+        if (shown) return;
+        shown = true;
         Time.timeScale = 0f;
         gameObject.SetActive(true);
         retryButton.Select();

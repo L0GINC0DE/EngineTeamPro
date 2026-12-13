@@ -2339,7 +2339,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -597376782989494865, guid: 430b89f367ff4ec18492597f98ac72a3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3083,9 +3083,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8994915836568525036, guid: 430b89f367ff4ec18492597f98ac72a3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -8137813610356888312, guid: 430b89f367ff4ec18492597f98ac72a3, type: 3}
       propertyPath: m_SortingOrder
       value: -50
+      objectReference: {fileID: 0}
+    - target: {fileID: -7354404577376030561, guid: 430b89f367ff4ec18492597f98ac72a3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7039864407448882421, guid: 430b89f367ff4ec18492597f98ac72a3, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: -2523122731516250302, guid: 430b89f367ff4ec18492597f98ac72a3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -2253911629886400664, guid: 430b89f367ff4ec18492597f98ac72a3, type: 3}
       propertyPath: m_Name
@@ -4123,15 +4139,36 @@ MonoBehaviour:
     effect: "\uC801 \uC2A4\uD15F \uD655\uC778"
     response: "\uC801\uC774 \uB2E4\uC74C \uB3D9\uC791\uC744 \uC900\uBE44\uD558\uACE0
       \uC788\uC5B4."
+    enemyTaken: 0
+    playerTaken: 0
+    turns: 0
+    result: 
+    showEnemyStats: 1
   - label: "\uB3C4\uBC1C\uD558\uAE30"
     effect: "\uC801 \uBC29\uC5B4 \uAC10\uC18C (Def\u2193)"
     response: "\uB300\uB2F5\uC774 \uB3CC\uC544\uC624\uC9C0 \uC54A\uC558\uC5B4."
+    enemyTaken: 0.2
+    playerTaken: 0
+    turns: 2
+    result: "\uC801\uC758 \uBC29\uC5B4\uB825\uC774 \uB0AE\uC544\uC84C\uC5B4. ({turns}\uD134)"
+    showEnemyStats: 0
   - label: "\uCE6D\uCC2C\uD558\uAE30"
     effect: "\uC801 \uACF5\uACA9 \uAC10\uC18C (Atk\u2193)"
     response: "\uC801\uC774 \uB124 \uC190\uC9D3\uC744 \uC9C0\uCF1C\uBD10."
+    enemyTaken: 0
+    playerTaken: -0.2
+    turns: 2
+    result: "\uC801\uC758 \uACF5\uACA9\uB825\uC774 \uB0AE\uC544\uC84C\uC5B4. ({turns}\uD134)"
+    showEnemyStats: 0
   - label: "\uC704\uD611\uD558\uAE30"
     effect: "\uC801 \uBAA8\uB4E0 \uC2A4\uD15F \uC99D\uAC00 (All\u2191)"
     response: "\uC870\uC6A9\uD55C \uC228\uC18C\uB9AC\uAC00 \uB4E4\uB824."
+    enemyTaken: -0.2
+    playerTaken: 0.2
+    turns: 2
+    result: "\uC801\uC774 \uB3C5\uAE30\uB97C \uD488\uC5C8\uC5B4. \uBAA8\uB4E0 \uB2A5\uB825\uCE58
+      \u2191 ({turns}\uD134)"
+    showEnemyStats: 0
 --- !u!1 &1833265329
 GameObject:
   m_ObjectHideFlags: 0
